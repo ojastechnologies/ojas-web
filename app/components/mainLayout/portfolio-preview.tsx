@@ -67,7 +67,7 @@ export function PortfolioPreview() {
               src="/img/portfolio/searchmed-web-laptop.webp"
               alt="SearchMED website on a laptop — 4M+ verified US healthcare providers"
               fill
-              quality={95}
+              quality={85}
               sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.025]"
             />
