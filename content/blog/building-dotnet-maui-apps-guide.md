@@ -243,7 +243,7 @@ Let's be honest — MAUI isn't always the right answer:
 
 If you're ready to try MAUI, here's your starting point:
 
-1. **Install .NET 8/9 SDK** with the MAUI workload: `dotnet workload install maui`
+1. **Install .NET 10 SDK** with the MAUI workload: `dotnet workload install maui`
 2. **Create a new project**: `dotnet new maui -n YourApp`
 3. **Set up MVVM** with a base ViewModel class and dependency injection
 4. **Choose a shell navigation pattern** — Shell navigation is the modern recommendation

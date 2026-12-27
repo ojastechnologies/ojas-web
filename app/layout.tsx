@@ -226,7 +226,7 @@ const jsonLd = {
             name: ".NET (dotnet) & Microsoft Ecosystem Engineering",
             serviceType: ".NET Software Development",
             description:
-              "Dedicated .NET 8/9 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Azure, and Semantic Kernel engineering teams for enterprise platforms and microservices.",
+              "Dedicated .NET 10 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Azure, and Semantic Kernel engineering teams for enterprise platforms and microservices.",
             provider: { "@id": "https://ojastech.io/#organization" },
           },
         },

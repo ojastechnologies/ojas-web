@@ -59,7 +59,7 @@ const reasons = [
 ];
 
 const services = [
-    { title: ".NET (dotnet) & Microsoft Teams", body: "Enterprise APIs, microservices, and web platforms built with .NET 8/9 (dotnet), ASP.NET Core, C#, Blazor, SignalR, OpenIdDict, and Azure.", href: "/hire-developers", cta: "Hire .NET Teams" },
+    { title: ".NET (dotnet) & Microsoft Teams", body: "Enterprise APIs, microservices, and web platforms built with .NET 10 (dotnet), ASP.NET Core, C#, Blazor, SignalR, OpenIdDict, and Azure.", href: "/hire-developers", cta: "Hire .NET Teams" },
     { title: "Website Design & Modern Web Apps", body: "Custom UI/UX website design in Nepal, high-converting corporate & SaaS sites, and SEO-first full-stack web apps built with Next.js, React, and TypeScript.", href: "/portfolio", cta: "View Design & Web Work" },
     { title: "Multi-Platform Mobile & Desktop Apps", body: "Single-codebase native iOS, Android, Windows, and macOS apps using .NET MAUI alongside cross-platform React Native mobile apps.", href: "/portfolio", cta: "See Multi-Platform Apps" },
     { title: "AI Assistants, RAG & Agentic Workflows", body: "Custom AI assistants, cited enterprise RAG pipelines, and tool-calling agentic workflows powered by Semantic Kernel, LangChain, Azure OpenAI & Claude.", href: "/#rag", cta: "Explore RAG & Agents" },
@@ -70,7 +70,7 @@ const services = [
 const faqs = [
     {
         q: "Why choose Ojas Technologies for .NET (dotnet) and Microsoft stack development?",
-        a: "Microsoft technologies are our core DNA. Our Kathmandu teams ship production systems in .NET 8/9 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Azure, and Semantic Kernel — powering HIPAA-compliant US healthcare platforms (SearchMED) and $2B+/year legal billing microservices (LeanLaw).",
+        a: "Microsoft technologies are our core DNA. Our Kathmandu teams ship production systems in .NET 10 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Azure, and Semantic Kernel — powering HIPAA-compliant US healthcare platforms (SearchMED) and $2B+/year legal billing microservices (LeanLaw).",
     },
     {
         q: "Do you build multi-platform mobile, desktop, and web applications?",

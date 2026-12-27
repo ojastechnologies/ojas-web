@@ -10,7 +10,7 @@
 ## Core Engineering & Design Specialties
 
 1. **.NET (dotnet) & Microsoft Ecosystem Teams**
-   - Senior dedicated teams and custom architecture in .NET 8/9 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Entity Framework Core, SignalR, OpenIdDict, Azure Cloud, and Microsoft Semantic Kernel.
+   - Senior dedicated teams and custom architecture in .NET 10 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Entity Framework Core, SignalR, OpenIdDict, Azure Cloud, and Microsoft Semantic Kernel.
    - Proven delivery across HIPAA-compliant US healthcare platforms and multi-billion-dollar legal-tech billing microservices.
 
 2. **Multi-Platform App Development (Mobile, Desktop & Web)**
