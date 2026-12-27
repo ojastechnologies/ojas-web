@@ -1,43 +1,55 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
-import { HiArrowRight, HiCheckCircle, HiClock } from "react-icons/hi";
-import { SiDotnet, SiReact, SiBlazor, SiTypescript, SiDocker } from "react-icons/si";
+import { useState } from "react";
+import { HiArrowRight, HiCheck, HiCheckCircle, HiClock } from "react-icons/hi";
+import { SiBlazor, SiDocker, SiDotnet, SiReact, SiTypescript } from "react-icons/si";
 import { TbBrandAzure, TbBrandReactNative } from "react-icons/tb";
-import { Magnetic, Reveal, SplitText, Stagger, StaggerItem } from "@/app/components/motion";
+
+const ROLES = [
+  { id: "lead", label: "Tech Lead", desc: "Architecture & delivery", badge: "7+ yrs" },
+  { id: "dotnet", label: ".NET (dotnet) / Blazor", desc: "ASP.NET Core, C# & Blazor", badge: "Primary" },
+  { id: "react", label: "React, Next.js & UI/UX", desc: "Web apps & modern web design", badge: "Primary" },
+  { id: "mobile", label: "Mobile & Desktop", desc: ".NET MAUI (Multi-Platform) & React Native", badge: "Multi-Platform" },
+  { id: "cloud", label: "Azure / DevOps", desc: "AKS, Docker & CI/CD", badge: "99.9% SLA" },
+  { id: "ai", label: "AI, RAG & Agents", desc: "AI assistants & agentic workflows", badge: "Applied AI" },
+];
 
 const techs = [
-  { name: ".NET Core / C#", level: "Primary", Icon: SiDotnet },
+  { name: ".NET (dotnet) / C#", level: "Primary", Icon: SiDotnet },
   { name: "Blazor", level: "Specialized", Icon: SiBlazor },
-  { name: ".NET MAUI", level: "Specialized", Icon: SiDotnet },
-  { name: "React / Next.js", level: "Primary", Icon: SiReact },
-  { name: "React Native", level: "Strong", Icon: TbBrandReactNative },
+  { name: ".NET MAUI", level: "Mobile & Desktop", Icon: SiDotnet },
+  { name: "React / Next.js & UI/UX", level: "Primary", Icon: SiReact },
+  { name: "React Native", level: "Mobile", Icon: TbBrandReactNative },
   { name: "Azure Cloud", level: "Primary", Icon: TbBrandAzure },
-  { name: "Docker & K8s", level: "Strong", Icon: SiDocker },
+  { name: "Semantic Kernel / RAG", level: "Agentic AI", Icon: SiDotnet },
   { name: "TypeScript", level: "Primary", Icon: SiTypescript },
-  { name: "MSSQL / Azure SQL", level: "Strong", Icon: SiDotnet },
+  { name: "Docker & K8s", level: "Strong", Icon: SiDocker },
 ];
 
 const steps = [
-  { step: "01", title: "Share Requirements", desc: "Tell us your stack, team size, and timeline. We'll propose the right team composition." },
-  { step: "02", title: "Team Matching", desc: "We handpick engineers matching your stack. Interview them before committing." },
-  { step: "03", title: "Onboarding", desc: "Your team integrates into your workflow — Slack, Jira, GitHub, daily standups." },
-  { step: "04", title: "Ongoing Delivery", desc: "Two-week sprints, AI-assisted code reviews. Scale up or down as needed." },
+  { step: "01", title: "Share Requirements", desc: "Tell us your stack, team size, and timeline. We propose the right squad shape within 24 hours." },
+  { step: "02", title: "Team Matching", desc: "Handpicked engineers aligned to your architecture. Interview every candidate before committing." },
+  { step: "03", title: "Onboarding", desc: "Direct integration into Slack, Jira, GitHub, and daily standups — no middleman friction." },
+  { step: "04", title: "Ongoing Delivery", desc: "Two-week sprints, automated reviews, and transparent velocity. Scale up or down monthly." },
 ];
 
 const teams = [
-  { title: "SaaS Development Team", members: "2x .NET Backend + 2x React Frontend + 1x Azure DevOps", best: "Building or scaling a SaaS platform" },
-  { title: "Blazor Full-Stack Team", members: "2x Blazor/.NET + 1x MAUI Mobile + 1x Azure Cloud", best: "Microsoft-ecosystem web + mobile products" },
+  { title: "SaaS Development Team", members: "2x .NET Backend + 2x React Frontend + 1x Azure DevOps", best: "Building or scaling a multi-tenant SaaS platform" },
+  { title: "Blazor Full-Stack Team", members: "2x Blazor/.NET + 1x .NET MAUI (Mobile & Desktop) + 1x Azure Cloud", best: "Microsoft-ecosystem web, mobile & desktop products" },
   { title: "API & Microservices Team", members: "3x .NET Core + 1x Docker/K8s + 1x QA Automation", best: "Backend platform engineering at scale" },
 ];
 
-const LEVEL_CHIP: Record<string, string> = {
-  Primary: "!border-cyan-300/30 !bg-cyan-400/10 !text-cyan-200",
-  Specialized: "!border-violet-300/30 !bg-violet-400/10 !text-violet-200",
-  Strong: "",
-};
-
 export function HireContent() {
+  const [selected, setSelected] = useState<string[]>(["lead", "dotnet", "react"]);
+  const toggle = (id: string) =>
+    setSelected((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  const count = selected.length;
+  const tier = count === 0 ? "Choose roles" : count <= 2 ? "Starter Squad" : count <= 4 ? "Growth Squad" : "Scale Pod";
+  const eta = count === 0 ? "—" : count <= 2 ? "1–2 weeks" : count <= 4 ? "2 weeks" : "2–4 weeks";
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -49,211 +61,255 @@ export function HireContent() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-ink-950">
-        <div className="orb orb-a w-[460px] h-[460px] -top-40 -left-32 bg-cyan-500/20" />
-        <div className="orb orb-b w-[520px] h-[520px] -top-24 right-[-15%] bg-violet-600/20" />
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent to-ink-950 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 md:pt-40 pb-20">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              className="dark-badge"
-            >
-              IT Outstaffing
-            </motion.div>
-            <SplitText
-              as="h1"
-              inView={false}
-              delay={0.1}
-              className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-white mb-6"
-              segments={[
-                { text: "Hire .NET, Blazor & React Developers" },
-                { text: "from Nepal", className: "text-gradient-ai" },
-              ]}
-            />
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="dark-sub mb-8"
-            >
-              Scale your engineering capacity with AI-adept Microsoft-ecosystem developers. We handle recruiting, retention, and operations — you get a high-performing remote team that ships.
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.8 }}
-            >
-              <Magnetic>
-                <Link href="/contact" className="group btn-glow">
-                  Start a Conversation <HiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+
+      {/* Royal Navy Split Hero */}
+      <section className="bg-pearl pt-[108px] md:pt-[120px] pb-12 md:pb-16">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="navy-surface rounded-[28px] p-7 sm:p-10 lg:p-14 grid lg:grid-cols-[1.08fr_0.92fr] gap-8 lg:gap-12 items-center">
+            <div>
+              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-apricot-200 mb-3">
+                Microsoft &amp; Full-Stack Outstaffing · Dedicated Teams
+              </span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-[-0.03em] leading-[1.02] text-white mb-5">
+                Hire .NET (dotnet), Multi-Platform, Web &amp; AI Developers from Nepal
+              </h1>
+              <p className="text-[16px] text-white/80 leading-relaxed max-w-xl mb-8">
+                Scale your roadmap with senior Microsoft-ecosystem (.NET Core, Blazor, .NET MAUI, Azure), React/Next.js web design, React Native, and RAG &amp; agentic AI engineers — embedded directly in your workflow.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href="#composer" className="btn-apricot">
+                  Compose Your Squad <HiArrowRight className="w-4 h-4" />
+                </a>
+                <Link href="/contact" className="btn-white-pill">
+                  Start a Conversation
                 </Link>
-              </Magnetic>
-            </motion.div>
+              </div>
+            </div>
+
+            <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-white/15 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.42)]">
+              <Image
+                src="/img/art/global-squads-3d.jpg"
+                alt="Dedicated engineering teams collaborating globally from Kathmandu"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Squad Composer */}
+      <section id="composer" className="bleed-band-white scroll-mt-24">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+            <div>
+              <span className="bleed-eyebrow mb-2.5">Squad Composer</span>
+              <h2 className="bleed-title text-3xl sm:text-5xl">Build your ideal team shape.</h2>
+            </div>
+            <p className="text-sm text-ink-500 max-w-md">
+              Toggle the roles your roadmap needs to estimate recommended squad size and onboarding speed.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3.5">
+              {ROLES.map((r) => {
+                const active = selected.includes(r.id);
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => toggle(r.id)}
+                    className={`text-left rounded-[22px] p-5 border transition-all duration-200 flex items-start justify-between gap-3 ${
+                      active
+                        ? "bg-peach border-apricot-500 shadow-[0_14px_30px_-20px_rgba(234,88,12,0.3)]"
+                        : "bg-pearl border-ink-950/[0.09] hover:border-navy-900/35"
+                    }`}
+                  >
+                    <div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-navy-900 block mb-1">
+                        {r.badge}
+                      </span>
+                      <div className="font-display text-lg font-extrabold text-ink-950">{r.label}</div>
+                      <div className="text-xs text-ink-500 mt-0.5">{r.desc}</div>
+                    </div>
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border ${
+                        active ? "bg-apricot-500 border-apricot-500 text-white" : "bg-white border-ink-950/15 text-ink-400"
+                      }`}
+                    >
+                      {active ? <HiCheck className="w-4 h-4" /> : "+"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-5 rounded-[28px] navy-surface p-7">
+              <div className="flex items-start justify-between gap-4 pb-5 border-b border-white/15 mb-5">
+                <div>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-white/70 block">
+                    Selected Engineers
+                  </span>
+                  <div className="font-display text-6xl font-extrabold text-white leading-none mt-1">
+                    {count}
+                  </div>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-white text-navy-900 font-mono text-[10.5px] font-bold uppercase tracking-[0.08em]">
+                  {tier}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 mb-5">
+                <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+                  <span className="font-mono text-[10px] text-white/70 uppercase block">Onboarding</span>
+                  <b className="font-display text-base text-white">{eta}</b>
+                </div>
+                <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+                  <span className="font-mono text-[10px] text-white/70 uppercase block">Overlap</span>
+                  <b className="font-display text-base text-white">US / EU / AU</b>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 min-h-[34px] mb-6">
+                {count > 0 ? (
+                  ROLES.filter((r) => selected.includes(r.id)).map((r) => (
+                    <span key={r.id} className="px-3 py-1 rounded-full bg-white/95 text-ink-950 text-xs font-bold">
+                      {r.label}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-xs text-white/80">Pick at least one role to configure your squad.</span>
+                )}
+              </div>
+
+              <Link href="/contact" className="btn-apricot w-full">
+                Request This Squad <HiArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Process */}
-      <section className="dark-section overflow-hidden">
-        <div className="absolute inset-0 bg-aurora opacity-30 pointer-events-none" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mb-14">
-            <div className="dark-badge">Process</div>
-            <h2 className="dark-title mb-5">
-              How It <span className="text-gradient-ai">Works</span>
-            </h2>
-            <p className="dark-sub">From first conversation to daily delivery</p>
-          </Reveal>
-          <Stagger className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <section className="bleed-section">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="mb-12">
+            <span className="bleed-eyebrow mb-2.5">Process</span>
+            <h2 className="bleed-title text-3xl sm:text-5xl">How it works.</h2>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {steps.map((s, i) => (
-              <StaggerItem key={s.step} className="relative">
-                <div className="glass-hover p-6 h-full">
-                  <div className="flex items-center gap-3 mb-5">
-                    <span className="font-mono text-xs text-cyan-300/90 px-2 py-1 rounded-md border border-cyan-300/20 bg-cyan-400/[0.06]">
-                      {s.step}
-                    </span>
-                    <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-sm text-white/55 leading-relaxed">{s.desc}</p>
-                </div>
-                {i < steps.length - 1 && (
-                  <motion.div
-                    aria-hidden
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.3 + i * 0.2 }}
-                    className="hidden lg:block absolute top-[2.35rem] left-full w-5 h-px origin-left bg-gradient-to-r from-cyan-300/70 to-violet-400/70 overflow-visible"
-                  >
-                    <span className="packet packet-x" style={{ animationDelay: `${i * 0.6}s` }} />
-                  </motion.div>
-                )}
-              </StaggerItem>
+              <motion.div
+                key={s.step}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className="bleed-panel p-6"
+              >
+                <span className="chip-navy mb-5">{s.step}</span>
+                <h3 className="font-display text-lg font-extrabold text-ink-950 mb-2">{s.title}</h3>
+                <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
+              </motion.div>
             ))}
-          </Stagger>
+          </div>
         </div>
       </section>
 
       {/* Tech Expertise */}
-      <section className="dark-section overflow-hidden !pt-0">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mx-auto text-center mb-12">
-            <div className="dark-badge">Expertise</div>
-            <h2 className="dark-title mb-5">
-              Technology <span className="text-gradient-ai">Expertise</span>
-            </h2>
-            <p className="dark-sub mx-auto">Microsoft ecosystem is our home turf</p>
-          </Reveal>
-          <Stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
+      <section className="bleed-band-peach">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="bleed-eyebrow mb-2.5">Expertise</span>
+            <h2 className="bleed-title text-3xl sm:text-5xl mb-3">Technology expertise.</h2>
+            <p className="text-ink-500">Microsoft ecosystem and modern React are our home turf.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 max-w-5xl mx-auto">
             {techs.map((t) => (
-              <StaggerItem key={t.name}>
-                <div className="glass-hover px-4 py-3.5 flex items-center gap-3">
-                  <div className="w-9 h-9 shrink-0 rounded-lg border border-white/10 bg-white/[0.04] flex items-center justify-center text-cyan-200">
-                    <t.Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0 flex-1 text-sm font-medium text-white truncate">{t.name}</div>
-                  <span className={`chip-dark shrink-0 ${LEVEL_CHIP[t.level] ?? ""}`}>{t.level}</span>
+              <div key={t.name} className="rounded-2xl bg-white border border-ink-950/[0.09] px-4 py-3.5 flex items-center gap-3 hover:border-apricot-500/40 transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-pearl border border-ink-950/[0.08] flex items-center justify-center text-navy-900 shrink-0">
+                  <t.Icon className="w-5 h-5" />
                 </div>
-              </StaggerItem>
+                <div className="flex-1 min-w-0 font-display text-sm font-extrabold text-ink-950 truncate">{t.name}</div>
+                <span className={t.level === "Primary" ? "chip-apricot" : "chip-navy"}>{t.level}</span>
+              </div>
             ))}
-          </Stagger>
+          </div>
         </div>
       </section>
 
-      {/* AI-Adept */}
-      <section className="dark-section overflow-hidden">
-        <div className="orb orb-b w-[420px] h-[420px] top-10 left-[-10%] bg-cyan-500/10" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mx-auto text-center mb-12">
-            <div className="dark-badge">How We Work</div>
-            <h2 className="dark-title mb-5">
-              <span className="text-gradient-ai">AI-Adept</span> Engineering
-            </h2>
-            <p className="dark-sub mx-auto">Every developer at Ojas leverages AI agents in their daily workflow — from code generation and automated testing to PR reviews and documentation. The result: consistent quality, fewer bugs, faster delivery.</p>
-          </Reveal>
-          <Stagger className="grid sm:grid-cols-3 gap-4 max-w-5xl mx-auto">
-            {[{title:"Code Quality",desc:"AI-assisted reviews catch edge cases before they reach production"},{title:"Faster Delivery",desc:"Boilerplate eliminated. Engineers focus on business logic"},{title:"Knowledge Capture",desc:"Auto-generated docs and specs that stay current"}].map((item) => (
-              <StaggerItem key={item.title} className="h-full">
-                <div className="glass-hover p-6 h-full">
-                  <HiCheckCircle className="w-5 h-5 text-cyan-300 mb-4" />
-                  <h3 className="font-display text-base font-semibold text-white mb-1.5">{item.title}</h3>
-                  <p className="text-sm text-white/55 leading-relaxed">{item.desc}</p>
-                </div>
-              </StaggerItem>
+      {/* AI-Adept + Example Teams */}
+      <section className="bleed-section">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl mb-10">
+            <span className="bleed-eyebrow mb-2.5">How We Work</span>
+            <h2 className="bleed-title text-3xl sm:text-5xl mb-3">AI-adept engineering.</h2>
+            <p className="text-[15.5px] text-ink-500 leading-relaxed">
+              Every engineer at Ojas uses AI tooling daily for reviews, tests, and specs — keeping code quality high and delivery fast without shortcuts.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4 mb-14">
+            {[
+              { title: "Code Quality", desc: "AI-assisted reviews catch edge cases before code hits production." },
+              { title: "Faster Delivery", desc: "Boilerplate eliminated so engineers focus on core product logic." },
+              { title: "Knowledge Capture", desc: "Documentation and technical specs stay current automatically." },
+            ].map((item) => (
+              <div key={item.title} className="bleed-card p-6">
+                <HiCheckCircle className="w-5 h-5 text-apricot-500 mb-3" />
+                <h3 className="font-display text-lg font-extrabold text-ink-950 mb-1.5">{item.title}</h3>
+                <p className="text-sm text-ink-500 leading-relaxed">{item.desc}</p>
+              </div>
             ))}
-          </Stagger>
-        </div>
-      </section>
+          </div>
 
-      {/* Team Examples */}
-      <section className="dark-section overflow-hidden !pt-0">
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl mb-12">
-            <div className="dark-badge">Team Configurations</div>
-            <h2 className="dark-title mb-5">
-              Example <span className="text-gradient-ai">Team Compositions</span>
-            </h2>
-            <p className="dark-sub">Mix and match based on your needs</p>
-          </Reveal>
-          <Stagger className="grid md:grid-cols-3 gap-4">
+          <div className="mb-8">
+            <span className="bleed-eyebrow mb-2">Team Configurations</span>
+            <h2 className="bleed-title text-3xl sm:text-4xl">Example team compositions.</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-5 mb-6">
             {teams.map((t, i) => (
-              <StaggerItem key={t.title} className="h-full">
-                <div
-                  className={`glass-hover p-7 h-full flex flex-col ${
-                    i === 0 ? "border-beam bg-gradient-to-b from-cyan-500/[0.07] to-transparent" : ""
-                  }`}
-                >
-                  <span className="font-mono text-xs text-white/50 mb-5">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="font-display text-xl font-semibold text-white mb-4">{t.title}</h3>
-                  <p className="font-mono text-xs leading-relaxed text-cyan-100/80 mb-5">{t.members}</p>
-                  <p className="mt-auto pt-4 border-t border-white/[0.06] text-sm text-white/55">{t.best}</p>
-                </div>
-              </StaggerItem>
+              <div
+                key={t.title}
+                className={`rounded-[24px] p-7 border flex flex-col ${
+                  i === 0 ? "bg-peach border-apricot-500/30" : "bg-white border-ink-950/[0.09]"
+                }`}
+              >
+                <span className="font-mono text-xs text-apricot-500 font-semibold mb-4">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-display text-xl font-extrabold text-ink-950 mb-3">{t.title}</h3>
+                <p className="font-mono text-xs leading-relaxed text-navy-900 mb-5">{t.members}</p>
+                <p className="mt-auto pt-4 border-t border-ink-950/[0.08] text-sm text-ink-500">{t.best}</p>
+              </div>
             ))}
-          </Stagger>
-          <Reveal className="mt-6">
-            <div className="glass p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center">
-                <HiClock className="w-5 h-5 text-paper" />
-              </div>
-              <div>
-                <p className="text-sm text-white/75"><span className="font-semibold text-white">Timezone aligned:</span> Nepal Time (NPT) overlaps with EST morning and PST afternoon — enabling real-time standups and pair programming.</p>
-                <p className="text-xs text-white/55 mt-1">Custom team compositions available. Tell us what you need.</p>
-              </div>
+          </div>
+
+          <div className="bleed-panel p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="w-11 h-11 rounded-2xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+              <HiClock className="w-5 h-5" />
             </div>
-          </Reveal>
+            <div>
+              <p className="text-sm text-ink-700">
+                <strong className="text-ink-950">Timezone aligned:</strong> Nepal Time (NPT) overlaps with US EST mornings and PST afternoons — supporting real-time standups and pair programming.
+              </p>
+              <p className="text-xs text-ink-500 mt-0.5">Custom team compositions available on request.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-ink-950 py-24 md:py-28 border-t border-white/[0.06]">
-        <div className="absolute inset-0 bg-aurora opacity-50 pointer-events-none" />
-        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
-        <Reveal className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <SplitText
-            as="h2"
-            className="dark-title mb-4"
-            segments={[
-              { text: "Ready to" },
-              { text: "Scale Your Team?", className: "text-gradient-ai" },
-            ]}
-          />
-          <p className="dark-sub mx-auto mb-8">We&apos;ll propose the right team within 24 hours.</p>
-          <Magnetic>
-            <Link href="/contact" className="group btn-glow">
-              Get Started <HiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+      <section className="bleed-section !pt-0">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="navy-surface rounded-[28px] px-6 py-14 md:py-16 text-center">
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white mb-4">Ready to scale your team?</h2>
+            <p className="text-white/80 text-base md:text-lg max-w-xl mx-auto mb-8">We&apos;ll propose the right engineering squad within 24 hours.</p>
+            <Link href="/contact" className="btn-apricot !px-7 !py-3.5">
+              Get Started <HiArrowRight className="w-4 h-4" />
             </Link>
-          </Magnetic>
-        </Reveal>
+          </div>
+        </div>
       </section>
     </>
   );

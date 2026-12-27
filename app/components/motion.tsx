@@ -254,7 +254,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="fixed top-0 inset-x-0 h-[2px] origin-left z-[60] bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400"
+      className="fixed top-0 inset-x-0 h-[3px] origin-left z-[60] bg-gradient-to-r from-navy-900 via-navy-700 to-apricot-500"
     />
   );
 }

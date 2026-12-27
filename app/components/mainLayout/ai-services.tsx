@@ -1,161 +1,136 @@
 "use client";
-import { motion } from "framer-motion";
-import { SplitText } from "@/app/components/motion";
+import Image from "next/image";
 import Link from "next/link";
-import { IconType } from "react-icons";
-import {
-  HiArrowRight,
-  HiChatAlt2,
-  HiCube,
-  HiDocumentSearch,
-  HiLightningBolt,
-  HiPuzzle,
-  HiShieldCheck,
-  HiUserGroup,
-} from "react-icons/hi";
+import { useState } from "react";
+import { HiArrowRight } from "react-icons/hi";
 
-interface Service {
-  icon: IconType;
-  title: string;
-  desc: string;
-  points: string[];
-  span: string;
-  feature?: boolean;
-}
-
-const services: Service[] = [
+const CAPS = [
   {
-    icon: HiDocumentSearch,
-    title: "RAG & knowledge assistants",
-    desc: "Assistants that answer from your documents, tickets, and databases — with citations your team can verify, and access rules that match who is asking.",
-    points: ["Hybrid search + reranking", "Cited, grounded answers", "Per-user permissions"],
-    span: "md:col-span-2 md:row-span-2",
-    feature: true,
+    id: "teams",
+    label: ".NET & Dedicated Teams",
+    kicker: "01 · MICROSOFT & FULL-STACK SQUADS",
+    title: "Dedicated .NET (dotnet) & React Teams",
+    desc: "Senior Microsoft-ecosystem (.NET Core, C#, Blazor, .NET MAUI, Azure) and React/Next.js squads embedded in your sprint cadence with US/EU overlap.",
+    img: "/img/art/global-squads-3d.jpg",
+    href: "/hire-developers",
+    cta: "Configure a Squad",
   },
   {
-    icon: HiPuzzle,
-    title: "LLM integration",
-    desc: "Add AI features to the product you already run — .NET, React, or mobile — without rewriting it.",
-    points: ["Azure OpenAI, Claude, open models", "Streaming UX", "Cost & latency budgets"],
-    span: "",
+    id: "web",
+    label: "Web Design & SaaS",
+    kicker: "02 · WEB DESIGN & FULL-STACK",
+    title: "Website Design & Custom Web Apps",
+    desc: "Modern UI/UX website design in Nepal and high-performance web platforms built with Next.js, React, Blazor, .NET (dotnet) Core, and PostgreSQL.",
+    img: "/img/portfolio/leanlaw-web.png",
+    ui: true,
+    href: "/portfolio",
+    cta: "View Web & Design Work",
   },
   {
-    icon: HiLightningBolt,
-    title: "AI agents & automation",
-    desc: "Agents that call your APIs and finish multi-step work, with a human approving what matters.",
-    points: ["Tool calling", "Human-in-the-loop", "Audit trail"],
-    span: "",
+    id: "mobile",
+    label: "Mobile & Desktop",
+    kicker: "03 · MULTI-PLATFORM APPS",
+    title: "Multi-Platform Mobile & Desktop Apps",
+    desc: "Production iOS, Android, Windows & macOS applications engineered with .NET MAUI (multi-platform mobile & desktop) and React Native.",
+    img: "/img/portfolio/searchmed-scheduler-imac.webp",
+    ui: true,
+    href: "/portfolio",
+    cta: "See Multi-Platform Apps",
   },
   {
-    icon: HiChatAlt2,
-    title: "Conversational assistants",
-    desc: "In-app chat for customers or staff, like the AI health assistant we built for SearchMed's patient app.",
-    points: ["Web, iOS, Android", "Escalation to humans"],
-    span: "",
+    id: "cloud",
+    label: "Azure & DevOps",
+    kicker: "04 · MICROSOFT CLOUD",
+    title: "Azure Cloud & DevOps",
+    desc: "Azure cloud architecture, AKS Kubernetes, Docker & CI/CD automation keeping production platforms reliable at 99.9% SLA.",
+    img: "/img/art/engineering-prism-3d.jpg",
+    href: "/hire-developers",
+    cta: "Meet Cloud Engineers",
   },
   {
-    icon: HiCube,
-    title: "Document intelligence",
-    desc: "Turn PDFs, forms, and contracts into structured data your systems can use.",
-    points: ["Extraction & classification", "Validation rules"],
-    span: "",
+    id: "products",
+    label: "Owned Products",
+    kicker: "05 · PRODUCTS",
+    title: "Owned SaaS Products",
+    desc: "We design, build, and operate our own software — led by easyShram, an independent compliance SaaS platform for agencies in Nepal.",
+    img: "/img/portfolio/easyshram-web.png",
+    ui: true,
+    href: "https://easyshram.com",
+    ext: true,
+    cta: "Visit easyshram.com",
   },
   {
-    icon: HiShieldCheck,
-    title: "Evaluation & guardrails",
-    desc: "Test sets, regression evals, and safety checks so quality is measured, not assumed.",
-    points: ["Faithfulness scoring", "PII redaction", "Prompt-injection defenses"],
-    span: "md:col-span-2",
-  },
-  {
-    icon: HiUserGroup,
-    title: "Dedicated AI engineering pods",
-    desc: "A small team of AI and full-stack engineers who join your standups and own an AI roadmap with you.",
-    points: ["AI + .NET / React engineers", "Scale up or down monthly"],
-    span: "md:col-span-2",
+    id: "ai",
+    label: "AI, RAG & Agents",
+    kicker: "06 · AGENTIC AI & RAG",
+    title: "AI Assistants, RAG & Agentic Workflows",
+    desc: "Custom AI assistants, cited RAG pipelines, and multi-step tool-calling agentic workflows built with Semantic Kernel, LangChain, Azure OpenAI & Claude.",
+    img: "/img/art/hero-sculpture.jpg",
+    href: "/#rag",
+    cta: "See RAG & Agentic AI",
   },
 ];
 
 export function AiServices() {
-  return (
-    <section className="dark-section overflow-hidden">
-      <div className="absolute inset-0 bg-aurora opacity-50 pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="ai" aria-hidden className="absolute -top-px scroll-mt-24 md:scroll-mt-32" />
-        <motion.div
-          initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true }}
-          className="max-w-3xl mb-14 md:mb-16"
-        >
-          <div className="dark-badge">AI Integration</div>
-          <SplitText className="dark-title mb-5" segments={[{ text: "From prototype to" }, { text: "production AI.", className: "text-gradient-ai" }]} />
-          <p className="dark-sub">
-            Most AI demos never ship. We build the parts that make AI dependable in a real
-            product: retrieval, permissions, evaluation, monitoring, and the software around it.
-          </p>
-        </motion.div>
+  const [active, setActive] = useState("teams");
+  const current = CAPS.find((c) => c.id === active) ?? CAPS[0];
 
-        <div className="grid md:grid-cols-4 gap-4">
-          {services.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: i * 0.06 }}
-              className={`group glass-hover p-6 md:p-7 flex flex-col ${s.span} ${
-                s.feature ? "ring-gradient bg-gradient-to-br from-cyan-500/[0.08] via-transparent to-violet-500/[0.08]" : ""
+  return (
+    <section id="capabilities" className="bleed-section scroll-mt-24">
+      <div id="ai" aria-hidden className="absolute -top-px scroll-mt-24" />
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+        <span className="bleed-eyebrow mb-2.5">Capabilities</span>
+        <h2 className="bleed-title text-4xl sm:text-5xl mb-6">
+          Six disciplines, one studio.
+        </h2>
+
+        <div className="flex flex-wrap gap-2 border-b border-ink-950/[0.09] pb-4 mb-7">
+          {CAPS.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              onClick={() => setActive(c.id)}
+              className={`px-4 py-2 rounded-full text-[13px] font-bold transition-all ${
+                active === c.id
+                  ? "bg-navy-900 text-white shadow-sm"
+                  : "text-ink-500 hover:bg-peach hover:text-apricot-600"
               }`}
             >
-              <div
-                className={`w-11 h-11 rounded-xl flex items-center justify-center mb-5 ${
-                  s.feature
-                    ? "bg-gradient-to-br from-cyan-400 to-violet-500 text-paper"
-                    : "bg-white/[0.06] text-cyan-200 border border-white/10"
-                }`}
-              >
-                <s.icon className="w-5 h-5" />
-              </div>
-              <h3 className={`font-display font-semibold text-white mb-2 ${s.feature ? "text-2xl md:text-3xl" : "text-lg"}`}>
-                {s.title}
-              </h3>
-              <p className={`text-white/55 leading-relaxed ${s.feature ? "text-base max-w-md" : "text-sm"}`}>{s.desc}</p>
-
-              {s.feature && (
-                <div className="theme-dark mt-8 mb-2 rounded-xl border border-white/[0.06] bg-ink-900 p-4 font-mono text-[11px] leading-relaxed text-white/50">
-                  <div><span className="text-violet-300">const</span> answer = <span className="text-cyan-300">await</span> rag.ask(question, {"{"}</div>
-                  <div className="pl-4">user: <span className="text-emerald-300">session.user</span>,</div>
-                  <div className="pl-4">topK: <span className="text-amber-200">8</span>, rerank: <span className="text-amber-200">true</span>,</div>
-                  <div className="pl-4">requireCitations: <span className="text-amber-200">true</span></div>
-                  <div>{"});"}</div>
-                </div>
-              )}
-
-              {s.feature && (
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-white/50">
-                  {["documents", "chunks", "embeddings", "retrieve", "rerank", "cited answer"].map((step, i, all) => (
-                    <span key={step} className="flex items-center gap-2">
-                      <span className={`px-2 py-1 rounded-md border ${i === all.length - 1 ? "border-cyan-300/40 text-cyan-200 bg-cyan-400/10" : "border-white/10 bg-white/[0.03]"}`}>{step}</span>
-                      {i < all.length - 1 && <span className="text-white/25">→</span>}
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-auto pt-5 flex flex-wrap gap-1.5">
-                {s.points.map((p) => (
-                  <span key={p} className="chip-dark">{p}</span>
-                ))}
-              </div>
-
-              {s.feature && (
-                <Link href="/#rag" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-200 hover:text-white transition-colors">
-                  How our RAG pipeline works <HiArrowRight className="w-4 h-4" />
-                </Link>
-              )}
-            </motion.div>
+              {c.label}
+            </button>
           ))}
+        </div>
+
+        <div className="bleed-panel p-6 sm:p-9 grid lg:grid-cols-[1.02fr_0.98fr] gap-8 items-center">
+          <div>
+            <span className="bleed-eyebrow mb-2">{current.kicker}</span>
+            <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-ink-950 mb-3 leading-tight">
+              {current.title}
+            </h3>
+            <p className="text-[15.5px] text-ink-500 leading-relaxed mb-6 max-w-xl">
+              {current.desc}
+            </p>
+            {current.ext ? (
+              <a href={current.href} target="_blank" rel="noopener noreferrer" className="btn-apricot !py-2.5 !px-5 !text-[13px]">
+                {current.cta} ↗
+              </a>
+            ) : (
+              <Link href={current.href} className="btn-navy !py-2.5 !px-5 !text-[13px]">
+                {current.cta} <HiArrowRight className="w-4 h-4" />
+              </Link>
+            )}
+          </div>
+
+          <div className="relative aspect-[16/10] rounded-[20px] overflow-hidden bg-peach border border-ink-950/[0.08]">
+            <Image
+              key={current.img}
+              src={current.img}
+              alt={current.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className={current.ui ? "object-cover object-top" : "object-cover"}
+            />
+          </div>
         </div>
       </div>
     </section>

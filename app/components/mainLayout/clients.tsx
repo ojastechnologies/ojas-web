@@ -1,85 +1,69 @@
 "use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { HiArrowRight } from "react-icons/hi";
 import { SiAppstore } from "react-icons/si";
 import { SEARCHMED_PATIENT_APP_URL } from "@/app/constants";
 
-// Logos come in mixed formats (dark-on-transparent, white-on-transparent,
-// white background), so each one picks the tile that keeps it legible.
 const clients = [
-  { name: "SearchMed", logo: "/img/clients/searchmed.png", w: 36, h: 36, tile: "light", label: true },
-  { name: "LeanLaw", logo: "/img/clients/leanlaw.png", w: 110, h: 31, tile: "light", label: false },
-  { name: "AeroTechLabs", logo: "/img/clients/aerotechlabs.png", w: 130, h: 29, tile: "dark", label: false },
-  { name: "Vision Sign Advertising", logo: "/img/clients/visionsign.png", w: 70, h: 37, tile: "light", label: false },
-] as const;
-
-// Clients without a logo file yet are shown as a monogram + name.
-const textClients = [{ name: "Tarangini Foundation", monogram: "T" }];
+  { name: "SearchMED", logo: "/img/clients/searchmed-wordmark.png", w: 114, h: 38, dark: false, label: false, cls: "h-[30px] w-auto" },
+  { name: "LeanLaw", logo: "/img/clients/leanlaw.png", w: 102, h: 28, dark: false, label: false, cls: "h-[26px] w-auto" },
+  { name: "AeroTechLabs", logo: "/img/clients/aerotechlabs.png", w: 112, h: 24, dark: true, label: false, cls: "h-[18px] w-auto" },
+  { name: "Vision Sign Advertising", logo: "/img/clients/visionsign.png", w: 68, h: 34, dark: false, label: false, cls: "h-[32px] w-auto" },
+  { name: "easyShram", logo: "/img/clients/easyshram.png", w: 28, h: 28, dark: false, label: true, round: true, cls: "h-[28px] w-[28px]" },
+];
 
 export function Clients() {
   return (
-    <section className="relative bg-ink-950 border-y border-white/[0.06] py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
-          <p className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50 lg:max-w-[10rem]">
-            Trusted by teams in the US &amp; Nepal
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 flex-1">
-            {clients.map((c, i) => (
-              <motion.div
+    <section className="bg-white border-b border-ink-950/[0.09] py-6">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3.5">
+            {clients.map((c) => (
+              <div
                 key={c.name}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className={`h-14 px-5 rounded-xl flex items-center gap-2.5 ${
-                  c.tile === "light" ? "bg-paper border border-white/[0.08] shadow-sm" : "bg-gray-900"
+                className={`inline-flex items-center gap-2.5 ${
+                  c.dark ? "bg-ink-950 px-3 py-1.5 rounded-lg" : ""
                 }`}
               >
-                <Image src={c.logo} alt={c.name} width={c.w} height={c.h} className="object-contain" />
-                {c.label && <span className="text-sm font-semibold text-gray-800">{c.name}</span>}
-              </motion.div>
+                <Image
+                  src={c.logo}
+                  alt={c.name}
+                  width={c.w}
+                  height={c.h}
+                  className={`object-contain ${c.cls} ${c.round ? "rounded-md" : ""}`}
+                />
+                {c.label && (
+                  <span className="font-display text-[15px] font-extrabold text-ink-950">
+                    {c.name}
+                  </span>
+                )}
+              </div>
             ))}
-            {textClients.map((c, i) => (
-              <motion.div
-                key={c.name}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (clients.length + i) * 0.06 }}
-                className="h-14 px-5 rounded-xl flex items-center gap-2.5 bg-paper border border-white/[0.08] shadow-sm"
-              >
-                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-rose-500 to-violet-600 text-paper font-display font-semibold flex items-center justify-center">
-                  {c.monogram}
-                </span>
-                <span className="text-sm font-semibold text-gray-800">{c.name}</span>
-              </motion.div>
-            ))}
+            <div className="inline-flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-500 to-apricot-500 text-white font-display text-xs font-extrabold flex items-center justify-center">
+                T
+              </span>
+              <span className="font-display text-[15px] font-extrabold text-ink-950">Tarangini</span>
+            </div>
           </div>
 
-          {/* Latest launch */}
-          <motion.a
+          <a
             href={SEARCHMED_PATIENT_APP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            className="group glass-hover flex items-center gap-3 px-4 py-3 shrink-0"
+            className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-peach border border-apricot-500/20 text-xs font-semibold text-ink-950 hover:border-navy-900/40 hover:bg-navy-50 transition-all self-start lg:self-auto shrink-0"
           >
-            <div className="w-10 h-10 rounded-xl bg-paper ring-1 ring-black/5 flex items-center justify-center p-1">
-              <Image src="/img/clients/searchmed.png" alt="SearchMed Patient Portal app icon" width={32} height={32} />
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-cyan-300/80">
-                <SiAppstore className="w-3 h-3" /> Now on the App Store
-              </div>
-              <div className="text-sm font-semibold text-white">SearchMed Patient Portal</div>
-            </div>
-            <HiArrowRight className="w-4 h-4 text-white/50 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
-          </motion.a>
+            <Image
+              src="/img/clients/searchmed-mark.png"
+              alt="SearchMED app icon"
+              width={18}
+              height={18}
+              className="rounded-sm object-contain"
+            />
+            <SiAppstore className="w-3.5 h-3.5 text-navy-900" />
+            <span>SearchMED Patient Portal</span>
+            <HiArrowRight className="w-3.5 h-3.5 text-apricot-600 group-hover:translate-x-0.5 transition-transform" />
+          </a>
         </div>
       </div>
     </section>

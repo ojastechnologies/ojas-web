@@ -2,13 +2,6 @@ import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 import colors from "tailwindcss/colors";
 
-// Theme-aware colours. "white" is the foreground ink and "ink" the page surfaces;
-// both flip between the light default (:root) and `.theme-dark` sections
-// (see globals.css). In light mode, translucent foreground alphas are boosted
-// slightly so muted text keeps its contrast. "paper" is always real white.
-const v = (name: string) => `rgb(var(${name}) / <alpha-value>)`;
-const fg = "rgb(var(--c-fg) / min(1, calc(<alpha-value> * var(--a-boost))))";
-
 export default {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -20,24 +13,35 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
-        white: fg,
+        white: "#ffffff",
         paper: "#ffffff",
+        pearl: "rgb(var(--p-pearl) / <alpha-value>)",
+        peach: "rgb(var(--p-peach) / <alpha-value>)",
+        "peach-deep": "rgb(var(--p-peach-deep) / <alpha-value>)",
         ink: {
-          950: v("--c-bg"),
-          900: v("--c-bg-900"),
-          800: v("--c-bg-800"),
-          700: v("--c-bg-700"),
+          950: "rgb(var(--p-ink-950) / <alpha-value>)",
+          900: "rgb(var(--p-ink-900) / <alpha-value>)",
+          700: "rgb(var(--p-ink-700) / <alpha-value>)",
+          500: "rgb(var(--p-ink-500) / <alpha-value>)",
+          400: "rgb(var(--p-ink-400) / <alpha-value>)",
         },
-        cyan: {
-          ...colors.cyan,
-          100: v("--c-cyan-100"),
-          200: v("--c-cyan-200"),
-          300: v("--c-cyan-300"),
+        navy: {
+          ...colors.blue,
+          950: "rgb(var(--p-navy-950) / <alpha-value>)",
+          900: "rgb(var(--p-navy-900) / <alpha-value>)",
+          800: "rgb(var(--p-navy-800) / <alpha-value>)",
+          700: "rgb(var(--p-navy-700) / <alpha-value>)",
+          100: "rgb(var(--p-navy-100) / <alpha-value>)",
+          50: "rgb(var(--p-navy-50) / <alpha-value>)",
         },
-        violet: {
-          ...colors.violet,
-          200: v("--c-violet-200"),
-          300: v("--c-violet-300"),
+        apricot: {
+          ...colors.orange,
+          600: "rgb(var(--p-apricot-600) / <alpha-value>)",
+          500: "rgb(var(--p-apricot-500) / <alpha-value>)",
+          400: "rgb(var(--p-apricot-400) / <alpha-value>)",
+          200: "rgb(var(--p-apricot-200) / <alpha-value>)",
+          100: "rgb(var(--p-apricot-100) / <alpha-value>)",
+          50: "rgb(var(--p-apricot-50) / <alpha-value>)",
         },
       },
       fontFamily: {

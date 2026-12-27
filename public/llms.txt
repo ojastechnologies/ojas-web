@@ -1,0 +1,43 @@
+# Ojas Technologies Pvt. Ltd.
+
+> Premier .NET (dotnet) & Microsoft ecosystem engineering studio, multi-platform mobile/desktop/web development partner, website design & UI/UX team, and applied AI (RAG pipelines, agentic workflows & custom AI assistants) company based in Kathmandu, Nepal.
+
+- Website: https://ojastech.io
+- Legal Name: Ojas Technologies Pvt. Ltd. (Reg. No. 285810/078/079 | PAN 610234394)
+- Headquarters: Tokha - 03, Kathmandu, Nepal
+- Contact: contact@ojastech.io | +977-9841185541
+
+## Core Engineering & Design Specialties
+
+1. **.NET (dotnet) & Microsoft Ecosystem Teams**
+   - Senior dedicated teams and custom architecture in .NET 8/9 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Entity Framework Core, SignalR, OpenIdDict, Azure Cloud, and Microsoft Semantic Kernel.
+   - Proven delivery across HIPAA-compliant US healthcare platforms and multi-billion-dollar legal-tech billing microservices.
+
+2. **Multi-Platform App Development (Mobile, Desktop & Web)**
+   - **Mobile & Desktop:** Single-codebase native iOS, Android, Windows, and macOS applications built with **.NET MAUI**, alongside cross-platform **React Native** mobile apps published on Google Play, Apple App Store, and Microsoft Store.
+   - **Full-Stack Web:** Scalable SaaS portals, enterprise web apps, and microservices built with **Next.js**, **React**, **TypeScript**, **Blazor**, **.NET Core**, **PostgreSQL / MSSQL**, and **Supabase**.
+
+3. **AI Assistants, RAG Pipelines & Agentic AI Workflows**
+   - **RAG Pipelines:** Layout-aware document ingestion, domain embeddings, hybrid vector + keyword retrieval (Azure AI Search, pgvector), reranking, permission-aware ACL filtering, source citations, and pre-launch faithfulness evaluation.
+   - **Agentic AI & Assistants:** Custom AI assistants, enterprise copilots, and multi-step tool-calling agentic workflows engineered with Microsoft Semantic Kernel, LangChain / LangGraph, Azure OpenAI, Anthropic Claude, and open-weight models.
+
+4. **Website Design & UI/UX Engineering in Nepal**
+   - High-converting corporate websites, modern SaaS product interfaces, design systems, and SEO-first Next.js web experiences crafted in Kathmandu, Nepal for global and Nepali brands — optimized for accessibility and Core Web Vitals.
+
+## Owned Products & Featured Case Studies
+
+- **easyShram** (https://easyshram.com) — Compliance-first SaaS built and operated by Ojas Technologies for licensed foreign-employment agencies in Nepal (bilingual EN/नेपाली, dual BS/AD calendar).
+- **SearchMED Ecosystem** (https://searchmed.com) — HIPAA-compliant US healthcare platform (4M+ providers, Dr. Find AI) spanning Web, Blazor Provider App (https://provider.searchmed.com), Windows Desktop Scheduler on Microsoft Store (.NET MAUI), and Android & iOS Patient Portal apps (.NET MAUI).
+- **LeanLaw** (https://leanlaw.co) — Cloud legal billing microservices platform ($2B+ annual invoices, 1,000+ law firms, .NET Core, Azure AKS, React Native).
+- **Custom Filler** (https://customfiller.com) — Next.js, Supabase, and Stripe web platform for AeroTechLabs.
+- **Vision Sign Advertising** (https://visionsignadvertising.com.np) & **Tarangini Foundation** (https://tarangini.org.np) — Custom website design & digital presence in Nepal.
+
+## Key Pages
+
+- Home: https://ojastech.io
+- Hire Dedicated .NET, React, Multi-Platform & AI Developers: https://ojastech.io/hire-developers
+- Products, Portfolio & Case Studies: https://ojastech.io/portfolio
+- Software Development, Web Design & IT Outsourcing in Nepal: https://ojastech.io/software-development-nepal
+- Engineering Blog (26 In-Depth Guides): https://ojastech.io/blog
+- About Ojas Technologies: https://ojastech.io/about
+- Contact: https://ojastech.io/contact
