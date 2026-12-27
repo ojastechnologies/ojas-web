@@ -9,6 +9,8 @@ const testimonials = [
     t: "CTO, SearchMED Inc.",
     l: "Fort Lauderdale, FL",
     logo: "/img/clients/searchmed-mark.png",
+    company: "SearchMED",
+    wide: false,
     dark: false,
   },
   {
@@ -17,6 +19,8 @@ const testimonials = [
     t: "CTO, LeanLaw",
     l: "Boise, ID",
     logo: "/img/clients/leanlaw.png",
+    company: "LeanLaw",
+    wide: true,
     dark: false,
   },
   {
@@ -25,6 +29,8 @@ const testimonials = [
     t: "CEO, AeroTechLabs",
     l: "Fort Lauderdale, FL",
     logo: "/img/clients/aerotechlabs.png",
+    company: "AeroTechLabs",
+    wide: true,
     dark: true,
   },
 ];
@@ -49,12 +55,12 @@ export function Testimonials() {
                 &ldquo;{t.q}&rdquo;
               </blockquote>
               <figcaption className="flex items-center gap-3 pt-5 border-t border-ink-950/[0.08]">
-                <div className={`w-11 h-11 rounded-xl flex items-center justify-center p-1.5 border border-ink-950/[0.08] shrink-0 ${t.dark ? "bg-ink-950" : "bg-pearl"}`}>
-                  <Image src={t.logo} alt={t.t} width={36} height={36} className="object-contain max-h-7 w-auto" />
+                <div className={`${t.wide ? "w-24 px-2" : "w-11 p-1.5"} h-11 rounded-xl flex items-center justify-center border border-ink-950/[0.08] shrink-0 ${t.dark ? "bg-ink-950" : "bg-pearl"}`}>
+                  <Image src={t.logo} alt={`${t.company} logo`} width={t.wide ? 80 : 36} height={36} className="object-contain max-h-7 w-auto h-auto" />
                 </div>
                 <div className="min-w-0">
                   <div className="font-display text-sm font-extrabold text-ink-950">{t.n}</div>
-                  <div className="text-xs text-ink-500 truncate">{t.t} · {t.l}</div>
+                  <div className="text-xs text-ink-500">{t.t} · {t.l}</div>
                 </div>
               </figcaption>
             </figure>
