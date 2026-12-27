@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { useEffect } from "react";
 
 // False on the server and for the first page a visitor opens. That page must be
@@ -13,13 +12,5 @@ export default function Template({ children }: { children: React.ReactNode }) {
     hasLoaded = true;
   }, []);
 
-  return (
-    <motion.div
-      initial={hasLoaded ? { opacity: 0 } : false}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={hasLoaded ? "page-fade" : undefined}>{children}</div>;
 }

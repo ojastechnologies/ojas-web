@@ -1,12 +1,11 @@
 "use client";
-import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RiCloseLine, RiMenuLine } from "react-icons/ri";
 import { NAV_ITEMS, SOCIAL_LINKS } from "@/app/constants";
-import { ScrollProgress } from "@/app/components/motion";
+import { ScrollProgress } from "@/app/components/page-effects";
 
 function isActive(pathname: string, href: string) {
   if (href.includes("#")) return false;
@@ -17,7 +16,6 @@ export const Navbar = () => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const { scrollY } = useScroll();
   const pinnedUntil = useRef(0);
 
   useEffect(() => {
@@ -38,21 +36,28 @@ export const Navbar = () => {
     };
   }, []);
 
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    if (Date.now() < pinnedUntil.current) return;
-    setHidden(y > prev && y > 240 && !open);
-  });
+  // Slide away when scrolling down, come back when scrolling up.
+  useEffect(() => {
+    let prev = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const down = y > prev;
+      prev = y;
+      if (Date.now() < pinnedUntil.current) return;
+      setHidden(down && y > 240 && !open);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
 
   return (
     <>
       <ScrollProgress />
-      <motion.nav
-        initial={{ y: -72, opacity: 0 }}
-        animate={{ y: hidden ? -92 : 0, opacity: 1 }}
-        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+      <nav
         aria-label="Primary navigation"
-        className="fixed top-4 inset-x-0 z-50 px-3 flex flex-col items-center pointer-events-none"
+        className={`nav-enter fixed top-4 inset-x-0 z-50 px-3 flex flex-col items-center pointer-events-none transition-transform duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hidden ? "-translate-y-[92px]" : ""
+        }`}
       >
         <div className="pointer-events-auto w-full max-w-[1160px] bg-white/90 backdrop-blur-xl border border-white/95 rounded-full pl-3 pr-2 py-2 flex items-center justify-between gap-3 shadow-[0_18px_46px_-18px_rgba(15,23,42,0.18)] ring-1 ring-ink-950/[0.06]">
           {/* Real Ojas Logo */}
@@ -111,58 +116,53 @@ export const Navbar = () => {
         </div>
 
         {/* Mobile Floating Dropdown */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
-              className="lg:hidden pointer-events-auto w-full max-w-[1160px] mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-ink-950/[0.09] p-4 shadow-[0_24px_60px_-20px_rgba(17,24,39,0.28)]"
-            >
-              <div className="space-y-1">
-                {NAV_ITEMS.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={`block px-4 py-2.5 rounded-2xl text-sm font-semibold transition-colors ${
-                      isActive(pathname, item.href)
-                        ? "bg-peach text-apricot-600"
-                        : "text-ink-700 hover:bg-peach/60"
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </div>
-              <div className="border-t border-ink-950/[0.08] mt-3 pt-3 flex items-center justify-between gap-3">
-                <div className="flex gap-2">
-                  {SOCIAL_LINKS.map(({ Icon, href, name }) => (
-                    <a
-                      key={href}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-9 h-9 rounded-full border border-ink-950/10 flex items-center justify-center text-ink-700 hover:text-apricot-600"
-                      aria-label={name}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </a>
-                  ))}
-                </div>
-                <Link
-                  href="/contact"
-                  className="btn-apricot !px-5 !py-2.5 !text-xs"
-                  onClick={() => setOpen(false)}
+        <div
+          // Always in the page so it can fade both ways; `invisible` keeps it out of reach when closed
+          className={`lg:hidden w-full max-w-[1160px] mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-ink-950/[0.09] p-4 shadow-[0_24px_60px_-20px_rgba(17,24,39,0.28)] transition-all duration-[220ms] ease-out ${
+            open ? "pointer-events-auto" : "invisible opacity-0 -translate-y-2 scale-[0.98]"
+          }`}
+        >
+          <div className="space-y-1">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`block px-4 py-2.5 rounded-2xl text-sm font-semibold transition-colors ${
+                  isActive(pathname, item.href)
+                    ? "bg-peach text-apricot-600"
+                    : "text-ink-700 hover:bg-peach/60"
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+          <div className="border-t border-ink-950/[0.08] mt-3 pt-3 flex items-center justify-between gap-3">
+            <div className="flex gap-2">
+              {SOCIAL_LINKS.map(({ Icon, href, name }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full border border-ink-950/10 flex items-center justify-center text-ink-700 hover:text-apricot-600"
+                  aria-label={name}
                 >
-                  Start a Project
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.nav>
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+            <Link
+              href="/contact"
+              className="btn-apricot !px-5 !py-2.5 !text-xs"
+              onClick={() => setOpen(false)}
+            >
+              Start a Project
+            </Link>
+          </div>
+        </div>
+      </nav>
     </>
   );
 };

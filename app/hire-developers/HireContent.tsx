@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import { MotionProvider } from "@/app/components/motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -202,20 +203,22 @@ export function HireContent() {
             <h2 className="bleed-title text-3xl sm:text-5xl">How it works.</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {steps.map((s, i) => (
-              <motion.div
-                key={s.step}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="bleed-panel p-6"
-              >
-                <span className="chip-navy mb-5">{s.step}</span>
-                <h3 className="font-display text-lg font-extrabold text-ink-950 mb-2">{s.title}</h3>
-                <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
-              </motion.div>
-            ))}
+            <MotionProvider>
+              {steps.map((s, i) => (
+                <motion.div
+                  key={s.step}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07 }}
+                  className="bleed-panel p-6"
+                >
+                  <span className="chip-navy mb-5">{s.step}</span>
+                  <h3 className="font-display text-lg font-extrabold text-ink-950 mb-2">{s.title}</h3>
+                  <p className="text-sm text-ink-500 leading-relaxed">{s.desc}</p>
+                </motion.div>
+              ))}
+            </MotionProvider>
           </div>
         </div>
       </section>
