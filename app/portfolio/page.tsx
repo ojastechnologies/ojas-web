@@ -124,7 +124,7 @@ const projects: Project[] = [
     logo: "/img/clients/searchmed-mark.png",
     brandColor: "#1E3A8A",
     screenshots: [
-      { src: "/img/portfolio/searchmed-web.png", label: "SearchMED — Latest Live Homepage (searchmed.com)" },
+      { src: "/img/portfolio/searchmed-live-homepage.webp", label: "SearchMED — Live Homepage (searchmed.com)" },
       { src: "/img/portfolio/searchmed-web-laptop.webp", label: "SearchMED — Provider Search on searchmed.com" },
       { src: "/img/portfolio/searchmed-provider-profile-laptop.webp", label: "SearchMED — Provider Profile & Online Booking" },
       { src: "/img/portfolio/searchmed-scheduler-imac.webp", label: "SearchMED Scheduler — Special Offers Workspace" },
@@ -232,8 +232,7 @@ const projects: Project[] = [
     logo: "/img/clients/searchmed-mark.png",
     brandColor: "#1D4ED8",
     screenshots: [
-      { src: "/img/portfolio/searchmed-patient-mobile.png", label: "SearchMED Patient Portal — Official Android & iOS App Screens" },
-      { src: "/img/portfolio/searchmed-patient-features.webp", label: "SearchMED — Booking, Vitals & Telemedicine Chat" },
+      { src: "/img/portfolio/searchmed-patient-ios-android.webp", label: "SearchMED Patient Portal — iOS (App Store) & Android (Google Play)" },
     ],
     featured: true,
   },
