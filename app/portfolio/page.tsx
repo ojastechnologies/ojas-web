@@ -422,7 +422,7 @@ function ScreenshotCarousel({ screenshots }: { screenshots: { src: string; label
         <Image src={screenshots[current].src} alt={screenshots[current].label} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <p className="text-xs text-ink-500 font-mono truncate">{screenshots[current].label}</p>
+        <p className="text-xs text-ink-500 font-mono min-w-0 sm:truncate">{screenshots[current].label}</p>
         {screenshots.length > 1 && (
           <div className="flex items-center gap-1.5 shrink-0">
             <button type="button" aria-label="Previous screenshot" onClick={() => setCurrent((c) => (c - 1 + screenshots.length) % screenshots.length)} className="w-8 h-8 rounded-full bg-white border border-ink-950/15 flex items-center justify-center hover:border-apricot-500 transition-colors">
@@ -532,7 +532,7 @@ export default function PortfolioPage() {
                   </div>
                 </div>
 
-                <div className="grid lg:grid-cols-2">
+                <div className="grid grid-cols-1 lg:grid-cols-2">
                   <div className="p-6 sm:p-8 bg-pearl border-b lg:border-b-0 lg:border-r border-ink-950/[0.08] flex flex-col justify-center">
                     <ScreenshotCarousel screenshots={project.screenshots} />
                     {project.screenshots.length === 0 && project.site && (
