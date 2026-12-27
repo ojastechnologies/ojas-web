@@ -1,5 +1,6 @@
 ---
 title: "What is IT Outstaffing? A Guide for CTOs and Engineering Leaders"
+seoTitle: "What Is IT Outstaffing? A Guide for CTOs"
 description: "Learn how IT outstaffing works, how it differs from outsourcing and consulting, and when to use each model to scale your engineering team efficiently."
 date: "2025-05-20"
 author: "Ojas Technologies"

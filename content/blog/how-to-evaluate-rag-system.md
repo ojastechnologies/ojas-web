@@ -1,6 +1,7 @@
 ---
 title: "How to Evaluate a RAG System Before It Reaches Your Users"
-description: "A practical guide to testing retrieval-augmented generation: building a question set, measuring retrieval and answer quality, and catching regressions before they ship."
+seoTitle: "How to Evaluate a RAG System Before Launch"
+description: "How to test a RAG system before launch: build a question set, measure retrieval and answer quality, and catch regressions before users see them."
 date: "2026-08-11"
 author: "Ojas Technologies"
 tags: ["RAG", "AI Evaluation", "AI Quality"]

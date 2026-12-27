@@ -1,5 +1,6 @@
 ---
 title: "How to Choose a Software Development Partner: 10 Key Criteria"
+seoTitle: "How to Choose a Software Development Partner"
 description: "A practical framework for CTOs evaluating software development vendors — covering tech expertise, communication, pricing, culture fit, and risk mitigation."
 date: "2026-01-12"
 author: "Ojas Technologies"

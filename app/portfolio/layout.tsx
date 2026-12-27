@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Products, Multi-Platform Apps, Web Design & .NET Case Studies",
+    title: "Portfolio: .NET, Mobile & Web Case Studies",
     description:
-        "Explore Ojas Technologies products and client case studies — including easyShram SaaS, multi-platform .NET MAUI mobile & Windows desktop healthcare apps (SearchMED), .NET Core legal billing microservices (LeanLaw), custom website design in Nepal, and AI-powered applications.",
+        "See software we built: easyShram, the SearchMED healthcare platform and apps, LeanLaw legal billing, and custom websites. Real products with live links.",
     alternates: {
         canonical: "https://ojastech.io/portfolio",
     },

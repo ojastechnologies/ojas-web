@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   },
   title: {
     default:
-      "Ojas Technologies | .NET (dotnet) & Microsoft Teams, Multi-Platform Apps, Web Design & Agentic AI",
+      "Ojas Technologies | .NET, AI & App Development in Nepal",
     template: "%s | Ojas Technologies",
   },
   description:
-    "Ojas Technologies is a premier .NET (dotnet) and Microsoft ecosystem engineering studio in Kathmandu, Nepal — building multi-platform mobile & desktop apps (.NET MAUI, React Native), modern web platforms & custom website design (Next.js, React, Blazor), owned SaaS like easyShram, and production AI assistants, RAG pipelines & agentic workflows.",
+    "Ojas Technologies is a software company in Kathmandu, Nepal. We build .NET and Azure platforms, mobile and desktop apps, websites, and RAG and AI assistants.",
   keywords: [
     "Ojas Technologies",
     "easyShram",

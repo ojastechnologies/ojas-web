@@ -1,5 +1,6 @@
 ---
-title: "How AI Automation Can Transform Your Business in 2025"
+title: "How AI Automation Can Transform Your Business"
+seoTitle: "How AI Automation Can Transform Your Business"
 description: "Discover practical ways businesses are using AI automation — from chatbots and document processing to intelligent workflows — to reduce costs and scale faster."
 date: "2025-06-01"
 author: "Ojas Technologies"

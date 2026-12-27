@@ -7,9 +7,9 @@ import { getAllPosts } from "./lib";
 import { BlogListClient } from "./BlogListClient";
 
 export const metadata: Metadata = {
-    title: "Blog — .NET (dotnet), Multi-Platform Apps, Web Design & Agentic AI Guides",
+    title: "Blog: .NET, AI, App & Web Guides",
     description:
-        "In-depth engineering guides from Ojas Technologies in Kathmandu, Nepal covering .NET (dotnet), Blazor, .NET MAUI & React Native multi-platform apps, Next.js website design, Azure cloud, RAG pipelines, AI assistants, and agentic workflows.",
+        "Practical guides on .NET, Azure, .NET MAUI, RAG and AI assistants, web design in Nepal, and hiring offshore developers, from the Ojas engineering team.",
     alternates: {
         canonical: "https://ojastech.io/blog",
     },

@@ -4,9 +4,9 @@ import { Footer } from "../components/mainLayout/footer";
 import { HireContent } from "./HireContent";
 
 export const metadata: Metadata = {
-  title: "Hire .NET (dotnet), Multi-Platform MAUI, React & Agentic AI Developers",
+  title: "Hire .NET, React & AI Developers in Nepal",
   description:
-    "Hire dedicated .NET (dotnet), Blazor, .NET MAUI (multi-platform mobile & desktop), React Native, Next.js/UI-UX web design, and AI/RAG/agentic workflow engineers from Kathmandu, Nepal. Timezone-aligned Microsoft & full-stack squads.",
+    "Hire dedicated .NET, Blazor, .NET MAUI, React and AI developers from Kathmandu, Nepal. Engineers join your team, tools and working hours.",
   alternates: {
     canonical: "https://ojastech.io/hire-developers",
   },

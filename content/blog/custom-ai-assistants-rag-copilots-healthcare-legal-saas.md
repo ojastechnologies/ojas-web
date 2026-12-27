@@ -1,6 +1,7 @@
 ---
 title: "Building Cited AI Assistants & RAG Copilots for Healthcare, LegalTech & B2B SaaS"
-description: "How product leaders embed trustworthy, domain-specific AI assistants into regulated web and mobile software — with inline citations, PHI/PII protection, and measurable accuracy."
+seoTitle: "AI Assistants & RAG Copilots for Healthcare and Legal"
+description: "How to add trustworthy AI assistants to healthcare, legal and B2B SaaS products, with inline citations, PHI and PII protection, and measurable accuracy."
 date: "2026-11-06"
 author: "Ojas Technologies"
 tags: ["AI Assistants", "RAG", "Healthcare", "Enterprise AI", "SaaS"]

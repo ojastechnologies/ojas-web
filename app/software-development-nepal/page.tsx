@@ -8,9 +8,9 @@ import { COMPANY_STATS } from "../constants";
 import { CountUp } from "@/app/components/motion";
 
 export const metadata: Metadata = {
-    title: "Best .NET, Web Design, Multi-Platform App & AI Company in Nepal",
+    title: "Software Development Company in Nepal",
     description:
-        "Ojas Technologies is Kathmandu's premier .NET (dotnet) & Microsoft technology team, website design & UI/UX studio, multi-platform mobile/desktop app builder (.NET MAUI, React Native), and applied AI company engineering RAG pipelines, AI assistants & agentic workflows in Nepal.",
+        "Software development company in Kathmandu, Nepal, for .NET and Azure systems, mobile apps, website design and AI. See services, working hours and FAQs.",
     alternates: {
         canonical: "https://ojastech.io/software-development-nepal",
     },

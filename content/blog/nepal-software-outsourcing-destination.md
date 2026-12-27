@@ -1,6 +1,7 @@
 ---
 title: "Why Nepal is Becoming a Top Destination for Software Outsourcing"
-description: "Discover why Nepal has become a preferred software outsourcing destination — strong English skills, time zone overlap, competitive rates, and a growing tech talent pool."
+seoTitle: "Software Outsourcing to Nepal: Why Companies Choose It"
+description: "Why companies outsource software development to Nepal: English skills, time zone overlap, competitive rates and a growing pool of developers."
 date: "2026-06-10"
 author: "Ojas Technologies"
 tags: ["Nepal", "Outsourcing", "IT Industry", "Asia Tech"]

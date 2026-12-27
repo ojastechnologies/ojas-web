@@ -1,6 +1,7 @@
 ---
 title: "Website Design & Custom Web Development in Nepal (2026): UI/UX, SEO, Core Web Vitals & Cost Guide"
-description: "A complete guide for Nepali businesses, startups, agencies, and international brands on building fast, high-converting, SEO-engineered websites and web apps in Nepal."
+seoTitle: "Website Design in Nepal: Cost & SEO Guide (2026)"
+description: "A guide to website design in Nepal: what it costs, how to choose a company, and how to get fast, SEO-ready websites and web apps built properly."
 date: "2026-11-10"
 author: "Ojas Technologies"
 tags: ["Web Design", "Nepal", "Next.js", "UI/UX", "SEO"]
