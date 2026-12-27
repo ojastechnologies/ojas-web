@@ -6,7 +6,6 @@ import {
   useInView,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -20,11 +19,10 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
-/** Root provider: one easing curve site-wide, and reduced motion when the OS asks. */
+/** Wraps pages that use framer-motion: one easing curve, and reduced motion when the OS asks. */
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.7, ease: EASE_OUT }}>
-      <SpotlightTracker />
       {children}
     </MotionConfig>
   );
@@ -244,36 +242,4 @@ export function Tilt({ children, className, max = 10 }: { children: ReactNode; c
       </motion.div>
     </div>
   );
-}
-
-/** Thin gradient bar at the top of the viewport showing page scroll progress. */
-export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
-  return (
-    <motion.div
-      aria-hidden
-      style={{ scaleX }}
-      className="fixed top-0 inset-x-0 h-[3px] origin-left z-[60] bg-gradient-to-r from-navy-900 via-navy-700 to-apricot-500"
-    />
-  );
-}
-
-/**
- * One document-level listener feeds --mx/--my to whichever `.spotlight`
- * or `.glass-hover` element is under the cursor; CSS draws the glow (see globals.css).
- */
-function SpotlightTracker() {
-  useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.(".spotlight, .glass-hover") as HTMLElement | null;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
-  }, []);
-  return null;
 }

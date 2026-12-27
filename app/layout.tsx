@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { MotionProvider } from "./components/motion";
+import { SpotlightTracker } from "./components/page-effects";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -336,7 +336,8 @@ export default function RootLayout({
             gtag('config', 'G-S8CHW8DB9E');
           `}
         </Script>
-        <MotionProvider>{children}</MotionProvider>
+        <SpotlightTracker />
+        {children}
       </body>
     </html>
   );

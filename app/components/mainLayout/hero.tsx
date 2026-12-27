@@ -1,8 +1,9 @@
 "use client";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { EASYSHRAM_URL } from "@/app/constants";
+import { HERO_ART, srcSet } from "./hero-art";
 
 type BackdropKey = "studio" | "easyshram" | "squads";
 
@@ -12,7 +13,6 @@ const BACKDROPS: Record<
     label: string;
     title: string;
     sub: string;
-    img: string;
     alt: string;
   }
 > = {
@@ -20,56 +20,47 @@ const BACKDROPS: Record<
     label: "Studio",
     title: "Your vision, our tech.",
     sub: "Dedicated engineering teams, custom platforms & easyShram from Kathmandu.",
-    img: "/img/art/hero-sculpture-4k",
     alt: "Ojas Technologies 3D architectural glass sculpture",
   },
   easyshram: {
     label: "easyShram",
     title: "easyShram compliance SaaS.",
     sub: "The worker's journey, managed · EN / नेपाली · Dual BS / AD · Independent platform.",
-    img: "/img/art/easyshram-3d-4k",
     alt: "easyShram SaaS 3D architectural tiles",
   },
   squads: {
     label: "Squads",
     title: "Dedicated squads in 2 weeks.",
     sub: "Senior .NET, React, mobile & Azure engineers aligned to US & EU timezones.",
-    img: "/img/art/global-squads-3d-4k",
     alt: "Global software engineering collaboration 3D horizon",
   },
 };
 
 const BACKDROP_KEYS = Object.keys(BACKDROPS) as BackdropKey[];
 
-/**
- * Phones show only the middle of the 16:9 art, so they get a file cropped to
- * that part: the same pixel density without downloading the hidden sides.
- */
 function Backdrop({ item, first, onLoad }: { item: BackdropKey; first: boolean; onLoad: () => void }) {
-  const { img, alt } = BACKDROPS[item];
-  const shared = { alt, fill: true, loading: "eager", fetchPriority: first ? "high" : "auto" } as const;
-  const {
-    props: { srcSet: phoneSrcSet, sizes: phoneSizes },
-  } = getImageProps({
-    ...shared,
-    src: `${img}-phone.webp`,
-    quality: 85,
-    // Crop ratio (0.78) times the hero height
-    sizes: "calc(0.78 * clamp(620px, 95vh, 840px))",
-  });
-  const { props } = getImageProps({
-    ...shared,
-    src: `${img}.webp`,
-    quality: 95,
-    // The 16:9 art is cropped by height on narrow screens, so it renders wider than the viewport
-    sizes: "max(100vw, 1494px)",
-  });
-
+  const { phone, wide } = HERO_ART[item];
   return (
     <picture>
-      <source media="(max-width: 480px)" srcSet={phoneSrcSet} sizes={phoneSizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props come from next/image */}
-      <img {...props} onLoad={onLoad} className="object-cover object-[50%_40%] select-none" />
+      <source
+        media="(max-width: 480px)"
+        type="image/avif"
+        srcSet={srcSet(phone)}
+        // Crop ratio (0.78) times the hero height
+        sizes="calc(0.78 * clamp(620px, 95vh, 840px))"
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element -- already resized, see hero-art.ts */}
+      <img
+        src={wide[0].src}
+        srcSet={srcSet(wide)}
+        // The 16:9 art is cropped by height on narrow screens, so it renders wider than the viewport
+        sizes="max(100vw, 1494px)"
+        alt={BACKDROPS[item].alt}
+        fetchPriority={first ? "high" : "auto"}
+        decoding="async"
+        onLoad={onLoad}
+        className="absolute inset-0 h-full w-full object-cover object-[50%_40%] select-none"
+      />
     </picture>
   );
 }
