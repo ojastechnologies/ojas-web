@@ -27,7 +27,7 @@ This means your Nepal-based developers work during your business hours — no ov
 
 Nepal's developer community has strong roots in the Microsoft ecosystem:
 
-- **.NET Core / .NET 8** — Modern cross-platform development
+- **.NET 10 (LTS)** — Modern cross-platform development
 - **Blazor** — Full-stack web with C#
 - **.NET MAUI** — Cross-platform mobile and desktop
 - **Azure** — Cloud architecture, DevOps, and managed services

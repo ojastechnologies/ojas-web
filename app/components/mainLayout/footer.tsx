@@ -1,87 +1,134 @@
 "use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { HiArrowRight } from "react-icons/hi";
-import { CONTACT_INFO, SOCIAL_LINKS } from "@/app/constants";
-import { useState } from "react";
-
-function Newsletter() {
-  const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle"|"sending"|"success"|"error">("idle");
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setState("sending");
-    try {
-      const leads = JSON.parse(localStorage.getItem("ojastech_leads") || "[]");
-      leads.push({ email, timestamp: new Date().toISOString() });
-      localStorage.setItem("ojastech_leads", JSON.stringify(leads));
-      setState("success");
-      setEmail("");
-      setTimeout(() => setState("idle"), 3000);
-    } catch { setState("error"); setTimeout(() => setState("idle"), 3000); }
-  };
-  return (
-    <form onSubmit={submit} className="relative flex gap-2">
-      <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email" required className="flex-1 px-3.5 py-2.5 rounded-lg bg-indigo-900/50 border border-indigo-800/50 text-sm text-indigo-200 placeholder-indigo-400/60 focus:outline-none focus:border-blue-500/50 transition-all" />
-      <button type="submit" disabled={state === "sending"} className="px-4 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-500 hover:from-indigo-500 hover:to-blue-400 text-white text-xs font-semibold transition-colors disabled:opacity-50 shrink-0">
-        {state === "sending" ? "..." : "Subscribe"}
-      </button>
-      {state === "success" && <span className="absolute -bottom-5 left-0 text-[11px] text-emerald-400">✓ Subscribed!</span>}
-    </form>
-  );
-}
+import { HiExternalLink } from "react-icons/hi";
+import { COMPANY_LEGAL, CONTACT_INFO, EASYSHRAM_URL, SOCIAL_LINKS } from "@/app/constants";
 
 export function Footer() {
   return (
-    <footer className="relative py-16 bg-indigo-950 text-indigo-300/60 overflow-hidden">
-      <div className="absolute inset-0 bg-dot-grid opacity-[0.04] pointer-events-none" />
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 mb-12">
-          {/* Brand */}
+    <footer className="bg-white border-t border-ink-950/[0.09] text-ink-500 pt-14 pb-8">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+        {/* 4-Column SEO Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-ink-950/[0.09]">
+          {/* Brand + Legal Identity */}
           <div className="sm:col-span-2 lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg overflow-hidden bg-indigo-900/50 p-1 ring-1 ring-indigo-800/50">
-                <Image src="/img/logo.jpg" alt="Ojas Technologies logo - Offshore .NET and React development Nepal" width={40} height={40} className="object-contain" />
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-9 rounded-[10px] bg-white border border-ink-950/10 p-1 shadow-sm">
+                <Image
+                  src="/img/logo.png"
+                  alt="Ojas Technologies logo"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <span className="text-lg font-bold text-indigo-200">Ojas Technologies</span>
+              <div>
+                <span className="font-display text-[17px] font-extrabold text-ink-950 block leading-tight">
+                  {COMPANY_LEGAL.name}
+                </span>
+                <span className="text-[11px] text-ink-500">Your vision, our tech</span>
+              </div>
             </Link>
-            <p className="text-sm text-indigo-300/50 leading-relaxed max-w-xs">A premier offshore .NET development and AI automation agency. Custom software from Kathmandu — web, mobile, and cloud solutions for global clients.</p>
+            <p className="text-[13.5px] text-ink-500 leading-relaxed max-w-xs mb-4">
+              Dedicated .NET (dotnet) &amp; Microsoft squads, multi-platform mobile &amp; desktop apps, modern website design, easyShram SaaS, and AI assistants, RAG &amp; agentic workflows from Kathmandu, Nepal.
+            </p>
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 px-3 py-1.5 rounded-xl bg-peach border border-apricot-500/20 font-mono text-[11px] text-ink-700">
+              <span>Reg. No. <strong className="text-ink-950">{COMPANY_LEGAL.regNo}</strong></span>
+              <span className="text-ink-400">|</span>
+              <span>PAN <strong className="text-ink-950">{COMPANY_LEGAL.pan}</strong></span>
+            </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Company Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold text-indigo-200 uppercase tracking-wider mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              {[{n:"Hire Developers",h:"/hire-developers"},{n:"Portfolio",h:"/portfolio"},{n:"In Nepal",h:"/software-development-nepal"},{n:"About Us",h:"/about"},{n:"Contact",h:"/contact"}].map(({n,h}) => (
-                <li key={h}><Link href={h} className="text-sm text-indigo-300/60 hover:text-blue-400 transition-colors flex items-center gap-1"><HiArrowRight className="w-3 h-3 opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />{n}</Link></li>
+            <h3 className="font-mono text-[11px] font-semibold text-ink-950 uppercase tracking-[0.12em] mb-4">
+              Company
+            </h3>
+            <ul className="space-y-2.5 text-[13.5px]">
+              {[
+                { n: "Hire Developers", h: "/hire-developers" },
+                { n: "Portfolio", h: "/portfolio" },
+                { n: "In Nepal", h: "/software-development-nepal" },
+                { n: "About Us", h: "/about" },
+                { n: "Contact", h: "/contact" },
+              ].map(({ n, h }) => (
+                <li key={h}>
+                  <Link href={h} className="hover:text-apricot-600 transition-colors font-medium">
+                    {n}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* What We Do */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-indigo-200 uppercase tracking-wider mb-4">Stay Updated</h3>
-            <p className="text-sm text-indigo-300/60 mb-3">AI automation tips, dev insights, and company news.</p>
-            <Newsletter />
+            <h3 className="font-mono text-[11px] font-semibold text-ink-950 uppercase tracking-[0.12em] mb-4">
+              What We Do
+            </h3>
+            <ul className="space-y-2.5 text-[13.5px]">
+              {[
+                { n: ".NET & Dedicated Teams", h: "/hire-developers" },
+                { n: "Multi-Platform & Web Design", h: "/portfolio" },
+                { n: "AI Assistants, RAG & Agents", h: "/#rag" },
+                { n: "Web & Software Studio Nepal", h: "/software-development-nepal" },
+                { n: "Blog & Engineering Guides", h: "/blog" },
+              ].map(({ n, h }) => (
+                <li key={h}>
+                  <Link href={h} className="hover:text-apricot-600 transition-colors font-medium">
+                    {n}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={EASYSHRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-apricot-600 hover:text-navy-900 font-semibold transition-colors"
+                >
+                  <Image
+                    src="/img/clients/easyshram.png"
+                    alt="easyShram"
+                    width={16}
+                    height={16}
+                    className="rounded-sm object-cover"
+                  />
+                  easyShram <HiExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold text-indigo-200 uppercase tracking-wider mb-4">Get In Touch</h3>
-            <div className="space-y-3">
+            <h3 className="font-mono text-[11px] font-semibold text-ink-950 uppercase tracking-[0.12em] mb-4">
+              Contact
+            </h3>
+            <div className="space-y-2.5 mb-4">
               {CONTACT_INFO.map((info, i) => (
-                <a key={i} href={info.link || info.href} className="flex items-start gap-3 text-sm text-indigo-300/60 hover:text-indigo-200 transition-colors">
-                  <info.icon className="w-4 h-4 mt-0.5 shrink-0 text-blue-400" />
+                <a
+                  key={i}
+                  href={info.link || info.href}
+                  target={info.link ? undefined : "_blank"}
+                  rel={info.link ? undefined : "noopener noreferrer"}
+                  className="flex items-start gap-2.5 text-[13.5px] text-ink-700 hover:text-apricot-600 transition-colors"
+                >
+                  <info.icon className="w-4 h-4 mt-0.5 shrink-0 text-navy-900" />
                   <span>{info.content}</span>
                 </a>
               ))}
             </div>
-            <div className="flex gap-2 mt-4">
-              {SOCIAL_LINKS.map(({ Icon, href, color, name }) => (
-                <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-lg bg-indigo-900/50 border border-indigo-800/50 flex items-center justify-center text-indigo-300/60 hover:bg-indigo-800 hover:text-blue-400 hover:border-indigo-700 transition-all" aria-label={name}>
+            <div className="flex gap-2">
+              {SOCIAL_LINKS.map(({ Icon, href, name }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-pearl border border-ink-950/10 flex items-center justify-center text-ink-700 hover:bg-navy-900 hover:text-white hover:border-navy-900 transition-all"
+                  aria-label={name}
+                >
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
@@ -89,11 +136,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-indigo-800/50 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-indigo-300/40">
-          <p>&copy; {new Date().getFullYear()} Ojas Technologies Pvt. Ltd. All Rights Reserved.</p>
-          <div className="flex gap-4">
-            <Link href="/privacy" className="hover:text-blue-400 transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-blue-400 transition-colors">Terms</Link>
+        {/* Bottom Legal Strip with Official Reg. No. & PAN */}
+        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-[12.5px] text-ink-500">
+          <p className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} {COMPANY_LEGAL.name} · Reg. No. {COMPANY_LEGAL.regNo} · PAN {COMPANY_LEGAL.pan} · {COMPANY_LEGAL.address}
+          </p>
+          <div className="flex items-center gap-5 shrink-0">
+            <Link href="/privacy" className="hover:text-apricot-600 transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-apricot-600 transition-colors">Terms</Link>
+            <span className="hidden sm:inline text-ink-400">Your vision, our tech</span>
           </div>
         </div>
       </div>

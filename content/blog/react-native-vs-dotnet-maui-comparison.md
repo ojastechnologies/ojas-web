@@ -47,7 +47,7 @@ React Native lets you build mobile apps using JavaScript/TypeScript and React. I
 | **Ecosystem** | Massive (npm) | Growing (NuGet) |
 | **Developer pool** | Very large | Niche (.NET developers) |
 | **Code sharing** | Web + Mobile (React) | Mobile + Desktop + Web (Blazor) |
-| **Hot reload** | Excellent | Good (improving in .NET 9) |
+| **Hot reload** | Excellent | Good (improving in .NET 10) |
 | **Learning curve** | Moderate (React + mobile concepts) | Moderate (C# + XAML) |
 
 ## When to Choose React Native

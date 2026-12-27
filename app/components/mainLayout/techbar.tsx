@@ -1,58 +1,57 @@
 "use client";
-import { motion } from "framer-motion";
-import { SiDotnet, SiReact, SiBlazor, SiTypescript, SiDocker, SiKubernetes, SiSupabase, SiVercel, SiNetlify, SiPostgresql, SiMongodb, SiExpress, SiNodedotjs, SiVuedotjs, SiFlutter, SiTailwindcss, SiStripe, SiGithubactions, SiRedis } from "react-icons/si";
-import { TbBrandAzure, TbBrandReactNative } from "react-icons/tb";
-import { HiChartBar } from "react-icons/hi";
+import { IconType } from "react-icons";
+import {
+  SiAnthropic, SiBlazor, SiDocker, SiDotnet, SiFastapi, SiGithubactions,
+  SiHuggingface, SiKubernetes, SiLangchain, SiNextdotjs, SiNodedotjs, SiOllama,
+  SiOpenai, SiPostgresql, SiPython, SiReact, SiRedis, SiSupabase, SiTypescript,
+} from "react-icons/si";
+import { TbBrandAzure, TbBrandReactNative, TbVectorTriangle } from "react-icons/tb";
 
-const techs = [
-  { name: ".NET Core", Icon: SiDotnet },
-  { name: "Blazor",   Icon: SiBlazor },
-  { name: ".NET MAUI", Icon: SiDotnet },
-  { name: "React",    Icon: SiReact },
-  { name: "React Native", Icon: TbBrandReactNative },
-  { name: "Node.js",  Icon: SiNodedotjs },
-  { name: "Vue.js",   Icon: SiVuedotjs },
-  { name: "Azure",    Icon: TbBrandAzure },
-  { name: "MongoDB",  Icon: SiMongodb },
-  { name: "PostgreSQL", Icon: SiPostgresql },
-  { name: "Redis",    Icon: SiRedis },
-  { name: "Supabase", Icon: SiSupabase },
-  { name: "Flutter",  Icon: SiFlutter },
-  { name: "Tailwind", Icon: SiTailwindcss },
-  { name: "Stripe",   Icon: SiStripe },
-  { name: "Express",  Icon: SiExpress },
-  { name: "Vercel",   Icon: SiVercel },
-  { name: "Netlify",  Icon: SiNetlify },
+interface Tech { name: string; Icon: IconType; }
+
+const engineeringStack: Tech[] = [
+  { name: ".NET", Icon: SiDotnet }, { name: "Blazor", Icon: SiBlazor }, { name: ".NET MAUI (Mobile & Desktop)", Icon: SiDotnet },
+  { name: "React", Icon: SiReact }, { name: "Next.js", Icon: SiNextdotjs }, { name: "React Native", Icon: TbBrandReactNative },
+  { name: "TypeScript", Icon: SiTypescript }, { name: "Node.js", Icon: SiNodedotjs },
+  { name: "Azure", Icon: TbBrandAzure }, { name: "PostgreSQL", Icon: SiPostgresql }, { name: "Supabase", Icon: SiSupabase },
+  { name: "Redis", Icon: SiRedis }, { name: "Docker", Icon: SiDocker }, { name: "Kubernetes", Icon: SiKubernetes },
   { name: "GitHub Actions", Icon: SiGithubactions },
-  { name: "Docker",   Icon: SiDocker },
-  { name: "Kubernetes", Icon: SiKubernetes },
-  { name: "TypeScript", Icon: SiTypescript },
-  { name: "SEO",      Icon: HiChartBar },
 ];
+
+const aiStack: Tech[] = [
+  { name: "Azure OpenAI", Icon: SiOpenai }, { name: "Claude", Icon: SiAnthropic }, { name: "LangChain", Icon: SiLangchain },
+  { name: "Semantic Kernel", Icon: SiDotnet }, { name: "Azure AI Search", Icon: TbBrandAzure }, { name: "pgvector", Icon: TbVectorTriangle },
+  { name: "Hugging Face", Icon: SiHuggingface }, { name: "Ollama", Icon: SiOllama }, { name: "Python", Icon: SiPython },
+  { name: "FastAPI", Icon: SiFastapi },
+];
+
+function Row({ items, reverse = false, accent }: { items: Tech[]; reverse?: boolean; accent: string }) {
+  const loop = [...items, ...items];
+  return (
+    <div className="marquee-mask overflow-hidden">
+      <div className="flex w-max gap-3 animate-marquee hover:[animation-play-state:paused]" style={reverse ? { animationDirection: "reverse" } : undefined}>
+        {loop.map((t, i) => (
+          <div key={`${t.name}-${i}`} aria-hidden={i >= items.length} className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-ink-950/[0.09] bg-white hover:border-apricot-500/40 transition-colors">
+            <t.Icon className={`w-4 h-4 ${accent}`} />
+            <span className="text-sm font-semibold text-ink-950 whitespace-nowrap">{t.name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function TechBar() {
   return (
-    <section className="py-14 bg-gradient-to-r from-indigo-900 via-blue-900 to-indigo-900 overflow-hidden">
-      <div className="absolute inset-0 bg-dot-grid opacity-[0.06] pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-[11px] font-semibold text-white/50 uppercase tracking-[0.2em] mb-8">
-          Technology Expertise
+    <section className="bleed-band-peach !py-14 md:!py-16 overflow-hidden">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 mb-8 text-center">
+        <p className="font-mono text-[11px] font-semibold text-ink-500 uppercase tracking-[0.16em]">
+          Core engineering &amp; applied AI stack
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-5">
-          {techs.map((t, i) => (
-            <motion.div
-              key={t.name}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.04 }}
-              className="flex items-center gap-2"
-            >
-              <t.Icon className="w-5 h-5 text-blue-400" />
-              <span className="text-sm font-medium text-white/70">{t.name}</span>
-            </motion.div>
-          ))}
-        </div>
+      </div>
+      <div className="space-y-3">
+        <Row items={engineeringStack} accent="text-navy-900" />
+        <Row items={aiStack} reverse accent="text-apricot-500" />
       </div>
     </section>
   );

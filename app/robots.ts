@@ -7,5 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             allow: "/",
         },
         sitemap: "https://ojastech.io/sitemap.xml",
+        host: "https://ojastech.io",
     };
 }

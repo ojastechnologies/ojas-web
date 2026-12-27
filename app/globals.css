@@ -3,27 +3,59 @@
 @tailwind utilities;
 
 /* ══════════════════════════════════════════════════
-   OJAS TECHNOLOGIES — Design System
-   Every component MUST use these utilities.
-   No inline styles, no custom border radii, no drift.
+   OJAS TECHNOLOGIES — Ojas Cobalt Design System
+   Ice Slate · Brand Ojas Cobalt · Midnight Indigo · Manrope
+   Zero cursive fonts · Full-bleed visual hierarchy
    ══════════════════════════════════════════════════ */
 
-/* ─── Animations ────────────────────────────────── */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.1); }
-  50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
-}
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+:root {
+  --p-pearl: 244 248 253;
+  --p-peach: 235 243 252;
+  --p-peach-deep: 219 234 254;
+  --p-ink-950: 11 22 44;
+  --p-ink-900: 23 37 64;
+  --p-ink-700: 51 65 85;
+  --p-ink-500: 71 85 105;
+  --p-ink-400: 100 116 139;
+  --p-navy-950: 7 16 34;
+  --p-navy-900: 11 22 44;
+  --p-navy-800: 15 33 66;
+  --p-navy-700: 16 42 84;
+  --p-navy-100: 207 250 254;
+  --p-navy-50: 224 247 250;
+  --p-apricot-600: 15 76 129;
+  --p-apricot-500: 22 105 178;
+  --p-apricot-400: 14 165 233;
+  --p-apricot-200: 186 230 253;
+  --p-apricot-100: 224 242 254;
+  --p-apricot-50: 240 249 255;
+
+  --background: rgb(var(--p-pearl));
+  --foreground: rgb(var(--p-ink-950));
+  --surface: #FFFFFF;
+  --hairline: rgb(var(--p-ink-950) / 0.09);
+
+  --navy-grad: linear-gradient(130deg, #071022 0%, #0B162C 58%, #102A54 100%);
+  --navy-shadow: 0 36px 80px -28px rgba(11, 22, 44, 0.46);
+  --btn-accent-shadow: 0 10px 24px -10px rgba(22, 105, 178, 0.5);
+  --btn-deep-shadow: 0 10px 24px -10px rgba(11, 22, 44, 0.45);
+  --card-hover-shadow: 0 20px 44px -24px rgba(22, 105, 178, 0.2);
+  --focus-ring: #1669B2;
+  --selection-bg: rgba(22, 105, 178, 0.16);
+  --packet-color: #7DD3FC;
+  --packet-glow: rgba(14, 165, 233, 0.8);
+  --hero-edge-glow: radial-gradient(ellipse 85% 85% at 50% 42%, transparent 55%, rgba(22, 105, 178, 0.14) 100%);
 }
 
 html { scroll-behavior: smooth; }
-body { color: #374151; background: #fff; }
+::selection { background: var(--selection-bg); color: rgb(var(--p-ink-950)); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+body {
+  background: rgb(var(--p-pearl));
+  color: rgb(var(--p-ink-950));
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -33,96 +65,116 @@ body { color: #374151; background: #fff; }
   }
 }
 
-/* ─── Background Patterns ───────────────────────── */
-.bg-mesh {
-  background:
-    radial-gradient(ellipse 80% 50% at 0% 0%, rgba(79,70,229,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 100% 50%, rgba(56,189,248,0.04) 0%, transparent 50%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(99,102,241,0.03) 0%, transparent 50%);
+/* ─── Layout Bands ──────────────────────────────── */
+.bleed-section {
+  @apply relative py-16 md:py-24 bg-pearl text-ink-950;
 }
-.bg-dot-grid {
-  background-image: radial-gradient(circle, #c7d2fe 1px, transparent 1px);
-  background-size: 24px 24px;
+.bleed-band-white {
+  @apply relative py-16 md:py-24 bg-white border-y border-ink-950/[0.09] text-ink-950;
 }
-
-/* ─── Section ────────────────────────────────────── */
-.section { @apply py-20 md:py-28; }
-.section-alt { @apply section bg-gradient-to-b from-indigo-50/50 to-white; }
-
-/* ─── Section Header ─────────────────────────────── */
-.section-badge {
-  @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full 
-         bg-indigo-100 border border-indigo-200 
-         text-xs font-semibold text-indigo-700 uppercase tracking-wider mb-5;
-}
-.section-title {
-  @apply text-3xl md:text-4xl font-bold tracking-tight text-gray-900 mb-3;
-}
-.section-sub {
-  @apply text-base md:text-lg text-gray-500 max-w-2xl;
-}
-.section-head {
-  @apply text-center max-w-3xl mx-auto mb-14 md:mb-16;
+.bleed-band-peach {
+  @apply relative py-16 md:py-24 bg-peach border-y border-ink-950/[0.09] text-ink-950;
 }
 
-/* ─── Card ───────────────────────────────────────── */
-.card {
-  @apply bg-white rounded-xl border border-indigo-200 hover:border-indigo-300 transition-colors duration-200;
+/* ─── Surfaces & Cards ──────────────────────────── */
+.bleed-panel {
+  @apply rounded-[26px] border border-ink-950/[0.09] bg-white;
+  box-shadow: 0 22px 50px -26px rgba(11, 22, 44, 0.16);
 }
-.card-hover {
-  @apply card;
+.bleed-card {
+  @apply rounded-[22px] border border-ink-950/[0.09] bg-white transition-all duration-300;
 }
-
-/* ─── Buttons ────────────────────────────────────── */
-.btn {
-  @apply inline-flex items-center justify-center gap-2 
-         text-sm font-semibold rounded-xl 
-         transition-all duration-200 
-         focus:outline-none focus:ring-2 focus:ring-indigo-400/30;
+.bleed-card:hover {
+  @apply border-apricot-500/40 -translate-y-1;
+  box-shadow: var(--card-hover-shadow);
 }
-.btn-primary {
-  @apply btn px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-500 text-white rounded-xl
-         hover:from-indigo-700 hover:to-blue-600;
-}
-.btn-outline {
-  @apply btn px-6 py-3 border-2 border-indigo-200 text-indigo-700 rounded-xl
-         hover:border-indigo-400 hover:bg-indigo-50;
-}
-.btn-ghost {
-  @apply btn px-4 py-2 rounded-lg hover:bg-gray-100;
-}
-.btn-gradient {
-  @apply btn px-6 py-3 bg-gradient-to-r from-indigo-600 to-blue-500 text-white rounded-xl
-         hover:from-indigo-700 hover:to-blue-600;
+.navy-surface {
+  background: var(--navy-grad);
+  color: #FFFFFF;
+  box-shadow: var(--navy-shadow);
 }
 
-/* ─── Icon Box ───────────────────────────────────── */
-.icon-box {
-  @apply p-2.5 rounded-lg bg-indigo-100 text-indigo-600 shrink-0;
+/* ─── Typography Helpers ────────────────────────── */
+.bleed-eyebrow {
+  @apply inline-block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-apricot-500;
 }
-.icon-box-dark {
-  @apply p-2.5 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-500 text-white shrink-0;
+.bleed-title {
+  @apply font-display font-extrabold tracking-[-0.028em] text-ink-950 leading-[1.04];
 }
-
-/* ─── Text ───────────────────────────────────────── */
-.text-body { @apply text-gray-600 leading-relaxed; }
-.text-muted { @apply text-sm text-gray-400; }
-
-/* ─── Tags ───────────────────────────────────────── */
-.tag {
-  @apply inline-flex px-2.5 py-1 rounded-md text-xs font-medium 
-         bg-indigo-50 text-indigo-600;
+.bleed-sub {
+  @apply text-base md:text-lg text-ink-500 leading-relaxed max-w-2xl;
 }
 
-/* ─── Input ──────────────────────────────────────── */
-.input {
-  @apply w-full px-4 py-3 rounded-xl border border-indigo-200 bg-white text-gray-900
-         placeholder:text-gray-400
-         focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/10
+/* ─── Buttons ───────────────────────────────────── */
+.btn-apricot {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full
+         bg-apricot-500 text-white text-sm font-semibold
+         hover:bg-apricot-600 hover:-translate-y-0.5
+         transition-all duration-200;
+  box-shadow: var(--btn-accent-shadow);
+}
+.btn-navy {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full
+         bg-navy-900 text-white text-sm font-semibold
+         hover:bg-navy-950 hover:-translate-y-0.5
+         transition-all duration-200;
+  box-shadow: var(--btn-deep-shadow);
+}
+.btn-outline-bleed {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full
+         border border-ink-950/15 bg-white text-ink-950 text-sm font-semibold
+         hover:border-apricot-500 hover:text-apricot-600
          transition-all duration-200;
 }
+.btn-white-pill {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full
+         bg-white text-navy-900 text-sm font-semibold
+         hover:bg-navy-50 hover:-translate-y-0.5
+         transition-all duration-200;
+}
+.btn-ghost-bleed {
+  @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full
+         text-sm font-medium text-ink-500 hover:text-navy-900 hover:bg-ink-950/[0.04]
+         transition-colors duration-200;
+}
 
-/* ─── Badge (inline dot) ────────────────────────── */
-.status-dot {
-  @apply inline-block w-2 h-2 rounded-full bg-emerald-400;
+/* ─── Pills & Inputs ────────────────────────────── */
+.chip-bleed {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+         border border-ink-950/[0.09] bg-pearl text-[11.5px] font-medium text-ink-700;
+}
+.chip-apricot {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+         bg-peach-deep border border-apricot-500/20 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-apricot-600;
+}
+.chip-navy {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+         bg-navy-100 border border-navy-900/15 font-mono text-[10.5px] font-semibold uppercase tracking-[0.08em] text-navy-900;
+}
+.input-bleed {
+  @apply w-full px-4 py-3 rounded-2xl border border-ink-950/15 bg-pearl text-ink-950
+         placeholder:text-ink-400
+         focus:outline-none focus:border-navy-900 focus:bg-white focus:ring-2 focus:ring-navy-900/10
+         transition-all duration-200;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ─── Data packet travelling along a pipeline connector ─── */
+@keyframes packet-x { from { left: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+@keyframes packet-y { from { top: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { top: 100%; opacity: 0; } }
+.packet {
+  position: absolute; width: 6px; height: 6px; border-radius: 9999px;
+  background: var(--packet-color); box-shadow: 0 0 12px 2px var(--packet-glow);
+}
+.packet-x { top: 50%; margin-top: -3px; animation: packet-x 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+.packet-y { left: 50%; margin-left: -3px; animation: packet-y 2.4s cubic-bezier(.45,0,.55,1) infinite; }
+
+/* ─── Crisp Editorial Prose (blog, legal) ───────── */
+.prose-bleed {
+  @apply prose prose-slate prose-headings:font-display prose-headings:font-extrabold prose-headings:tracking-tight prose-headings:text-ink-950
+         prose-a:text-navy-900 prose-a:font-semibold prose-a:underline prose-a:decoration-navy-900/30 hover:prose-a:decoration-apricot-500 hover:prose-a:text-apricot-600
+         prose-strong:text-ink-950 prose-code:text-navy-900 max-w-none;
 }

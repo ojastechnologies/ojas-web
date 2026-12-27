@@ -1,47 +1,69 @@
 "use client";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { TbQuote } from "react-icons/tb";
 
 const testimonials = [
-  { q: "Ojas Technologies delivered our HIPAA-compliant healthcare platform on time and within budget. Their .NET and Azure expertise is outstanding. They've become our long-term engineering partner.", n: "Rafael Morel", t: "CTO", c: "SearchMed Inc.", l: "Fort Lauderdale, Florida" },
-  { q: "The Ojas team integrated seamlessly with our in-house developers. Their React and .NET engineers understood our legal-tech domain quickly and shipped production-quality code from sprint one.", n: "Fred Willerup", t: "CTO", c: "LeanLaw", l: "Boise, Idaho" },
-  { q: "We needed a dedicated full-stack team to scale our platform. Ojas provided top-tier Nepal-based engineers who operate in our timezone. 98% satisfaction is real — highly recommended.", n: "Scott Hofman", t: "CEO", c: "AeroTechLabs", l: "Fort Lauderdale, Florida" },
+  {
+    q: "Ojas built our patient app and provider portal from the ground up, and they still look after our Azure setup today. They take HIPAA seriously without slowing everything down, and they feel like part of our own engineering team.",
+    n: "Rafael Morel",
+    t: "CTO, SearchMED Inc.",
+    l: "Fort Lauderdale, FL",
+    logo: "/img/clients/searchmed-mark.png",
+    company: "SearchMED",
+    wide: false,
+    dark: false,
+  },
+  {
+    q: "Their engineers fit into our team with almost no hand-holding. They picked up the legal-billing side of things quickly and were shipping production code from the first sprint.",
+    n: "Fred Willerup",
+    t: "CTO, LeanLaw",
+    l: "Boise, ID",
+    logo: "/img/clients/leanlaw.png",
+    company: "LeanLaw",
+    wide: true,
+    dark: false,
+  },
+  {
+    q: "We wanted a fast, good-looking site our team could actually manage. Ojas delivered it quickly, kept us in the loop the whole way, and were easy to work with.",
+    n: "Scott Hofman",
+    t: "CEO, AeroTechLabs",
+    l: "Fort Lauderdale, FL",
+    logo: "/img/clients/aerotechlabs.png",
+    company: "AeroTechLabs",
+    wide: true,
+    dark: true,
+  },
 ];
 
 export function Testimonials() {
   return (
-    <section className="section overflow-hidden">
-      <div className="absolute inset-0 bg-mesh pointer-events-none" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="section-head"
-        >
-          <div className="section-badge">Client Testimonials</div>
-          <h2 className="section-title">Trusted by Clients Worldwide</h2>
-          <p className="section-sub">Real results from the companies we build with</p>
-        </motion.div>
+    <section className="bleed-section">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span className="bleed-eyebrow mb-2.5">Client Testimonials</span>
+            <h2 className="bleed-title text-3xl sm:text-5xl">Long-term partners, not vendors.</h2>
+          </div>
+          <p className="text-sm text-ink-500 max-w-sm">Trusted by CTOs and founders shipping production software in the US and Nepal.</p>
+        </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="card p-6 flex flex-col"
-            >
-              <TbQuote className="w-7 h-7 text-gray-200 mb-4" />
-              <blockquote className="text-body text-sm flex-1 italic mb-6">&ldquo;{t.q}&rdquo;</blockquote>
-              <div className="pt-4 border-t border-indigo-100">
-                <div className="text-sm font-semibold text-gray-900">{t.n}</div>
-                <div className="text-xs text-gray-500">{t.t}, {t.c}</div>
-                <div className="text-[11px] text-gray-400 mt-0.5">{t.l}</div>
-              </div>
-            </motion.div>
+        <div className="grid md:grid-cols-3 gap-5">
+          {testimonials.map((t) => (
+            <figure key={t.n} className="bleed-panel p-7 flex flex-col min-w-0 break-words">
+              <TbQuote className="w-8 h-8 text-apricot-500/60 mb-4" />
+              <blockquote className="text-[14.5px] text-ink-700 leading-relaxed flex-1 mb-7">
+                &ldquo;{t.q}&rdquo;
+              </blockquote>
+              <figcaption className="flex items-center gap-3 pt-5 border-t border-ink-950/[0.08]">
+                <div className={`${t.wide ? "w-24 px-2" : "w-11 p-1.5"} h-11 rounded-xl flex items-center justify-center border border-ink-950/[0.08] shrink-0 ${t.dark ? "bg-ink-950" : "bg-pearl"}`}>
+                  <Image src={t.logo} alt={`${t.company} logo`} width={t.wide ? 80 : 36} height={36} className="object-contain max-h-7 w-auto h-auto" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-display text-sm font-extrabold text-ink-950">{t.n}</div>
+                  <div className="text-xs text-ink-500">{t.t} · {t.l}</div>
+                </div>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

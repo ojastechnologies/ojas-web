@@ -1,105 +1,168 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { RiCloseLine, RiMenuLine } from "react-icons/ri";
 import { NAV_ITEMS, SOCIAL_LINKS } from "@/app/constants";
+import { ScrollProgress } from "@/app/components/motion";
+
+function isActive(pathname: string, href: string) {
+  if (href.includes("#")) return false;
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
 
 export const Navbar = () => {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
+  const pinnedUntil = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const pin = () => {
+      pinnedUntil.current = Date.now() + 1500;
+      setHidden(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (a?.getAttribute("href")?.includes("#")) pin();
+    };
+    if (window.location.hash) pin();
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("hashchange", pin);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("hashchange", pin);
+    };
   }, []);
 
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    if (Date.now() < pinnedUntil.current) return;
+    setHidden(y > prev && y > 240 && !open);
+  });
+
   return (
-    <motion.nav
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/80 backdrop-blur-xl border-b border-indigo-100/50" : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg overflow-hidden ring-1 ring-indigo-200">
-              <Image src="/img/logo.jpg" alt="Ojas Technologies logo - Offshore .NET and React development company" width={36} height={36} className="object-cover" priority />
+    <>
+      <ScrollProgress />
+      <motion.nav
+        initial={{ y: -72, opacity: 0 }}
+        animate={{ y: hidden ? -92 : 0, opacity: 1 }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        aria-label="Primary navigation"
+        className="fixed top-4 inset-x-0 z-50 px-3 flex flex-col items-center pointer-events-none"
+      >
+        <div className="pointer-events-auto w-full max-w-[1160px] bg-white/90 backdrop-blur-xl border border-white/95 rounded-full pl-3 pr-2 py-2 flex items-center justify-between gap-3 shadow-[0_18px_46px_-18px_rgba(15,23,42,0.18)] ring-1 ring-ink-950/[0.06]">
+          {/* Real Ojas Logo */}
+          <Link href="/" className="group flex items-center gap-2.5 shrink-0">
+            <div className="w-8 h-8 rounded-[9px] overflow-hidden bg-white border border-ink-950/10 p-[3px] transition-transform duration-300 group-hover:scale-105">
+              <Image
+                src="/img/logo.png"
+                alt="Ojas Technologies logo"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
+                priority
+              />
             </div>
-            <div className="hidden sm:block">
-              <span className={`text-base font-bold ${scrolled ? "text-gray-900" : "text-white"}`}>Ojas Technologies</span>
-              <span className={`block text-[10px] font-medium tracking-wide ${scrolled ? "text-gray-400" : "text-white/60"}`}>Offshore .NET & React Development</span>
-            </div>
+            <span className="font-display text-[15px] font-extrabold tracking-tight text-ink-950 whitespace-nowrap">
+              Ojas Technologies
+            </span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
-            {NAV_ITEMS.map((item) => (
-              <Link key={item.name} href={item.href} className={`btn-ghost text-xs ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white hover:text-white/80 hover:bg-white/10"}`}>
-                {item.name}
-              </Link>
-            ))}
+          {/* Center Route Links */}
+          <div className="hidden lg:flex items-center gap-1">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className={`px-3 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors whitespace-nowrap ${
+                    active
+                      ? "text-apricot-600 bg-peach"
+                      : "text-ink-500 hover:text-apricot-600 hover:bg-peach/60"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Right */}
-          <div className="hidden md:flex items-center gap-2">
-            {SOCIAL_LINKS.slice(0, 2).map(({ Icon, href, color, name }) => (
-              <Link key={href} href={href} target="_blank" className={`btn-ghost !p-2 ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white hover:text-white/80 hover:bg-white/10"}`} aria-label={name}>
-                <Icon className="w-4 h-4" style={{ color }} />
-              </Link>
-            ))}
-            <Link href="/contact" className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-xl transition-all duration-200 ml-2 ${
-              scrolled
-                ? "bg-gradient-to-r from-indigo-600 to-blue-500 text-white hover:from-indigo-700 hover:to-blue-600"
-                : "border-2 border-white/30 text-white hover:bg-white/10"
-            }`}>
-              Start Project
+          {/* Right CTA */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <Link href="/contact" className="btn-apricot !px-4 !py-2 !text-[12.5px]">
+              Start a Project
             </Link>
           </div>
 
-          {/* Mobile toggle */}
-          <button onClick={() => setOpen(!open)} className={`md:hidden btn-ghost !p-2 ${scrolled ? "text-gray-700 hover:text-gray-900" : "text-white hover:text-white/80 hover:bg-white/10"}`} aria-label="Menu">
+          {/* Mobile Toggle */}
+          <button
+            onClick={() => setOpen(!open)}
+            className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center text-ink-950 hover:bg-peach transition-colors"
+            aria-label="Toggle Menu"
+            aria-expanded={open}
+          >
             {open ? <RiCloseLine className="w-5 h-5" /> : <RiMenuLine className="w-5 h-5" />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden overflow-hidden bg-white/95 backdrop-blur-lg border-t border-indigo-100/50"
-          >
-            <div className="px-4 py-3 space-y-1">
-              {NAV_ITEMS.map((item) => (
-                <Link key={item.name} href={item.href} className="block btn-ghost !justify-start" onClick={() => setOpen(false)}>
-                  {item.name}
-                </Link>
-              ))}
-              <div className="border-t border-indigo-100 pt-3 mt-3">
-                <div className="flex gap-2 mb-3">
-                  {SOCIAL_LINKS.map(({ Icon, href, color, name }) => (
-                    <Link key={href} href={href} target="_blank" className="btn-ghost !p-2" aria-label={name}>
-                      <Icon className="w-4 h-4" style={{ color }} />
-                    </Link>
+        {/* Mobile Floating Dropdown */}
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+              className="lg:hidden pointer-events-auto w-full max-w-[1160px] mt-2 rounded-3xl bg-white/95 backdrop-blur-xl border border-ink-950/[0.09] p-4 shadow-[0_24px_60px_-20px_rgba(17,24,39,0.28)]"
+            >
+              <div className="space-y-1">
+                {NAV_ITEMS.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={`block px-4 py-2.5 rounded-2xl text-sm font-semibold transition-colors ${
+                      isActive(pathname, item.href)
+                        ? "bg-peach text-apricot-600"
+                        : "text-ink-700 hover:bg-peach/60"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+              <div className="border-t border-ink-950/[0.08] mt-3 pt-3 flex items-center justify-between gap-3">
+                <div className="flex gap-2">
+                  {SOCIAL_LINKS.map(({ Icon, href, name }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-9 h-9 rounded-full border border-ink-950/10 flex items-center justify-center text-ink-700 hover:text-apricot-600"
+                      aria-label={name}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </a>
                   ))}
                 </div>
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-500 text-white text-xs font-semibold rounded-xl hover:from-indigo-700 hover:to-blue-600 w-full text-center" onClick={() => setOpen(false)}>
-                  Start Project
+                <Link
+                  href="/contact"
+                  className="btn-apricot !px-5 !py-2.5 !text-xs"
+                  onClick={() => setOpen(false)}
+                >
+                  Start a Project
                 </Link>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.nav>
+    </>
   );
 };
