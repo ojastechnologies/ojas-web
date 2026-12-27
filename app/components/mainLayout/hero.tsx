@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { EASYSHRAM_URL } from "@/app/constants";
@@ -20,49 +20,92 @@ const BACKDROPS: Record<
     label: "Studio",
     title: "Your vision, our tech.",
     sub: "Dedicated engineering teams, custom platforms & easyShram from Kathmandu.",
-    img: "/img/art/hero-sculpture-4k.webp",
+    img: "/img/art/hero-sculpture-4k",
     alt: "Ojas Technologies 3D architectural glass sculpture",
   },
   easyshram: {
     label: "easyShram",
     title: "easyShram compliance SaaS.",
     sub: "The worker's journey, managed · EN / नेपाली · Dual BS / AD · Independent platform.",
-    img: "/img/art/easyshram-3d-4k.webp",
+    img: "/img/art/easyshram-3d-4k",
     alt: "easyShram SaaS 3D architectural tiles",
   },
   squads: {
     label: "Squads",
     title: "Dedicated squads in 2 weeks.",
     sub: "Senior .NET, React, mobile & Azure engineers aligned to US & EU timezones.",
-    img: "/img/art/global-squads-3d-4k.webp",
+    img: "/img/art/global-squads-3d-4k",
     alt: "Global software engineering collaboration 3D horizon",
   },
 };
 
+const BACKDROP_KEYS = Object.keys(BACKDROPS) as BackdropKey[];
+
+/**
+ * Phones show only the middle of the 16:9 art, so they get a file cropped to
+ * that part: the same pixel density without downloading the hidden sides.
+ */
+function Backdrop({ item, first, onLoad }: { item: BackdropKey; first: boolean; onLoad: () => void }) {
+  const { img, alt } = BACKDROPS[item];
+  const shared = { alt, fill: true, loading: "eager", fetchPriority: first ? "high" : "auto" } as const;
+  const {
+    props: { srcSet: phoneSrcSet, sizes: phoneSizes },
+  } = getImageProps({
+    ...shared,
+    src: `${img}-phone.webp`,
+    quality: 85,
+    // Crop ratio (0.78) times the hero height
+    sizes: "calc(0.78 * clamp(620px, 95vh, 840px))",
+  });
+  const { props } = getImageProps({
+    ...shared,
+    src: `${img}.webp`,
+    quality: 95,
+    // The 16:9 art is cropped by height on narrow screens, so it renders wider than the viewport
+    sizes: "max(100vw, 1494px)",
+  });
+
+  return (
+    <picture>
+      <source media="(max-width: 480px)" srcSet={phoneSrcSet} sizes={phoneSizes} />
+      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- props come from next/image */}
+      <img {...props} onLoad={onLoad} className="object-cover object-[50%_40%] select-none" />
+    </picture>
+  );
+}
+
 export const Hero = () => {
   const [active, setActive] = useState<BackdropKey>("studio");
+  // Only the first backdrop loads with the page; the others load when a visitor
+  // reaches for their tab, and the current one stays up until they are ready.
+  const [requested, setRequested] = useState<BackdropKey[]>(["studio"]);
+  const [ready, setReady] = useState<BackdropKey[]>(["studio"]);
+  const [lastShown, setLastShown] = useState<BackdropKey>("studio");
+  const shown = ready.includes(active) ? active : lastShown;
   const current = BACKDROPS[active];
+
+  const request = (key: BackdropKey) => setRequested((r) => (r.includes(key) ? r : [...r, key]));
+  const select = (key: BackdropKey) => {
+    request(key);
+    setLastShown(shown);
+    setActive(key);
+  };
 
   return (
     <section className="relative h-[min(840px,95vh)] min-h-[620px] w-full overflow-hidden bg-pearl">
       {/* Full-Bleed Edge-to-Edge 4K WebP Backdrops */}
-      {(Object.keys(BACKDROPS) as BackdropKey[]).map((key) => (
+      {BACKDROP_KEYS.filter((key) => requested.includes(key)).map((key) => (
         <div
           key={key}
-          aria-hidden={active !== key}
+          aria-hidden={shown !== key}
           className={`absolute inset-0 transition-opacity duration-700 pointer-events-none ${
-            active === key ? "opacity-100" : "opacity-0"
+            shown === key ? "opacity-100" : "opacity-0"
           }`}
         >
-          <Image
-            src={BACKDROPS[key].img}
-            alt={BACKDROPS[key].alt}
-            fill
-            quality={95}
-            // The 16:9 art is cropped by height on narrow screens, so it renders wider than the viewport
-            sizes="max(100vw, 1494px)"
-            priority={key === "studio"}
-            className="object-cover object-[50%_40%] select-none"
+          <Backdrop
+            item={key}
+            first={key === "studio"}
+            onLoad={() => setReady((r) => (r.includes(key) ? r : [...r, key]))}
           />
         </div>
       ))}
@@ -88,13 +131,15 @@ export const Hero = () => {
             aria-label="Hero backdrop toggle"
             className="inline-flex items-center gap-1 bg-peach border border-apricot-500/20 p-1 rounded-full"
           >
-            {(Object.keys(BACKDROPS) as BackdropKey[]).map((key) => (
+            {BACKDROP_KEYS.map((key) => (
               <button
                 key={key}
                 type="button"
                 role="tab"
                 aria-selected={active === key}
-                onClick={() => setActive(key)}
+                onPointerEnter={() => request(key)}
+                onFocus={() => request(key)}
+                onClick={() => select(key)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
                   active === key
                     ? "bg-apricot-500 text-white shadow-sm"
