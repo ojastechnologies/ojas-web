@@ -1,6 +1,7 @@
 ---
 title: "Agentic AI Workflows & Tool-Calling AI Assistants in .NET and Python: A Production Architecture Guide"
-description: "How to move beyond basic chatbots to reliable, permission-aware AI assistants and multi-step agentic workflows using Microsoft Semantic Kernel, LangGraph, RAG, and human-in-the-loop guardrails."
+seoTitle: "Agentic AI Workflows in .NET: Production Guide"
+description: "How to build reliable AI assistants and multi-step agentic workflows with Semantic Kernel, LangGraph, RAG, access controls and human approval steps."
 date: "2026-11-18"
 author: "Ojas Technologies"
 tags: ["Agentic AI", "AI Assistants", "RAG", ".NET", "Semantic Kernel"]

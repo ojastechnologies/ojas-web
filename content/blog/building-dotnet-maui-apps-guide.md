@@ -1,7 +1,9 @@
 ---
 title: "Building Cross-Platform Mobile Apps with .NET MAUI: A Practical Guide"
-description: "A practical guide to building cross-platform mobile apps with .NET MAUI — covering architecture, platform-specific code, performance tips, and real-world lessons from production apps."
+seoTitle: "Building Mobile Apps with .NET MAUI: Practical Guide"
+description: "How to build cross-platform mobile apps with .NET MAUI: architecture, platform-specific code, performance tips and lessons from production apps."
 date: "2026-06-12"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: [".NET MAUI", "Mobile Development", "Cross-Platform", "C#"]
 readingTime: "10 min read"

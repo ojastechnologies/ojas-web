@@ -4,9 +4,9 @@ import { Footer } from "../components/mainLayout/footer";
 import { AboutContent } from "./AboutContent";
 
 export const metadata: Metadata = {
-  title: "About Us — .NET Microsoft Teams, Multi-Platform, Web Design & Agentic AI",
+  title: "About Our Software Team in Kathmandu",
   description:
-    "Discover Ojas Technologies in Kathmandu, Nepal — senior .NET (dotnet), Blazor, .NET MAUI & Azure specialists, custom website design & React/Next.js teams, creators of easyShram, and engineers of AI assistants, RAG pipelines & agentic workflows.",
+    "Meet Ojas Technologies, a Kathmandu software team working in .NET, Azure, React and AI. We build client platforms and run our own product, easyShram.",
   alternates: {
     canonical: "https://ojastech.io/about",
   },

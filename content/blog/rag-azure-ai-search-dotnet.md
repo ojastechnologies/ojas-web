@@ -1,6 +1,7 @@
 ---
 title: "Building a RAG Pipeline on Azure with .NET and Azure AI Search"
-description: "A practical architecture for retrieval-augmented generation in the Microsoft ecosystem: ingestion, hybrid search with Azure AI Search, grounded answers with Azure OpenAI, and the C# that ties it together."
+seoTitle: "Build a RAG Pipeline with .NET & Azure AI Search"
+description: "A practical RAG architecture for .NET: ingestion, hybrid search with Azure AI Search, grounded answers with Azure OpenAI, and the C# that connects them."
 date: "2026-09-08"
 author: "Ojas Technologies"
 tags: ["RAG", ".NET", "Azure", "Azure OpenAI"]

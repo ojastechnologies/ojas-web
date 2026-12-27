@@ -1,7 +1,9 @@
 ---
 title: "Top Software Development & Web Design Companies in Nepal (2026 Guide)"
-description: "Comparing Nepal's leading software engineering, IT outstaffing, web design, multi-platform app, and AI companies in 2026 — grouped by specialization to help CTOs and businesses pick the right partner."
+seoTitle: "Top Software Companies in Nepal (2026 Guide)"
+description: "Compare top software companies in Nepal in 2026, grouped by specialty: software engineering, IT outstaffing, web design, mobile apps and AI."
 date: "2026-10-18"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: ["Nepal", "Software Development", "IT Outsourcing", "Web Design", ".NET"]
 readingTime: "8 min read"

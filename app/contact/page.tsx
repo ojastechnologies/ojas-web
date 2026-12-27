@@ -6,7 +6,7 @@ import { Contact } from "../components/mainLayout/contact";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Ojas Technologies to start your offshore software development project. Hire dedicated .NET, Blazor, and React developers from Kathmandu, Nepal. We respond within 24 hours.",
+    "Contact Ojas Technologies in Kathmandu, Nepal, about a software project or hiring .NET, Blazor and React developers. We respond within 24 hours.",
   alternates: { canonical: "https://ojastech.io/contact" },
   keywords: [
     "contact Ojas Technologies",

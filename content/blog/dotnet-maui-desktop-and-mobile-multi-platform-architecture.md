@@ -1,6 +1,7 @@
 ---
 title: "Multi-Platform Desktop & Mobile App Development with .NET MAUI: One C# Codebase for Windows, macOS, iOS & Android"
-description: "Architectural lessons from shipping real production .NET MAUI applications to the Microsoft Store, Google Play, and Apple App Store — sharing most of the C# code across desktop and mobile."
+seoTitle: ".NET MAUI for Desktop & Mobile: One C# Codebase"
+description: "Lessons from shipping .NET MAUI apps to the Microsoft Store, Google Play and Apple App Store while sharing most of the C# code across desktop and mobile."
 date: "2026-11-02"
 author: "Ojas Technologies"
 tags: [".NET MAUI", "Multi-Platform", "Desktop Apps", "Mobile Development", ".NET"]

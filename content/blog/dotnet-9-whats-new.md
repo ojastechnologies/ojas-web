@@ -1,7 +1,9 @@
 ---
 title: ".NET 9: What's New and Why It Should Matter for Your Next Project"
+seoTitle: ".NET 9: What's New and Why It Matters"
 description: "Explore the most impactful new features in .NET 9 — performance gains, Blazor improvements, AOT compilation, and what they mean for your development projects."
 date: "2026-05-20"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: [".NET", ".NET 9", "Microsoft", "C#", "Technology"]
 readingTime: "7 min read"

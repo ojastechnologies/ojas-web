@@ -1,5 +1,6 @@
 ---
-title: "Blazor vs React: Which Framework Should You Choose in 2025?"
+title: "Blazor vs React: Which Framework Should You Choose?"
+seoTitle: "Blazor vs React: Which Framework Should You Choose?"
 description: "A practical comparison of Blazor vs React for enterprise web development — performance, ecosystem, team expertise, and which framework suits your next project."
 date: "2025-01-10"
 author: "Ojas Technologies"

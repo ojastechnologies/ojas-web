@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!post) return { title: "Post Not Found" };
 
     return {
-        title: post.title,
+        // Absolute: the site name suffix would push most titles past what search results show.
+        title: { absolute: post.seoTitle },
         description: post.description,
         alternates: {
             canonical: `https://ojastech.io/blog/${post.slug}`,
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             siteName: "Ojas Technologies",
             type: "article",
             publishedTime: post.date,
+            modifiedTime: post.updated,
             authors: [post.author || "Ojas Technologies"],
             images: [{ url: "/img/og-ojas.png", width: 1200, height: 630, alt: post.title }],
         },
@@ -125,9 +127,17 @@ export default async function BlogPostPage({ params }: Props) {
     const { contentHtml, toc } = await renderMarkdownWithToc(post.content);
 
     const allPosts = getAllPosts();
-    const relatedPosts = allPosts
-        .filter((p) => p.slug !== slug && p.tags.some((t) => post.tags.includes(t)))
-        .slice(0, 3);
+    const sharedTags = (p: { tags: string[] }) => p.tags.filter((t) => post.tags.includes(t)).length;
+    // The next older post always gets a slot, so every article is linked from
+    // another one; the rest are the closest matches by tag.
+    const nextPost = allPosts[(allPosts.findIndex((p) => p.slug === slug) + 1) % allPosts.length];
+    const relatedPosts = [
+        ...allPosts
+            .filter((p) => p.slug !== slug && p.slug !== nextPost.slug && sharedTags(p) > 0)
+            .sort((a, b) => sharedTags(b) - sharedTags(a))
+            .slice(0, 2),
+        nextPost,
+    ];
 
     const articleJsonLd = {
         "@context": "https://schema.org",
@@ -138,7 +148,7 @@ export default async function BlogPostPage({ params }: Props) {
                 headline: post.title,
                 description: post.description,
                 datePublished: post.date,
-                dateModified: post.date,
+                dateModified: post.updated,
                 author: {
                     "@type": "Organization",
                     "@id": "https://ojastech.io/#organization",
@@ -216,6 +226,9 @@ export default async function BlogPostPage({ params }: Props) {
                             <span className="font-semibold text-ink-950">{post.author}</span>
                             <span>·</span>
                             <span className="font-mono">{post.date}</span>
+                            {post.updated !== post.date && (
+                                <span className="font-mono">Updated {post.updated}</span>
+                            )}
                             <span>·</span>
                             <span className="inline-flex items-center gap-1.5 font-mono text-apricot-600 font-semibold">
                                 <HiBookOpen className="w-4 h-4" /> {post.readingTime}

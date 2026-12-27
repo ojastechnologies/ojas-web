@@ -1,5 +1,6 @@
 ---
 title: "Engineering Modern SaaS in Nepal: Bilingual EN/नेपाली UI, Dual BS/AD Calendars & Compliance Architecture Lessons from easyShram"
+seoTitle: "Building Bilingual SaaS in Nepal: easyShram Lessons"
 description: "Inside the product design and full-stack engineering decisions behind easyShram — our compliance-first SaaS built in Kathmandu for Nepal's operational workflows."
 date: "2026-11-14"
 author: "Ojas Technologies"

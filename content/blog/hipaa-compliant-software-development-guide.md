@@ -1,5 +1,6 @@
 ---
 title: "HIPAA Compliant Software Development: A Complete Guide"
+seoTitle: "HIPAA Compliant Software Development Guide"
 description: "Everything you need to know about building HIPAA compliant software — security requirements, technical safeguards, and how to avoid costly compliance pitfalls."
 date: "2025-02-05"
 author: "Ojas Technologies"

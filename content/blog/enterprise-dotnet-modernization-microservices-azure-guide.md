@@ -1,5 +1,6 @@
 ---
 title: "Enterprise .NET (dotnet) Modernization: Migrating Legacy Monoliths to .NET 10, Blazor & Azure Microservices"
+seoTitle: "Migrating Legacy .NET Framework Apps to .NET 10"
 description: "A zero-downtime strangler-fig playbook for CTOs modernizing legacy .NET Framework, WebForms, or MVC monoliths to .NET 10, Blazor, OpenIdDict, and Azure Kubernetes."
 date: "2026-10-25"
 author: "Ojas Technologies"

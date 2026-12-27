@@ -1,6 +1,7 @@
 ---
 title: "Permission-Aware RAG: Keeping Enterprise AI Assistants From Leaking Data"
-description: "An internal AI assistant should never show someone a document they couldn't open themselves. Here's how to design retrieval-augmented generation that respects existing access controls."
+seoTitle: "Permission-Aware RAG: Stop AI Data Leaks"
+description: "An AI assistant should never show someone a document they couldn't open themselves. How to design RAG that respects your existing access controls."
 date: "2026-10-06"
 author: "Ojas Technologies"
 tags: ["RAG", "AI Security", "Enterprise AI"]
