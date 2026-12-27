@@ -1,5 +1,6 @@
 ---
-title: "Custom Software Development Cost: What to Expect in 2025"
+title: "Custom Software Development Cost: What to Expect"
+seoTitle: "Custom Software Development Cost: What to Expect"
 description: "A transparent breakdown of custom software development costs — factors that influence pricing, typical budget ranges, and how to maximize ROI on your project."
 date: "2025-04-20"
 author: "Ojas Technologies"

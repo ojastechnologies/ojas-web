@@ -1,251 +1,235 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { HiArrowRight } from "react-icons/hi";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/mainLayout/footer";
 import { COMPANY_STATS } from "../constants";
+import { CountUp } from "@/app/components/motion";
 
 export const metadata: Metadata = {
-    title: "Software Development & IT Outsourcing Nepal | Ojas Technologies",
+    title: "Software Development Company in Nepal",
     description:
-        "Looking for software companies in Nepal? Ojas Technologies offers expert IT outsourcing and IT outstaffing services from Kathmandu. The best software company Nepal has to offer — serving clients across South Asia.",
+        "Software development company in Kathmandu, Nepal, for .NET and Azure systems, mobile apps, website design and AI. See services, working hours and FAQs.",
     alternates: {
         canonical: "https://ojastech.io/software-development-nepal",
     },
     keywords: [
-        "software companies in Nepal",
+        "best software company in Nepal",
+        "best website design company in Nepal",
+        "best web design team Nepal",
+        "UI/UX and web design agency Kathmandu",
+        "Next.js website design Nepal",
+        "best .NET company in Nepal",
+        "best dotnet developers Nepal",
+        "Microsoft technology partner Nepal",
+        "multi-platform app development Nepal",
+        ".NET MAUI mobile and desktop apps Nepal",
+        "React Native app development Nepal",
+        "AI assistants development Nepal",
+        "RAG pipeline company Nepal",
+        "agentic AI workflows Nepal",
         "IT outsourcing Nepal",
-        "IT outstaffing Nepal",
-        "best software company Nepal",
-        "software development Kathmandu",
-        "South Asia",
+        "IT outstaffing Kathmandu",
         "offshore software development Nepal",
         "hire developers Nepal",
-        ".NET development Nepal",
-        "React developers Nepal",
     ],
     openGraph: {
-        title: "Software Development & IT Outsourcing in Nepal | Ojas Technologies",
+        title: "Best .NET, Web Design, Multi-Platform App & AI Company in Nepal | Ojas Technologies",
         description:
-            "Expert software development and IT outstaffing services from Kathmandu, Nepal. Timezone-aligned, cost-effective, English-proficient teams serving clients worldwide.",
+            "Senior .NET (dotnet) & Microsoft squads, custom website design & UI/UX, multi-platform mobile/desktop apps (.NET MAUI, React Native), and AI assistants, RAG pipelines & agentic workflows from Kathmandu, Nepal.",
         url: "https://ojastech.io/software-development-nepal",
         siteName: "Ojas Technologies",
         type: "website",
-        images: [{ url: "/img/full logo.jpeg", width: 600, height: 600, alt: "Ojas Technologies - Software Development Nepal" }],
+        images: [{ url: "/img/og-ojas.png", width: 1200, height: 630, alt: "Ojas Technologies — Web Design, .NET, Multi-Platform & AI Studio in Nepal" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Software Development & IT Outsourcing Nepal | Ojas Technologies",
+        title: "Best .NET, Web Design, Multi-Platform App & AI Company in Nepal | Ojas Technologies",
         description:
-            "Expert software development and IT outstaffing services from Kathmandu, Nepal. Timezone-aligned, cost-effective, English-proficient teams.",
-        images: ["/img/full logo.jpeg"],
+            "Kathmandu's premier .NET (dotnet) & Microsoft team, website design studio, multi-platform app builder, and RAG & agentic AI partner.",
+        images: ["/img/og-ojas.png"],
     },
 };
 
+const reasons = [
+    { title: "Timezone Advantage", num: "01", body: "Nepal Standard Time (UTC+5:45) offers 5+ hours of overlap with US East Coast business hours and strong overlap with Europe. Your team collaborates during your workday — no overnight shifts required." },
+    { title: "Senior Microsoft & Web Craft", num: "02", body: "Deep specialization in .NET (dotnet), Blazor, .NET MAUI, Azure, React, and Next.js — combining enterprise architecture with high-craft website design and Core Web Vitals performance." },
+    { title: "English & Product Ownership", num: "03", body: "English is the primary language of technical education in Nepal. Because we also design and operate our own SaaS (easyShram), our engineers think like product owners during standups, PR reviews, and demos." },
+];
+
+const services = [
+    { title: ".NET (dotnet) & Microsoft Teams", body: "Enterprise APIs, microservices, and web platforms built with .NET 10 (dotnet), ASP.NET Core, C#, Blazor, SignalR, OpenIdDict, and Azure.", href: "/hire-developers", cta: "Hire .NET Teams" },
+    { title: "Website Design & Modern Web Apps", body: "Custom UI/UX website design in Nepal, high-converting corporate & SaaS sites, and SEO-first full-stack web apps built with Next.js, React, and TypeScript.", href: "/portfolio", cta: "View Design & Web Work" },
+    { title: "Multi-Platform Mobile & Desktop Apps", body: "Single-codebase native iOS, Android, Windows, and macOS apps using .NET MAUI alongside cross-platform React Native mobile apps.", href: "/portfolio", cta: "See Multi-Platform Apps" },
+    { title: "AI Assistants, RAG & Agentic Workflows", body: "Custom AI assistants, cited enterprise RAG pipelines, and tool-calling agentic workflows powered by Semantic Kernel, LangChain, Azure OpenAI & Claude.", href: "/#rag", cta: "Explore RAG & Agents" },
+    { title: "IT Outstaffing & Dedicated Squads", body: "Scale your roadmap with dedicated .NET (dotnet), React, multi-platform mobile, and DevOps engineers embedded directly into your Slack and GitHub.", href: "/hire-developers", cta: "Configure a Squad" },
+    { title: "Azure Cloud, DevOps & Modernization", body: "Azure cloud architecture, AKS Kubernetes, CI/CD automation, and zero-downtime modernization of legacy .NET and web systems.", href: "/contact", cta: "Discuss Architecture" },
+];
+
+const faqs = [
+    {
+        q: "Why choose Ojas Technologies for .NET (dotnet) and Microsoft stack development?",
+        a: "Microsoft technologies are our core DNA. Our Kathmandu teams ship production systems in .NET 10 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Azure, and Semantic Kernel — powering HIPAA-compliant US healthcare platforms (SearchMED) and $2B+/year legal billing microservices (LeanLaw).",
+    },
+    {
+        q: "Do you build multi-platform mobile, desktop, and web applications?",
+        a: "Yes. We engineer native multi-platform mobile and desktop apps across iOS, Android, Windows, and macOS using .NET MAUI and React Native — published on Google Play, the Apple App Store, and the Microsoft Store — paired with Next.js, React, and Blazor web applications.",
+    },
+    {
+        q: "What AI assistants, RAG pipelines, and agentic workflows do you deliver?",
+        a: "We build permission-aware RAG pipelines (document ingestion, hybrid vector + keyword retrieval, reranking, source citations, and faithfulness evaluation), custom domain AI assistants, and multi-step tool-calling agentic workflows using Microsoft Semantic Kernel, LangChain, Azure OpenAI, and Claude.",
+    },
+    {
+        q: "Do you provide custom website design and UI/UX engineering in Nepal?",
+        a: "Yes. Alongside complex software engineering, our Kathmandu design and frontend team crafts modern, responsive corporate websites, SaaS interfaces, and SEO-engineered Next.js digital experiences optimized for Core Web Vitals and conversion.",
+    },
+];
+
+const nepalPageJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://ojastech.io" },
+                { "@type": "ListItem", position: 2, name: "Software Development & Web Design Nepal", item: "https://ojastech.io/software-development-nepal" },
+            ],
+        },
+        {
+            "@type": "FAQPage",
+            "@id": "https://ojastech.io/software-development-nepal#faq",
+            mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: f.a,
+                },
+            })),
+        },
+    ],
+};
+
 export default function SoftwareDevelopmentNepalPage() {
+    const stats = [
+        { value: COMPANY_STATS.yearsExperience, label: "Years of Experience" },
+        { value: COMPANY_STATS.teamSize, label: "Skilled Engineers & Designers" },
+        { value: COMPANY_STATS.clients, label: "Global & Nepali Clients" },
+        { value: COMPANY_STATS.countries, label: "Countries Served" },
+    ];
+
     return (
         <>
-            <main className="min-h-screen bg-white">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(nepalPageJsonLd) }}
+            />
+            <main className="min-h-screen bg-pearl text-ink-950 overflow-x-hidden">
                 <Navbar />
 
-                {/* ─── Dark Hero ─── */}
-                <section className="bg-gradient-to-br from-indigo-900 via-blue-900">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 text-center">
-                        <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold text-blue-200 bg-white/10 mb-6">
-                            Software Development in Nepal
-                        </span>
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-tight">
-                            Software Development &amp; IT Outsourcing in Nepal
-                        </h1>
-                        <p className="text-lg sm:text-xl text-blue-200/70 max-w-3xl mx-auto leading-relaxed">
-                            Nepal has emerged as a premier destination for software development and IT outsourcing in South Asia.
-                            With a 5+ hour timezone overlap with the US East Coast, strong English proficiency, and competitive rates,
-                            Nepali software companies deliver world-class solutions for global clients.
-                        </p>
-                        <div className="mt-10">
-                            <Link
-                                href="/contact"
-                                className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-white text-indigo-900 font-semibold text-lg hover:bg-indigo-50 transition-colors"
-                            >
-                                Start Your Project
-                                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                </svg>
-                            </Link>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ─── Stats Section ─── */}
-                <section className="py-16 bg-white">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-                            <div>
-                                <p className="text-3xl sm:text-4xl font-bold text-gray-900">{COMPANY_STATS.yearsExperience}</p>
-                                <p className="text-sm text-gray-500 mt-1">Years of Experience</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl sm:text-4xl font-bold text-gray-900">{COMPANY_STATS.teamSize}</p>
-                                <p className="text-sm text-gray-500 mt-1">Skilled Developers</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl sm:text-4xl font-bold text-gray-900">{COMPANY_STATS.clients}</p>
-                                <p className="text-sm text-gray-500 mt-1">Happy Clients</p>
-                            </div>
-                            <div>
-                                <p className="text-3xl sm:text-4xl font-bold text-gray-900">{COMPANY_STATS.countries}</p>
-                                <p className="text-sm text-gray-500 mt-1">Countries Served</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ─── Why Nepal Section ─── */}
-                <section className="py-20 bg-gradient-to-b from-indigo-50/50 to-white">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-3xl font-bold text-gray-900 text-center mb-4">Why Choose Nepal for Software Development?</h2>
-                        <p className="text-gray-500 text-center max-w-2xl mx-auto mb-12">
-                            Nepal combines technical talent with business-friendly advantages that make it one of the best
-                            destinations for IT outsourcing and IT outstaffing in South Asia.
-                        </p>
-                        <div className="grid md:grid-cols-3 gap-8">
-                            {/* Card 1 */}
-                            <div className="bg-white rounded-xl border border-indigo-200 p-8">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-100 to-blue-50 flex items-center justify-center mb-5">
-                                    <svg className="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
+                <section className="pt-[116px] md:pt-[130px] pb-12">
+                    <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+                        <div className="grid lg:grid-cols-12 gap-8 items-center mb-8">
+                            <div className="lg:col-span-7">
+                                <span className="chip-apricot mb-4">27.77° N · 85.33° E · Kathmandu, Nepal</span>
+                                <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-[-0.03em] leading-[1.02] text-ink-950 mb-5">
+                                    .NET Teams, Multi-Platform Apps, Web Design &amp; Agentic AI{" "}
+                                    <span className="text-navy-900">in Nepal</span>
+                                </h1>
+                                <p className="text-[16px] text-ink-500 leading-relaxed max-w-2xl mb-7">
+                                    From Kathmandu, Ojas Technologies combines senior .NET (dotnet) and Microsoft ecosystem squads, custom UI/UX website design, multi-platform mobile &amp; desktop apps (.NET MAUI &amp; React Native), and production AI assistants, RAG pipelines &amp; agentic workflows.
+                                </p>
+                                <div className="flex flex-wrap gap-3">
+                                    <Link href="/contact" className="btn-apricot">Start Your Project <HiArrowRight className="w-4 h-4" /></Link>
+                                    <Link href="/hire-developers" className="btn-navy">Hire Dedicated Teams</Link>
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-900 mb-3">Timezone Advantage</h3>
-                                <p className="text-gray-600 leading-relaxed">
-                                    Nepal Standard Time (UTC+5:45) offers 5+ hours of overlap with US East Coast business hours
-                                    and full overlap with Europe. Your team works during your day — no overnight shifts required.
-                                </p>
                             </div>
 
-                            {/* Card 2 */}
-                            <div className="bg-white rounded-xl border border-indigo-200 p-8">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-100 to-blue-50 flex items-center justify-center mb-5">
-                                    <svg className="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
+                            <div className="lg:col-span-5">
+                                <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden bg-white border border-ink-950/[0.09] shadow-[0_28px_60px_-24px_rgba(17,24,39,0.2)]">
+                                    <Image src="/img/art/engineering-prism-3d.jpg" alt="Ojas Technologies Nepal .NET, web design, multi-platform app & AI studio" fill priority sizes="(max-width: 1024px) 100vw, 42vw" className="object-cover" />
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-900 mb-3">Cost Efficiency</h3>
-                                <p className="text-gray-600 leading-relaxed">
-                                    Senior developers in Nepal cost $3,000–$6,000 per month — a fraction of US or European rates
-                                    — without compromising on quality. You get enterprise-grade talent at offshore rates.
-                                </p>
                             </div>
+                        </div>
 
-                            {/* Card 3 */}
-                            <div className="bg-white rounded-xl border border-indigo-200 p-8">
-                                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-100 to-blue-50 flex items-center justify-center mb-5">
-                                    <svg className="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a12 12 0 0118 0M3 5v14a12 12 0 0118 0V5M3 5h18" />
-                                    </svg>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            {stats.map((stat) => (
+                                <div key={stat.label} className="rounded-[22px] bg-peach border border-apricot-500/20 px-5 py-7 text-center">
+                                    <p className="font-display text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
+                                        <CountUp value={stat.value} />
+                                    </p>
+                                    <p className="text-xs sm:text-sm text-ink-500 mt-1.5">{stat.label}</p>
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-900 mb-3">English Proficiency</h3>
-                                <p className="text-gray-600 leading-relaxed">
-                                    English is the primary language of instruction in Nepali universities. Developers communicate
-                                    fluently in written and spoken English — no language barriers during standups, code reviews,
-                                    or client meetings.
-                                </p>
-                            </div>
+                            ))}
                         </div>
                     </div>
                 </section>
 
-                {/* ─── Our Services ─── */}
-                <section className="py-20 bg-white">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 className="text-3xl font-bold text-gray-900 text-center mb-4">Our Software Development Services</h2>
-                        <p className="text-gray-500 text-center max-w-2xl mx-auto mb-12">
-                            As one of the leading software companies in Nepal, we offer a full range of development and
-                            IT outsourcing services.
-                        </p>
-                        <div className="grid md:grid-cols-3 gap-8">
-                            <div className="p-6 rounded-xl bg-white border border-indigo-100">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">Custom Web Development</h3>
-                                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                    Full-stack web applications built with .NET Core, React, Next.js, and Blazor. Scalable,
-                                    secure, and designed for performance.
-                                </p>
-                                <Link href="/portfolio" className="text-sm font-semibold text-blue-600 hover:underline">
-                                    View Portfolio →
-                                </Link>
-                            </div>
-                            <div className="p-6 rounded-xl bg-white border border-indigo-100">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">Mobile App Development</h3>
-                                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                    Cross-platform mobile apps using .NET MAUI, React Native, and Flutter. Native-like
-                                    experiences for iOS and Android.
-                                </p>
-                                <Link href="/portfolio" className="text-sm font-semibold text-blue-600 hover:underline">
-                                    View Portfolio →
-                                </Link>
-                            </div>
-                            <div className="p-6 rounded-xl bg-white border border-indigo-100">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">IT Outstaffing &amp; Dedicated Teams</h3>
-                                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                    Scale your engineering team instantly with dedicated .NET, React, and cloud engineers
-                                    from Nepal who integrate into your workflow.
-                                </p>
-                                <Link href="/hire-developers" className="text-sm font-semibold text-blue-600 hover:underline">
-                                    Hire Developers →
-                                </Link>
-                            </div>
-                            <div className="p-6 rounded-xl bg-white border border-indigo-100">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">AI Automation</h3>
-                                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                    Custom AI agents, chatbots, document processing, and LLM-powered solutions to automate
-                                    your business workflows.
-                                </p>
-                                <Link href="/portfolio" className="text-sm font-semibold text-blue-600 hover:underline">
-                                    View Portfolio →
-                                </Link>
-                            </div>
-                            <div className="p-6 rounded-xl bg-white border border-indigo-100">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">Cloud &amp; DevOps</h3>
-                                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                    Azure cloud architecture, Kubernetes, CI/CD pipelines, and hybrid cloud deployments
-                                    managed by experienced cloud engineers.
-                                </p>
-                                <Link href="/portfolio" className="text-sm font-semibold text-blue-600 hover:underline">
-                                    View Portfolio →
-                                </Link>
-                            </div>
-                            <div className="p-6 rounded-xl bg-white border border-indigo-100">
-                                <h3 className="text-lg font-bold text-gray-900 mb-2">Legacy Modernization</h3>
-                                <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                                    Modernize legacy systems to modern architectures — migrate from monolithic to
-                                    microservices, upgrade frameworks, and improve performance.
-                                </p>
-                                <Link href="/portfolio" className="text-sm font-semibold text-blue-600 hover:underline">
-                                    View Portfolio →
-                                </Link>
-                            </div>
+                <section className="bleed-band-white">
+                    <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+                        <div className="max-w-2xl mb-12">
+                            <span className="bleed-eyebrow mb-2.5">Why Ojas in Nepal</span>
+                            <h2 className="bleed-title text-3xl sm:text-5xl mb-3">Why partner with our Kathmandu studio?</h2>
+                            <p className="text-ink-500 leading-relaxed">Microsoft ecosystem depth, high-craft web design, and US/EU timezone overlap from South Asia.</p>
+                        </div>
+                        <div className="grid md:grid-cols-3 gap-5">
+                            {reasons.map((r) => (
+                                <div key={r.title} className="bleed-card !bg-pearl p-7">
+                                    <span className="font-mono text-xs text-apricot-500 font-semibold block mb-4">{r.num}</span>
+                                    <h3 className="font-display text-xl font-extrabold text-ink-950 mb-2.5">{r.title}</h3>
+                                    <p className="text-sm text-ink-500 leading-relaxed">{r.body}</p>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </section>
 
-                {/* ─── CTA Section ─── */}
-                <section className="py-20 bg-gradient-to-br from-indigo-900 via-blue-900">
-                    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <h2 className="text-3xl font-bold text-white mb-4">
-                            Ready to Work with the Best Software Company in Nepal?
-                        </h2>
-                        <p className="text-lg text-blue-200/70 mb-8 max-w-2xl mx-auto">
-                            Let&apos;s discuss your project. Whether you need IT outsourcing, IT outstaffing, or a complete
-                            custom software solution, our team in Kathmandu is ready to help.
-                        </p>
-                        <Link
-                            href="/contact"
-                            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-semibold text-lg hover:from-indigo-700 hover:to-blue-600 transition-all"
-                        >
-                            Get in Touch
-                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                            </svg>
-                        </Link>
+                <section className="bleed-section">
+                    <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+                        <div className="mb-12">
+                            <span className="bleed-eyebrow mb-2.5">Core Capabilities</span>
+                            <h2 className="bleed-title text-3xl sm:text-5xl">.NET, multi-platform apps, web design &amp; applied AI.</h2>
+                        </div>
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            {services.map((svc, i) => (
+                                <div key={svc.title} className="bleed-card p-7 flex flex-col">
+                                    <span className="font-mono text-[11px] text-navy-900 font-semibold mb-3">{String(i + 1).padStart(2, "0")}</span>
+                                    <h3 className="font-display text-xl font-extrabold text-ink-950 mb-2">{svc.title}</h3>
+                                    <p className="text-sm text-ink-500 leading-relaxed flex-1 mb-5">{svc.body}</p>
+                                    <Link href={svc.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-apricot-600 hover:text-navy-900 transition-colors">
+                                        {svc.cta} <HiArrowRight className="w-4 h-4" />
+                                    </Link>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="bleed-band-peach">
+                    <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+                        <div className="max-w-2xl mb-10">
+                            <span className="bleed-eyebrow mb-2.5">Frequently Asked Questions</span>
+                            <h2 className="bleed-title text-3xl sm:text-5xl">Questions teams ask us.</h2>
+                        </div>
+                        <div className="grid md:grid-cols-2 gap-5">
+                            {faqs.map((f) => (
+                                <div key={f.q} className="bleed-panel p-7">
+                                    <h3 className="font-display text-lg font-extrabold text-ink-950 mb-2.5 leading-snug">{f.q}</h3>
+                                    <p className="text-sm text-ink-500 leading-relaxed">{f.a}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className="bleed-section">
+                    <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+                        <div className="navy-surface rounded-[28px] px-6 py-14 md:py-16 text-center">
+                            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-4 max-w-2xl mx-auto">Ready to work with our Kathmandu engineering &amp; design team?</h2>
+                            <p className="text-white/80 max-w-xl mx-auto mb-8">Whether you need a dedicated .NET squad, a multi-platform app, a modern website redesign, or an agentic AI assistant, we&apos;re ready to help.</p>
+                            <Link href="/contact" className="btn-apricot !px-7 !py-3.5">Get in Touch <HiArrowRight className="w-4 h-4" /></Link>
+                        </div>
                     </div>
                 </section>
             </main>

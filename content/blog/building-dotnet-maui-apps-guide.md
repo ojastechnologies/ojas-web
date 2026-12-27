@@ -1,7 +1,9 @@
 ---
 title: "Building Cross-Platform Mobile Apps with .NET MAUI: A Practical Guide"
-description: "A practical guide to building cross-platform mobile apps with .NET MAUI — covering architecture, platform-specific code, performance tips, and real-world lessons from production apps."
+seoTitle: "Building Mobile Apps with .NET MAUI: Practical Guide"
+description: "How to build cross-platform mobile apps with .NET MAUI: architecture, platform-specific code, performance tips and lessons from production apps."
 date: "2026-06-12"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: [".NET MAUI", "Mobile Development", "Cross-Platform", "C#"]
 readingTime: "10 min read"
@@ -243,7 +245,7 @@ Let's be honest — MAUI isn't always the right answer:
 
 If you're ready to try MAUI, here's your starting point:
 
-1. **Install .NET 8/9 SDK** with the MAUI workload: `dotnet workload install maui`
+1. **Install .NET 10 SDK** with the MAUI workload: `dotnet workload install maui`
 2. **Create a new project**: `dotnet new maui -n YourApp`
 3. **Set up MVVM** with a base ViewModel class and dependency injection
 4. **Choose a shell navigation pattern** — Shell navigation is the modern recommendation

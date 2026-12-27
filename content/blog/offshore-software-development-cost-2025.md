@@ -1,5 +1,6 @@
 ---
 title: "Offshore Software Development: Complete Cost Breakdown 2025"
+seoTitle: "Offshore Software Development Cost Breakdown (2025)"
 description: "A detailed breakdown of offshore software development costs in 2025 — regional rates, hidden expenses, budget planning tips, and how to maximize ROI."
 date: "2025-05-01"
 author: "Ojas Technologies"

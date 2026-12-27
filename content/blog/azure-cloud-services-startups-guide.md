@@ -1,7 +1,9 @@
 ---
 title: "Azure Cloud Services for Startups: What You Need to Know"
-description: "A practical overview of Azure cloud services that startups need — from App Services and AKS to DevOps pipelines and cost optimization strategies for early-stage companies."
+seoTitle: "Azure for Startups: What You Need to Know"
+description: "The Azure services startups actually need, from App Service and AKS to DevOps pipelines, plus ways to keep cloud costs under control early on."
 date: "2026-06-14"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: ["Azure", "Cloud Computing", "Startups", "DevOps"]
 readingTime: "10 min read"
@@ -140,7 +142,7 @@ steps:
 - task: UseDotNet@2
   inputs:
     packageType: 'sdk'
-    version: '8.x'
+    version: '10.x'
 
 - task: DotNetCoreCLI@2
   inputs:
@@ -186,7 +188,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.x'
+          dotnet-version: '10.x'
 
       - name: Build
         run: dotnet build --configuration Release
@@ -196,7 +198,7 @@ jobs:
         with:
           app-name: 'your-startup-app'
           publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
-          package: 'src/YourApp/bin/Release/net8.0/publish'
+          package: 'src/YourApp/bin/Release/net10.0/publish'
 ```
 
 ## Real Example: SearchMed and LeanLaw on Azure

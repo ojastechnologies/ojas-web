@@ -1,11 +1,29 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Manrope, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { MotionProvider } from "./components/motion";
 
 const inter = Inter({
   subsets: ["latin"],
 });
+
+const display = Manrope({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
+
+export const viewport: Viewport = {
+  themeColor: "#1669B2",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ojastech.io"),
@@ -13,44 +31,123 @@ export const metadata: Metadata = {
     canonical: "https://ojastech.io",
   },
   title: {
-    default: "Ojas Technologies | IT Outstaffing & Software Development in Kathmandu",
+    default:
+      "Ojas Technologies | .NET, AI & App Development in Nepal",
     template: "%s | Ojas Technologies",
   },
-  description: "Ojas Technologies is a top-tier offshore software development and IT outstaffing company in Kathmandu, Nepal — the best software company in Nepal for dedicated teams, custom software, and scalable modern web apps using .NET Core, React, Next.js, and Azure Cloud Solutions. Trusted by clients across South Asia and beyond.",
-  keywords: ["best software company in Nepal", "offshore software development Nepal", "IT outsourcing Nepal", "IT outsourcing Kathmandu", "IT outstaffing Nepal", "South Asia", "dedicated development team", "hire developers Nepal", "custom software development", "software outsourcing company", ".NET Core development", "React development", "Next.js developers", "Azure cloud experts", "microservices architecture", "AI automation", "Ojas Technologies", "tech partner Nepal", "scalable software solutions"],
+  description:
+    "Ojas Technologies is a software company in Kathmandu, Nepal. We build .NET and Azure platforms, mobile and desktop apps, websites, and RAG and AI assistants.",
+  keywords: [
+    "Ojas Technologies",
+    "easyShram",
+    "best .NET development company",
+    "best dotnet developers",
+    "dotnet development company Nepal",
+    "Microsoft technology team Nepal",
+    ".NET Core development",
+    "ASP.NET Core developers",
+    "Blazor development company",
+    ".NET MAUI multi-platform app development",
+    ".NET MAUI mobile and desktop apps",
+    "multi-platform app development company",
+    "React Native mobile app development",
+    "custom web application development",
+    "best website design company in Nepal",
+    "best web design team Nepal",
+    "UI/UX and website design Kathmandu",
+    "Next.js web design agency Nepal",
+    "React and Next.js developers",
+    "AI assistants development",
+    "agentic AI workflows",
+    "autonomous AI agents development",
+    "RAG pipeline implementation",
+    "RAG development company",
+    "Microsoft Semantic Kernel developers",
+    "Azure OpenAI integration",
+    "LLM integration services",
+    "Azure cloud experts",
+    "dedicated development team Nepal",
+    "hire .NET developers Nepal",
+    "best software company in Nepal",
+    "offshore software development Nepal",
+    "IT outsourcing Kathmandu",
+  ],
   authors: [{ name: "Ojas Technologies" }],
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/img/logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://ojastech.io",
     siteName: "Ojas Technologies",
-    title: "Ojas Technologies | IT Outstaffing & Offshore Software Development",
-    description: "Partner with Kathmandu's leading IT outstaffing and software agency. We build scalable custom software using .NET, React, Next.js, and Azure Cloud for global clients.",
-    images: [{ url: "/img/full logo.jpeg", width: 600, height: 600, alt: "Ojas Technologies - Offshore Software Development Nepal" }],
+    title:
+      "Ojas Technologies | .NET (dotnet) Microsoft Teams, Multi-Platform Apps, Web Design & Agentic AI",
+    description:
+      "Dedicated .NET (dotnet), Blazor, .NET MAUI, React & Azure teams, multi-platform mobile/desktop/web apps, custom website design in Nepal, easyShram SaaS, and production AI assistants, RAG pipelines & agentic workflows.",
+    images: [
+      {
+        url: "/img/og-ojas.png",
+        width: 1200,
+        height: 630,
+        alt: "Ojas Technologies — .NET Microsoft Teams, Multi-Platform Apps, Web Design & Agentic AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ojas Technologies | Software Outsourcing Nepal",
-    description: "Top-tier offshore software development company in Kathmandu. Expert teams in .NET, React, Next.js, and Cloud Solutions.",
-    images: ["/img/full logo.jpeg"],
+    title:
+      "Ojas Technologies | .NET (dotnet) Teams, Multi-Platform Apps, Web Design & Agentic AI",
+    description:
+      "Dedicated .NET (dotnet) & Microsoft squads, multi-platform mobile/desktop/web apps, website design in Nepal, easyShram SaaS, and AI assistants, RAG & agentic workflows.",
+    images: ["/img/og-ojas.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
-// Structured data for SEO (JSON-LD)
+const KNOWS_ABOUT = [
+  ".NET (dotnet) & C# Software Engineering",
+  "Microsoft Technology Stack (ASP.NET Core, Blazor, .NET MAUI, Azure, Semantic Kernel)",
+  "Multi-Platform Mobile & Desktop App Development (.NET MAUI & React Native)",
+  "Full-Stack Web Application Development (Next.js, React, Blazor, .NET Core)",
+  "Custom Website Design & UI/UX Engineering in Nepal",
+  "RAG Pipelines & Enterprise Knowledge Retrieval",
+  "Agentic AI Workflows, Autonomous AI Agents & Custom AI Assistants",
+  "Azure Cloud Architecture, Kubernetes & DevOps",
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
       "@id": "https://ojastech.io/#organization",
-      name: "Ojas Technologies",
+      name: "Ojas Technologies Pvt. Ltd.",
+      legalName: "Ojas Technologies Pvt. Ltd.",
+      alternateName: ["Ojas Technologies", "Ojas Tech"],
       url: "https://ojastech.io",
-      logo: "https://ojastech.io/img/full logo.jpeg",
-      description: "Top-tier offshore software development and IT outstaffing company in Kathmandu, Nepal.",
+      foundingDate: "2022-03-07",
+      areaServed: ["US", "EU", "AU", "NP"],
+      knowsAbout: KNOWS_ABOUT,
+      logo: {
+        "@type": "ImageObject",
+        url: "https://ojastech.io/img/logo.png",
+      },
+      taxID: "610234394",
+      identifier: "285810/078/079",
+      description:
+        "Premier .NET (dotnet) and Microsoft ecosystem engineering team, multi-platform mobile/desktop/web development studio, custom website design agency, owned SaaS operator (easyShram), and applied AI (RAG pipelines, agentic workflows & AI assistants) company in Kathmandu, Nepal.",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Tokha - 03",
@@ -78,12 +175,26 @@ const jsonLd = {
       publisher: { "@id": "https://ojastech.io/#organization" },
     },
     {
-      "@type": "LocalBusiness",
+      "@type": "SoftwareApplication",
+      "@id": "https://easyshram.com/#software",
+      name: "easyShram",
+      url: "https://easyshram.com",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: ["en", "ne"],
+      creator: { "@id": "https://ojastech.io/#organization" },
+      description:
+        "Independent compliance-first cloud platform for licensed foreign-employment agencies in Nepal.",
+    },
+    {
+      "@type": ["LocalBusiness", "ProfessionalService"],
       "@id": "https://ojastech.io/#localbusiness",
-      name: "Ojas Technologies",
-      image: "https://ojastech.io/img/full logo.jpeg",
+      name: "Ojas Technologies Pvt. Ltd.",
+      image: "https://ojastech.io/img/og-ojas.png",
       telephone: "+977-9841185541",
       email: "contact@ojastech.io",
+      priceRange: "$$",
+      knowsAbout: KNOWS_ABOUT,
       address: {
         "@type": "PostalAddress",
         streetAddress: "Tokha - 03",
@@ -112,8 +223,10 @@ const jsonLd = {
           position: 1,
           item: {
             "@type": "Service",
-            name: "Web Development",
-            description: "Full-stack web development using React, Next.js, Blazor, and .NET Core.",
+            name: ".NET (dotnet) & Microsoft Ecosystem Engineering",
+            serviceType: ".NET Software Development",
+            description:
+              "Dedicated .NET 10 (dotnet), ASP.NET Core, C#, Blazor, .NET MAUI, Azure, and Semantic Kernel engineering teams for enterprise platforms and microservices.",
             provider: { "@id": "https://ojastech.io/#organization" },
           },
         },
@@ -122,8 +235,10 @@ const jsonLd = {
           position: 2,
           item: {
             "@type": "Service",
-            name: "Mobile Application Development",
-            description: "Cross-platform mobile apps with .NET MAUI, React Native, and Flutter.",
+            name: "Multi-Platform Mobile & Desktop App Development",
+            serviceType: "Multi-Platform Application Development",
+            description:
+              "Native multi-platform iOS, Android, Windows, and macOS applications built with .NET MAUI and React Native.",
             provider: { "@id": "https://ojastech.io/#organization" },
           },
         },
@@ -132,8 +247,10 @@ const jsonLd = {
           position: 3,
           item: {
             "@type": "Service",
-            name: "IT Outstaffing & Dedicated Teams",
-            description: "Remote .NET, React, and cloud engineers who integrate with your team.",
+            name: "Website Design, UI/UX & Full-Stack Web Development",
+            serviceType: "Web Design & Web Development",
+            description:
+              "Custom UI/UX design, Core Web Vitals & SEO-engineered websites in Nepal, and scalable full-stack web apps using Next.js, React, Blazor, and .NET Core.",
             provider: { "@id": "https://ojastech.io/#organization" },
           },
         },
@@ -142,8 +259,10 @@ const jsonLd = {
           position: 4,
           item: {
             "@type": "Service",
-            name: "AI Automation & AI Agents",
-            description: "Custom AI automation workflows, chatbots, document processing, and LLM-powered solutions.",
+            name: "IT Outstaffing & Dedicated Engineering Teams",
+            serviceType: "IT Staff Augmentation",
+            description:
+              "Timezone-aligned dedicated .NET (dotnet), React, mobile, and cloud engineering squads from Kathmandu, Nepal.",
             provider: { "@id": "https://ojastech.io/#organization" },
           },
         },
@@ -152,8 +271,34 @@ const jsonLd = {
           position: 5,
           item: {
             "@type": "Service",
-            name: "Cloud & DevOps",
-            description: "Azure cloud architecture, Kubernetes, CI/CD pipelines, and hybrid cloud deployments.",
+            name: "RAG Pipelines & Enterprise Knowledge Search",
+            serviceType: "Retrieval-Augmented Generation",
+            description:
+              "Production RAG pipelines over enterprise documents and databases: ingestion, embeddings, hybrid vector + keyword search, reranking, cited answers, and evaluation.",
+            provider: { "@id": "https://ojastech.io/#organization" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 6,
+          item: {
+            "@type": "Service",
+            name: "Agentic AI Workflows & Custom AI Assistants",
+            serviceType: "Agentic AI & AI Assistant Engineering",
+            description:
+              "Custom AI assistants, domain copilots, and multi-step tool-calling agentic AI workflows powered by Microsoft Semantic Kernel, LangChain/LangGraph, Azure OpenAI, and Claude.",
+            provider: { "@id": "https://ojastech.io/#organization" },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 7,
+          item: {
+            "@type": "Service",
+            name: "Azure Cloud Architecture & DevOps",
+            serviceType: "Cloud & DevOps Engineering",
+            description:
+              "Azure cloud architecture, AKS Kubernetes orchestration, Docker, CI/CD pipelines, and 99.9% SLA production infrastructure.",
             provider: { "@id": "https://ojastech.io/#organization" },
           },
         },
@@ -170,14 +315,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} antialiased`}>
-        {/* Google Analytics */}
+      <body className={`${inter.className} ${display.variable} ${mono.variable} antialiased bg-pearl text-ink-950`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-S8CHW8DB9E"
           strategy="afterInteractive"
@@ -190,7 +333,7 @@ export default function RootLayout({
             gtag('config', 'G-S8CHW8DB9E');
           `}
         </Script>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

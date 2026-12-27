@@ -1,5 +1,6 @@
 ---
-title: "AI Automation for Small Businesses: Where to Start in 2025"
+title: "AI Automation for Small Businesses: Where to Start"
+seoTitle: "AI Automation for Small Businesses: Where to Start"
 description: "A practical guide to AI automation for small businesses — chatbots, document processing, lead generation, and workflow tools that deliver real ROI."
 date: "2025-06-15"
 author: "Ojas Technologies"

@@ -1,7 +1,9 @@
 ---
 title: "React Native vs .NET MAUI: Choosing Your Cross-Platform Framework"
+seoTitle: "React Native vs .NET MAUI: Which Should You Choose?"
 description: "An honest comparison of React Native vs .NET MAUI for cross-platform mobile development — performance, ecosystem, team requirements, and when to choose each."
 date: "2025-04-08"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: ["React Native", ".NET MAUI", "Mobile Development", "Cross-Platform"]
 readingTime: "8 min read"
@@ -47,7 +49,7 @@ React Native lets you build mobile apps using JavaScript/TypeScript and React. I
 | **Ecosystem** | Massive (npm) | Growing (NuGet) |
 | **Developer pool** | Very large | Niche (.NET developers) |
 | **Code sharing** | Web + Mobile (React) | Mobile + Desktop + Web (Blazor) |
-| **Hot reload** | Excellent | Good (improving in .NET 9) |
+| **Hot reload** | Excellent | Good (improving in .NET 10) |
 | **Learning curve** | Moderate (React + mobile concepts) | Moderate (C# + XAML) |
 
 ## When to Choose React Native

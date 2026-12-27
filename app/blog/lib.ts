@@ -5,8 +5,12 @@ import matter from "gray-matter";
 export interface BlogPost {
     slug: string;
     title: string;
+    /** Shorter title for search results; the page keeps the full headline. */
+    seoTitle: string;
     description: string;
     date: string;
+    /** Last meaningful edit; falls back to the publish date. */
+    updated: string;
     author: string;
     tags: string[];
     readingTime: string;
@@ -29,8 +33,10 @@ export function getAllPosts(): BlogPost[] {
             return {
                 slug,
                 title: data.title,
+                seoTitle: data.seoTitle || data.title,
                 description: data.description,
                 date: data.date,
+                updated: data.updated || data.date,
                 author: data.author || "Ojas Technologies",
                 tags: data.tags || [],
                 readingTime: data.readingTime || `${Math.ceil(content.split(/\s+/).length / 200)} min read`,
@@ -51,8 +57,10 @@ export function getPostBySlug(slug: string): BlogPost | null {
         return {
             slug,
             title: data.title,
+            seoTitle: data.seoTitle || data.title,
             description: data.description,
             date: data.date,
+            updated: data.updated || data.date,
             author: data.author || "Ojas Technologies",
             tags: data.tags || [],
             readingTime: data.readingTime || `${Math.ceil(content.split(/\s+/).length / 200)} min read`,

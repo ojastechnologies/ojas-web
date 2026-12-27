@@ -1,46 +1,37 @@
 "use client";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useMemo } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
-  HiExternalLink,
-  HiGlobeAlt,
-  HiChevronLeft,
-  HiChevronRight,
-  HiDesktopComputer,
-  HiServer,
+  HiChevronLeft, HiChevronRight, HiDesktopComputer,
+  HiExternalLink, HiGlobeAlt, HiServer, HiSparkles,
 } from "react-icons/hi";
 import {
-  SiReact,
-  SiDotnet,
-  SiTypescript,
-  SiNextdotjs,
-  SiBlazor,
-  SiFlutter,
-  SiTailwindcss,
-  SiGooglecloud,
-  SiSupabase,
-  SiSqlite,
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
+  SiBlazor, SiCss3, SiDotnet, SiHtml5, SiJavascript,
+  SiNextdotjs, SiPostgresql, SiReact, SiSqlite, SiSupabase, SiTailwindcss, SiTypescript,
 } from "react-icons/si";
-import { FaApple, FaAndroid, FaWindows } from "react-icons/fa";
-import { TbBrandCSharp, TbBrandAzure } from "react-icons/tb";
+import { FaAndroid, FaApple, FaWindows } from "react-icons/fa";
+import { TbBrandAzure, TbBrandCSharp } from "react-icons/tb";
 import { IconType } from "react-icons";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/mainLayout/footer";
+import { PhoneMockup } from "../components/phone-mockup";
+import { BrowserMockup } from "../components/browser-mockup";
+import { CountUp } from "@/app/components/motion";
+import {
+  SEARCHMED_ANDROID_APP_URL,
+  SEARCHMED_DESKTOP_APP_URL,
+  SEARCHMED_PATIENT_APP_URL,
+  SEARCHMED_PROVIDER_APP_URL,
+  SEARCHMED_URL,
+} from "@/app/constants";
 
-/* ─── Types ──────────────────────────────────────── */
-interface ProjectLink {
-  label: string;
-  url: string;
-  icon: IconType;
-}
+type Category = "All" | "Our Product" | "Healthcare" | "LegalTech" | "Web & Mobile";
 
+interface ProjectLink { label: string; url: string; icon: IconType; }
 interface Project {
   brandColor: string;
+  category: Exclude<Category, "All">;
   title: string;
   client: string;
   location: string;
@@ -51,170 +42,223 @@ interface Project {
   links: ProjectLink[];
   highlights: string[];
   outcomes?: { metric: string; label: string }[];
-  apps: { name: string; platform: string }[];
+  apps: { name: string; platform: string; url?: string }[];
   logo: string;
   screenshots: { src: string; label: string }[];
+  mockup?: { subtitle: string; features: { Icon: IconType; label: string }[] };
+  site?: { url: string; tagline: string; monogram: string; logo?: string; surfaceClass?: string };
+  logoTile?: string;
   featured: boolean;
 }
 
-/* ─── Data ───────────────────────────────────────── */
 const projects: Project[] = [
   {
-    title: "SearchMed",
-    client: "SearchMed Inc.",
-    location: "Fort Lauderdale, Florida",
+    title: "easyShram",
+    category: "Our Product",
+    client: "Ojas Technologies Product",
+    location: "Kathmandu, Nepal",
     description:
-      "A comprehensive, HIPAA-compliant healthcare platform connecting patients with every registered healthcare provider in the United States. Features an AI-powered health assistant (DoctorFind.ai) for personalized provider matching, real-time appointment scheduling, medication tracking, blood pressure & weight monitoring, and secure private health reports. The provider side includes profile management, scheduling tools, patient management dashboards, and an integrated advertising system.",
-    services: [
-      "Full-Stack Development",
-      "Mobile App Development",
-      "Desktop App Development",
-      "Cloud Architecture",
-      "Cloud Infrastructure Management",
-      "AI Integration",
-      "Security & Compliance",
-    ],
-    technologies: [
-      SiDotnet,
-      TbBrandCSharp,
-      SiBlazor,
-      TbBrandAzure,
-      SiSqlite,
-      SiTypescript,
-      SiFlutter,
-    ],
-    techLabels: [
-      ".NET Core / C#",
-      "Blazor",
-      ".NET MVC",
-      "Azure Cloud Services",
-      ".NET MAUI",
-      "OpenIdDict Auth",
-      "MSSQL & SQLite",
-      "SignalR",
-      "E2E Encryption",
-      "GitHub Actions CI/CD",
-    ],
+      "Compliance-first cloud platform built and operated by Ojas Technologies for licensed foreign-employment (manpower) agencies in Nepal — \"The worker's journey, managed.\" Streamlines candidate pipelines, job demands, interviews, documentation, visas, flights, fee collections, and post-departure welfare with bilingual English & Nepali support, dual Bikram Sambat (BS) / Gregorian (AD) calendars, audit-ready compliance workflows, and a public registered agency directory.",
+    services: ["Product Engineering", "Full-Stack SaaS", "UI/UX Design", "Database & Auth", "Compliance Workflows"],
+    technologies: [SiNextdotjs, SiReact, SiTypescript, SiPostgresql, SiTailwindcss],
+    techLabels: ["Next.js", "React", "TypeScript", "PostgreSQL", "Tailwind CSS", "shadcn/ui", "Bilingual EN / नेपाली", "Dual BS / AD Calendar"],
     links: [
-      { label: "Website", url: "https://searchmed.com", icon: HiGlobeAlt },
-      {
-        label: "Provider Portal",
-        url: "https://provider.searchmed.com",
-        icon: HiExternalLink,
-      },
-      {
-        label: "Patient App (Android)",
-        url: "https://play.google.com/store/apps/details?id=com.searchmed.portal",
-        icon: HiExternalLink,
-      },
-      {
-        label: "Patient App (iOS)",
-        url: "https://apps.apple.com/us/app/searchmed-patient-portal/id6745996128",
-        icon: HiExternalLink,
-      },
-      {
-        label: "Provider Scheduler (Windows)",
-        url: "ms-windows-store://pdp/?ProductId=9PFDTW1MMHZ6&cid=PCCongratsBnr",
-        icon: HiExternalLink,
-      },
+      { label: "Website", url: "https://easyshram.com", icon: HiGlobeAlt },
+      { label: "Launch App", url: "https://app.easyshram.com", icon: HiExternalLink },
     ],
     highlights: [
-      "AI-powered healthcare provider search & matching (DoctorFind.ai)",
-      "AI chat assistant in patient portal — diagnoses symptoms, recommends providers based on conditions, and offers basic first aid guidance",
-      "HIPAA-compliant patient portal with end-to-end encrypted messaging",
-      "Real-time appointment scheduling with calendar management",
-      "Integrated payment processing via Stripe",
-      "Cross-platform patient app built with .NET MAUI (Android live; iOS releasing soon)",
-      "Windows desktop Provider Scheduler app (.NET MAUI)",
-      "Blazor-based provider portal with profile, scheduling & patient management",
-      "Azure cloud infrastructure — App Services, Service Bus, Blob Storage, Notification Hubs, SignalR",
-      "Custom OpenIdDict-based authentication server (auth.searchmed.net)",
-      "MSSQL primary database with SQLite for offline-capable mobile storage",
-    ],
-    apps: [
-      { name: "SearchMed Web App", platform: "Web" },
-      { name: "Provider Portal", platform: "Web (Blazor)" },
-      { name: "Patient Portal App", platform: "Android (.NET MAUI)" },
-      { name: "Patient Portal App", platform: "iOS (.NET MAUI)" },
-      {
-        name: "Provider Scheduler",
-        platform: "Windows Desktop (.NET MAUI)",
-      },
-      {
-        name: "Auth Server",
-        platform: "auth.searchmed.net (.NET MVC + OpenIdDict)",
-      },
-      { name: "SearchMed API", platform: ".NET Core Web API + MSSQL Database" },
-    ],
-    logo: "/img/clients/searchmed.png",
-    brandColor: "#4338ca",
-    screenshots: [
-      { src: "/img/portfolio/searchmed-web.png", label: "SearchMed — Provider Search" },
+      "End-to-end candidate pipeline from registration through interviews, visas, and flight departure",
+      "Job demands, employer tracking, documentation, fee collections, and post-departure welfare",
+      "Full bilingual interface in English and Nepali with dual Bikram Sambat (BS) & Gregorian (AD) dates",
+      "Independent platform · Not affiliated with DoFE/FEIMS",
+      "Public directory for looking up registered manpower agencies in Nepal",
+      "Built in-house by Ojas Technologies on Next.js, React, TypeScript, and PostgreSQL",
     ],
     outcomes: [
-      { metric: "500K+", label: "Healthcare providers indexed" },
+      { metric: "EN / ने", label: "Bilingual interface" },
+      { metric: "BS / AD", label: "Dual calendar tracking" },
+      { metric: "Live", label: "Built & operated by Ojas" },
+    ],
+    apps: [{ name: "easyShram Web App", platform: "Web (Next.js)" }],
+    logo: "/img/clients/easyshram.png",
+    logoTile: "bg-ink-950",
+    brandColor: "#1669B2",
+    screenshots: [
+      { src: "/img/portfolio/easyshram-web.png", label: "easyShram — Live Website Homepage" },
+      { src: "/img/art/easyshram-3d.jpg", label: "easyShram — Product Visual" },
+    ],
+    featured: true,
+  },
+  {
+    title: "SearchMED",
+    category: "Healthcare",
+    client: "SearchMED Inc.",
+    location: "Fort Lauderdale, Florida",
+    description:
+      "A comprehensive, HIPAA-compliant healthcare ecosystem connecting patients with 4M+ verified US healthcare providers across web, Blazor provider portal, Windows desktop (.NET MAUI), and Android & iOS mobile apps. Features Dr. Find AI for personalized provider matching, real-time appointment scheduling, medication & vitals tracking, and secure private health reports.",
+    services: ["Full-Stack Development", "Mobile App Development", "Desktop App Development", "Cloud Architecture", "Cloud Infrastructure Management", "AI Integration", "Security & Compliance"],
+    technologies: [SiDotnet, TbBrandCSharp, SiBlazor, TbBrandAzure, SiSqlite, SiTypescript],
+    techLabels: [".NET Core / C#", "Blazor", ".NET MVC", "Azure Cloud Services", ".NET MAUI (Mobile & Desktop)", "OpenIdDict Auth", "MSSQL & SQLite", "SignalR", "E2E Encryption", "GitHub Actions CI/CD"],
+    links: [
+      { label: "Website", url: SEARCHMED_URL, icon: HiGlobeAlt },
+      { label: "Provider App", url: SEARCHMED_PROVIDER_APP_URL, icon: HiExternalLink },
+      { label: "Desktop App (Microsoft Store)", url: SEARCHMED_DESKTOP_APP_URL, icon: FaWindows },
+      { label: "Patient Portal (Android)", url: SEARCHMED_ANDROID_APP_URL, icon: FaAndroid },
+      { label: "Patient Portal (iOS)", url: SEARCHMED_PATIENT_APP_URL, icon: FaApple },
+    ],
+    highlights: [
+      "AI-powered healthcare provider search & matching (Dr. Find AI)",
+      "HIPAA-compliant patient & provider ecosystem with end-to-end encrypted messaging",
+      "Blazor-based SearchMED Provider App (provider.searchmed.com) for clinics & doctors",
+      "Windows desktop SearchMED Scheduler app (.NET MAUI) live on Microsoft Store",
+      "Cross-platform SearchMED Patient Portal (.NET MAUI) live on Google Play & App Store",
+      "Real-time appointment scheduling, calendar sync, and integrated Stripe payments",
+      "Centralized OpenIdDict SSO authentication server (auth.searchmed.net)",
+      "Azure cloud infrastructure — App Services, Service Bus, Blob Storage, Notification Hubs, SignalR",
+    ],
+    apps: [
+      { name: "SearchMED Web App", platform: "Web", url: SEARCHMED_URL },
+      { name: "Auth Server", platform: "auth.searchmed.net (.NET MVC + OpenIdDict)" },
+      { name: "SearchMED API", platform: ".NET Core Web API + MSSQL Database" },
+    ],
+    logo: "/img/clients/searchmed-mark.png",
+    brandColor: "#1E3A8A",
+    screenshots: [
+      { src: "/img/portfolio/searchmed-live-homepage.webp", label: "SearchMED — Live Homepage (searchmed.com)" },
+      { src: "/img/portfolio/searchmed-web-laptop.webp", label: "SearchMED — Provider Search on searchmed.com" },
+      { src: "/img/portfolio/searchmed-provider-profile-laptop.webp", label: "SearchMED — Provider Profile & Online Booking" },
+      { src: "/img/portfolio/searchmed-scheduler-imac.webp", label: "SearchMED Scheduler — Special Offers Workspace" },
+      { src: "/img/portfolio/searchmed-patient-features.webp", label: "SearchMED — Booking, Vitals & Telemedicine Chat" },
+    ],
+    outcomes: [
+      { metric: "4M+", label: "Verified US providers" },
       { metric: "50K+", label: "Monthly active patients" },
       { metric: "HIPAA", label: "Full compliance achieved" },
     ],
     featured: true,
   },
   {
+    title: "SearchMED Provider App",
+    category: "Healthcare",
+    client: "SearchMED Inc.",
+    location: "Fort Lauderdale, Florida",
+    description:
+      "Dedicated web portal (provider.searchmed.com) engineered with Blazor and .NET Core for doctors, clinics, and healthcare facilities on the SearchMED network. Enables providers to manage practice profiles, availability slots, patient appointments, billing workflows, and HIPAA-compliant encrypted messaging in real time.",
+    services: ["Blazor Web Development", "Healthcare Portal", "Real-Time SignalR", "SSO Authentication", "HIPAA Security"],
+    technologies: [SiDotnet, TbBrandCSharp, SiBlazor, TbBrandAzure],
+    techLabels: ["Blazor", ".NET Core / C#", "OpenIdDict SSO", "SignalR Real-Time", "Azure App Services", "MSSQL", "Stripe Connect", "HIPAA Compliance"],
+    links: [
+      { label: "Provider App (provider.searchmed.com)", url: SEARCHMED_PROVIDER_APP_URL, icon: HiGlobeAlt },
+      { label: "SearchMED Platform", url: SEARCHMED_URL, icon: HiExternalLink },
+    ],
+    highlights: [
+      "Practice & specialist profile management synced with 4M+ provider directory",
+      "Real-time appointment intake, approvals, rescheduling, and calendar availability",
+      "End-to-end encrypted provider-to-patient messaging via Azure SignalR",
+      "Unified single sign-on (SSO) backed by OpenIdDict & .NET Core identity",
+      "Role-based clinic access for physicians, front-desk staff, and practice admins",
+      "Seamless real-time sync with the Windows desktop SearchMED Scheduler & mobile Patient Portal",
+    ],
+    apps: [
+      { name: "SearchMED Provider App", platform: "Web (Blazor)", url: SEARCHMED_PROVIDER_APP_URL },
+    ],
+    logo: "/img/clients/searchmed-mark.png",
+    brandColor: "#1669B2",
+    screenshots: [
+      { src: "/img/portfolio/searchmed-provider-profile-laptop.webp", label: "SearchMED — Provider Profile & Online Booking" },
+      { src: "/img/portfolio/searchmed-provider-web.png", label: "SearchMED Provider Portal — provider.searchmed.com" },
+    ],
+    featured: true,
+  },
+  {
+    title: "SearchMED Scheduler (Desktop App)",
+    category: "Healthcare",
+    client: "SearchMED Inc.",
+    location: "Fort Lauderdale, Florida",
+    description:
+      "Native Windows desktop scheduling and patient management application built with .NET MAUI and published on the Microsoft Store. Tailored for front-desk clinic teams and multi-provider healthcare facilities with drag-and-drop calendar scheduling, encrypted patient records, offline operation, and automatic cloud sync.",
+    services: ["Desktop App Development", ".NET MAUI Multi-Platform", "Offline Sync Architecture", "Microsoft Store Release", "Security & Encryption"],
+    technologies: [SiDotnet, TbBrandCSharp, TbBrandAzure, SiSqlite],
+    techLabels: [".NET MAUI (Windows Desktop)", "C# / XAML", ".NET Desktop Runtime", "SQLite Offline Sync", "Azure Cloud Sync", "SignalR", "E2E Encryption", "Microsoft Store"],
+    links: [
+      { label: "Microsoft Store (Windows App)", url: SEARCHMED_DESKTOP_APP_URL, icon: FaWindows },
+      { label: "Provider Web App", url: SEARCHMED_PROVIDER_APP_URL, icon: HiExternalLink },
+    ],
+    highlights: [
+      "Published on Microsoft Store for Windows clinics & healthcare facilities",
+      "Visual calendar with Day, Week, Month & Agenda views and block-time controls",
+      "Encrypted patient profiles — medical history, insurance details & ID card images",
+      "Offline-first SQLite storage that syncs automatically when connectivity returns",
+      "Automated smart reminders for upcoming appointments, reschedules & cancellations",
+      "Shared .NET MAUI C# domain & API client layer across desktop and mobile",
+    ],
+    apps: [
+      { name: "SearchMED Scheduler", platform: "Windows Desktop (.NET MAUI)", url: SEARCHMED_DESKTOP_APP_URL },
+    ],
+    logo: "/img/clients/searchmed-mark.png",
+    brandColor: "#1669B2",
+    screenshots: [
+      { src: "/img/portfolio/searchmed-scheduler-imac.webp", label: "SearchMED Scheduler — Special Offers Workspace" },
+      { src: "/img/portfolio/searchmed-scheduler-desktop.png", label: "SearchMED Scheduler — Official Microsoft Store Windows App" },
+    ],
+    featured: true,
+  },
+  {
+    title: "SearchMED Patient Portal",
+    category: "Healthcare",
+    client: "SearchMED Inc.",
+    location: "Fort Lauderdale, Florida",
+    description:
+      "AI-powered patient record and healthcare management mobile app of the SearchMED platform, live on Google Play (Android) and the Apple App Store (iOS). Patients search doctors and specialists in seconds, chat with the AI health assistant, book or reschedule appointments, track medications, vitals & BMI, download health reports, and message providers over encrypted channels — built from a single .NET MAUI codebase.",
+    services: ["Mobile App Development", ".NET MAUI (Android & iOS)", "AI Integration", "Security & Compliance", "Google Play & App Store Release"],
+    technologies: [SiDotnet, TbBrandCSharp, TbBrandAzure, SiSqlite],
+    techLabels: [".NET MAUI (Android & iOS)", "C#", "AI Health Assistant", "Azure App Services", "Azure Notification Hubs", "SignalR", "SQLite (Offline)", "OpenIdDict Auth", "E2E Encryption", "Stripe"],
+    links: [
+      { label: "Google Play (Android)", url: SEARCHMED_ANDROID_APP_URL, icon: FaAndroid },
+      { label: "App Store (iOS)", url: SEARCHMED_PATIENT_APP_URL, icon: FaApple },
+    ],
+    highlights: [
+      "Live on Google Play (Android) and Apple App Store (iOS) from one .NET MAUI codebase",
+      "All-in-one patient dashboard: Appointments, Vitals, My Med Tracker, Symptoms & BMI",
+      "AI-powered health assistant for symptom guidance and instant provider matching",
+      "Quick provider search across doctors, hospitals & specialists with Provider Watchlist",
+      "Downloadable private health reports plus parent/child family profile switching",
+      "Encrypted in-transit communications & offline-capable SQLite local storage",
+    ],
+    apps: [
+      { name: "SearchMED Patient Portal (Android)", platform: "Android (.NET MAUI)", url: SEARCHMED_ANDROID_APP_URL },
+      { name: "SearchMED Patient Portal (iOS)", platform: "iOS (.NET MAUI)", url: SEARCHMED_PATIENT_APP_URL },
+    ],
+    logo: "/img/clients/searchmed-mark.png",
+    brandColor: "#1D4ED8",
+    screenshots: [
+      { src: "/img/portfolio/searchmed-patient-ios-android.webp", label: "SearchMED Patient Portal — iOS (App Store) & Android (Google Play)" },
+    ],
+    featured: true,
+  },
+  {
     title: "LeanLaw Billing Platform",
+    category: "LegalTech",
     client: "LeanLaw",
     location: "Boise, Idaho",
     description:
-      "Cloud-based legal billing and practice management platform built on a microservices architecture. Helps law firms manage trust accounting, time tracking, invoice generation, and QuickBooks Online integration. Deployed across Azure and Digital Ocean with Kubernetes orchestration.",
-    services: [
-      "Full-Stack Development",
-      "Mobile App Development",
-      "Cloud Architecture",
-      "Cloud Infrastructure Management",
-      "API Development",
-      "Microservices",
-      "CI/CD",
-    ],
+      "Cloud-based legal billing and practice management platform built on a microservices architecture. Helps law firms manage trust accounting, time tracking, invoice generation, and QuickBooks Online integration across Azure and Digital Ocean with Kubernetes orchestration.",
+    services: ["Full-Stack Development", "Mobile App Development", "Cloud Architecture", "Cloud Infrastructure Management", "API Development", "Microservices", "CI/CD"],
     technologies: [SiDotnet, TbBrandCSharp, SiReact, SiTypescript],
-    techLabels: [
-      ".NET Core / C#",
-      "Azure Cloud (AKS, Service Bus, Blob Storage, Functions)",
-      "MSSQL / Azure SQL",
-      "Vue.js",
-      "React Native",
-      "Kubernetes & Docker",
-      "RabbitMQ",
-      "Digital Ocean",
-      "JavaScript / TypeScript",
-      "GitHub Actions CI/CD",
-      "Microservices",
-      "Web APIs / gRPC / REST",
-      "Graph API / GraphQL",
-    ],
+    techLabels: [".NET Core / C#", "Azure Cloud (AKS, Service Bus, Blob Storage, Functions)", "MSSQL / Azure SQL", "Vue.js", "React Native", "Kubernetes & Docker", "RabbitMQ", "Digital Ocean", "JavaScript / TypeScript", "GitHub Actions CI/CD", "Microservices", "Graph API / GraphQL"],
     links: [
       { label: "Product", url: "https://next.myleanlaw.co", icon: HiGlobeAlt },
       { label: "Company Website", url: "https://leanlaw.co", icon: HiExternalLink },
-      {
-        label: "Android App",
-        url: "https://play.google.com/store/apps/details?id=co.leanlaw.mobile",
-        icon: HiExternalLink,
-      },
-      {
-        label: "iOS App",
-        url: "https://apps.apple.com/us/app/leanlaw-legal-billing-tool/id1128609356",
-        icon: HiExternalLink,
-      },
+      { label: "Android App", url: "https://play.google.com/store/apps/details?id=co.leanlaw.mobile", icon: HiExternalLink },
+      { label: "iOS App", url: "https://apps.apple.com/us/app/leanlaw-legal-billing-tool/id1128609356", icon: HiExternalLink },
     ],
     highlights: [
       "Legal-specific billing & invoicing system",
       "Cross-platform mobile apps (React Native — iOS & Android)",
       "Microservices architecture with Kubernetes orchestration",
-      "Trust accounting with compliance",
-      "Payment processing integration via Maxio & Stripe",
-      "Legal payments integration via Confido Legal",
-      "QuickBooks Online integration via Graph API",
-      "Time tracking & expense management",
-      "Azure & Digital Ocean hybrid cloud deployment",
-      "RabbitMQ message queuing for async workflows",
-      "CI/CD pipelines with GitHub Actions",
+      "Trust accounting with compliance & QuickBooks Online sync",
+      "Payment processing via Maxio, Stripe & Confido Legal",
+      "Azure & Digital Ocean hybrid cloud with RabbitMQ queues",
     ],
     apps: [
       { name: "LeanLaw Web App", platform: "Vue.js" },
@@ -230,10 +274,8 @@ const projects: Project[] = [
       { name: "Background Services", platform: ".NET Core Workers" },
     ],
     logo: "/img/clients/leanlaw.png",
-    brandColor: "#4338ca",
-    screenshots: [
-      { src: "/img/portfolio/leanlaw-web.png", label: "LeanLaw — Legal Billing" },
-    ],
+    brandColor: "#1669B2",
+    screenshots: [{ src: "/img/portfolio/leanlaw-web.png", label: "LeanLaw — Legal Billing" }],
     outcomes: [
       { metric: "$2B+", label: "Invoices processed annually" },
       { metric: "1,000+", label: "Law firms served" },
@@ -243,290 +285,168 @@ const projects: Project[] = [
   },
   {
     title: "Custom Filler",
+    category: "Web & Mobile",
     client: "AeroTechLabs",
     location: "Fort Lauderdale, Florida",
     description:
-      "Custom web platform developed for AeroTechLabs, providing specialized digital solutions. Features a robust Next.js frontend combined with a Supabase-powered backend for real-time data, authentication, and seamless client engagement.",
+      "Custom web platform developed for AeroTechLabs featuring a Next.js frontend combined with a Supabase-powered backend for real-time data, authentication, and Stripe payment integration.",
     services: ["Web Development", "UI/UX Design", "Backend Development"],
     technologies: [SiNextdotjs, SiReact, SiTypescript, SiTailwindcss, SiSupabase],
     techLabels: ["Next.js", "Supabase", "React", "TypeScript", "Tailwind CSS"],
-    links: [
-      { label: "Website", url: "https://customfiller.com", icon: HiGlobeAlt },
-    ],
-    highlights: [
-      "Server-side rendering with Next.js",
-      "Supabase backend integration for auth and database",
-      "Basic e-commerce features with Stripe payment integration",
-      "Modern, responsive design with Tailwind",
-      "Optimized for core web vitals and fast load times",
-    ],
+    links: [{ label: "Website", url: "https://customfiller.com", icon: HiGlobeAlt }],
+    highlights: ["Server-side rendering with Next.js", "Supabase backend integration for auth and database", "E-commerce features with Stripe payment integration", "Responsive design optimized for Core Web Vitals"],
     apps: [{ name: "Custom Filler Web App", platform: "Next.js / Supabase" }],
     logo: "/img/clients/aerotechlabs.png",
-    brandColor: "#4338ca",
-    screenshots: [
-      { src: "/img/portfolio/customfiller-web.png", label: "Custom Filler — Homepage" },
-    ],
+    logoTile: "bg-ink-950",
+    brandColor: "#111827",
+    screenshots: [{ src: "/img/portfolio/customfiller-web.png", label: "Custom Filler — Homepage" }],
     featured: false,
   },
   {
     title: "Vision Sign Advertising",
+    category: "Web & Mobile",
     client: "Vision Sign Advertising",
     location: "Lalitpur, Nepal",
     description:
-      "Complete digital presence for a leading printing, advertising, and event management company in Nepal. Features service showcasing, portfolio gallery, and client engagement tools.",
+      "Complete digital presence for a printing, advertising, and event management company in Nepal featuring service showcasing, portfolio gallery, and client engagement tools.",
     services: ["Web Development", "UI/UX Design", "SEO"],
     technologies: [SiHtml5, SiCss3, SiJavascript],
     techLabels: ["HTML5", "CSS3", "JavaScript"],
-    links: [
-      {
-        label: "Website",
-        url: "https://visionsignadvertising.com.np",
-        icon: HiGlobeAlt,
-      },
-    ],
-    highlights: [
-      "Full branding & digital presence",
-      "Service catalog & portfolio",
-      "SEO optimized",
-      "Mobile-responsive design",
-    ],
+    links: [{ label: "Website", url: "https://visionsignadvertising.com.np", icon: HiGlobeAlt }],
+    highlights: ["Full branding & digital presence", "Service catalog & portfolio", "SEO optimized & mobile-responsive"],
     apps: [],
     logo: "/img/clients/visionsign.png",
-    brandColor: "#4338ca",
-    screenshots: [
-      { src: "/img/portfolio/visionsign-web.png", label: "Vision Sign — Homepage" },
-    ],
+    brandColor: "#C2410C",
+    screenshots: [{ src: "/img/portfolio/visionsign-web.png", label: "Vision Sign — Homepage" }],
+    featured: false,
+  },
+  {
+    title: "Tarangini Foundation Website",
+    category: "Web & Mobile",
+    client: "Tarangini Foundation",
+    location: "Kathmandu, Nepal",
+    description:
+      "Website for Tarangini Foundation (Tarangini Mahila Adhikar Prashikshen Kendra), a Kathmandu-based women's rights organization documenting feminist movements and supporting women human rights defenders.",
+    services: ["Web Development", "UI/UX Design"],
+    technologies: [],
+    links: [{ label: "Website", url: "https://tarangini.org.np/", icon: HiGlobeAlt }],
+    highlights: ["Public website for a Kathmandu-based women's rights organization", "Presents the foundation's mission, programs, and work"],
+    apps: [{ name: "Tarangini Foundation Website", platform: "Web" }],
+    logo: "",
+    brandColor: "#BE185D",
+    screenshots: [],
+    site: { url: "tarangini.org.np", tagline: "Women's rights and feminist movement documentation, Kathmandu", monogram: "T" },
     featured: false,
   },
 ];
 
 const clients = [
-  { name: "SearchMed Inc.", contact: "Rafael Morel, CTO", location: "Fort Lauderdale, Florida", flag: "🇺🇸", logo: "/img/clients/searchmed.png" },
-  { name: "LeanLaw", contact: "Fred Willerup, CTO", location: "Boise, Idaho", flag: "🇺🇸", logo: "/img/clients/leanlaw.png" },
-  { name: "AeroTechLabs", contact: "Scott Hofman, CEO", location: "Fort Lauderdale, Florida", flag: "🇺🇸", logo: "/img/clients/aerotechlabs.png" },
-  { name: "Vision Sign Advertising", contact: "Basudev Adhikari, CEO", location: "Lalitpur, Nepal", flag: "🇳🇵", logo: "/img/clients/visionsign.png" },
+  {
+    name: "SearchMED Inc.",
+    contact: "Rafael Morel, CTO",
+    location: "Fort Lauderdale, Florida",
+    flag: "🇺🇸",
+    logo: "/img/clients/searchmed-mark.png",
+    products: [
+      { name: "SearchMED Platform", url: SEARCHMED_URL },
+      { name: "SearchMED Provider App", url: SEARCHMED_PROVIDER_APP_URL },
+      { name: "SearchMED Scheduler (Windows)", url: SEARCHMED_DESKTOP_APP_URL },
+      { name: "Patient Portal (Android)", url: SEARCHMED_ANDROID_APP_URL },
+      { name: "Patient Portal (iOS)", url: SEARCHMED_PATIENT_APP_URL },
+    ],
+  },
+  { name: "LeanLaw", contact: "Fred Willerup, CTO", location: "Boise, Idaho", flag: "🇺🇸", logo: "/img/clients/leanlaw.png", products: [{ name: "LeanLaw Billing Platform", url: "https://leanlaw.co" }] },
+  { name: "AeroTechLabs", contact: "Scott Hofman, CEO", location: "Fort Lauderdale, Florida", flag: "🇺🇸", logo: "/img/clients/aerotechlabs.png", logoTile: "bg-ink-950 border-ink-950", products: [{ name: "Custom Filler", url: "https://customfiller.com" }] },
+  { name: "Vision Sign Advertising", contact: "Basudev Adhikari, CEO", location: "Lalitpur, Nepal", flag: "🇳🇵", logo: "/img/clients/visionsign.png", products: [{ name: "Company website", url: "https://visionsignadvertising.com.np" }] },
+  { name: "Tarangini Foundation", contact: "", location: "Kathmandu, Nepal", flag: "🇳🇵", logo: "", monogram: "T", products: [{ name: "Foundation website", url: "https://tarangini.org.np/" }] },
 ];
 
-/* ─── Helpers ────────────────────────────────────── */
+const CATEGORIES: Category[] = ["All", "Our Product", "Healthcare", "LegalTech", "Web & Mobile"];
 
-/** Assign a platform category icon */
 function PlatformIcon({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
   if (p.includes("ios")) return <FaApple className="w-3.5 h-3.5" />;
   if (p.includes("android")) return <FaAndroid className="w-3.5 h-3.5" />;
-  if (p.includes("windows") || p.includes("desktop"))
-    return <FaWindows className="w-3.5 h-3.5" />;
-  if (p.includes("web") || p.includes("blazor") || p.includes("vue") || p.includes("next") || p.includes("html"))
-    return <HiGlobeAlt className="w-3.5 h-3.5" />;
-  // API / backend / microservice / worker
-  if (p.includes("api") || p.includes("microservice") || p.includes("worker") || p.includes("graphql"))
-    return <HiServer className="w-3.5 h-3.5" />;
+  if (p.includes("windows") || p.includes("desktop")) return <FaWindows className="w-3.5 h-3.5" />;
+  if (p.includes("web") || p.includes("blazor") || p.includes("vue") || p.includes("next") || p.includes("html")) return <HiGlobeAlt className="w-3.5 h-3.5" />;
+  if (p.includes("api") || p.includes("microservice") || p.includes("worker") || p.includes("graphql")) return <HiServer className="w-3.5 h-3.5" />;
   return <HiDesktopComputer className="w-3.5 h-3.5" />;
 }
-
-/** Short human-readable platform label */
 function PlatformLabel({ platform }: { platform: string }) {
   const p = platform.toLowerCase();
   if (p.includes("ios")) return "iOS";
   if (p.includes("android")) return "Android";
   if (p.includes("windows") || p.includes("desktop")) return "Desktop";
-  if (p.includes("web") || p.includes("blazor") || p.includes("vue") || p.includes("next") || p.includes("html"))
-    return "Web";
-  if (p.includes("api") || p.includes("microservice") || p.includes("worker") || p.includes("graphql"))
-    return "API";
+  if (p.includes("web") || p.includes("blazor") || p.includes("vue") || p.includes("next") || p.includes("html")) return "Web";
+  if (p.includes("api") || p.includes("microservice") || p.includes("worker") || p.includes("graphql")) return "API";
   return "Web";
 }
-
-/** Determine if an app has a matching deployable link */
-function hasMatchingLink(
-  app: { name: string; platform: string },
-  links: { label: string; url: string }[]
-): string | null {
-  const name = app.name.toLowerCase();
-  const platform = app.platform.toLowerCase();
-
-  // 1. Android app → find android link (platform match is most specific)
-  if (platform.includes("android")) {
-    for (const link of links) {
-      if (link.label.toLowerCase().includes("android")) return link.url;
-    }
+function hasMatchingLink(app: { name: string; platform: string; url?: string }, links: { label: string; url: string }[]): string | null {
+  if (app.url) return app.url;
+  const name = app.name.toLowerCase(); const platform = app.platform.toLowerCase();
+  if (platform.includes("android")) for (const l of links) if (l.label.toLowerCase().includes("android")) return l.url;
+  if (platform.includes("ios")) for (const l of links) if (l.label.toLowerCase().includes("ios")) return l.url;
+  for (const l of links) {
+    const label = l.label.toLowerCase();
+    const nw = new Set(name.split(/\s+/)); const lw = new Set(label.split(/\s+/));
+    if ([...nw].filter((w) => w.length > 2 && lw.has(w)).length >= 2) return l.url;
   }
-
-  // 2. iOS app → find iOS link
-  if (platform.includes("ios")) {
-    for (const link of links) {
-      if (link.label.toLowerCase().includes("ios")) return link.url;
-    }
-  }
-
-  // 3. Shared significant words (for remaining apps)
-  for (const link of links) {
-    const label = link.label.toLowerCase();
-    const nameWords = new Set(name.split(/\s+/));
-    const labelWords = new Set(label.split(/\s+/));
-    const sharedWords = [...nameWords].filter((w) => w.length > 2 && labelWords.has(w));
-    if (sharedWords.length >= 2) return link.url;
-  }
-
-  // 4. Web App → find Website/Product link
-  if (name.includes("web app") || name.includes("website")) {
-    for (const link of links) {
-      const label = link.label.toLowerCase();
-      if (label === "website" || label === "product" || label === "company website")
-        return link.url;
-    }
-  }
-
-  // 5. Portal → patient portals skip provider links
-  if (name.includes("portal")) {
-    const isPatient = name.includes("patient");
-    for (const link of links) {
-      const label = link.label.toLowerCase();
-      if (label.includes("portal")) {
-        if (isPatient && label.includes("provider")) continue;
-        return link.url;
-      }
-    }
-  }
-
-  // 6. Scheduler / Desktop / Windows
-  if (name.includes("scheduler") || name.includes("desktop") || name.includes("windows") || platform.includes("windows")) {
-    for (const link of links) {
-      const label = link.label.toLowerCase();
-      if (label.includes("scheduler") || label.includes("desktop") || label.includes("windows"))
-        return link.url;
-    }
-  }
-
+  if (name.includes("web app") || name.includes("website")) for (const l of links) { const lbl = l.label.toLowerCase(); if (lbl === "website" || lbl === "product" || lbl === "company website") return l.url; }
+  if (name.includes("portal")) { const isPatient = name.includes("patient"); for (const l of links) { const lbl = l.label.toLowerCase(); if (lbl.includes("portal")) { if (isPatient && lbl.includes("provider")) continue; return l.url; } } }
+  if (name.includes("scheduler") || name.includes("desktop") || name.includes("windows") || platform.includes("windows")) for (const l of links) { const lbl = l.label.toLowerCase(); if (lbl.includes("scheduler") || lbl.includes("desktop") || lbl.includes("windows")) return l.url; }
   return null;
 }
-
-interface LinkedApp {
-  name: string;
-  platform: string;
-  projectName: string;
-  projectColor: string;
-  url: string;
-}
-
-interface ServiceGroup {
-  projectName: string;
-  projectColor: string;
-  services: { name: string; platform: string }[];
-}
-
-/** Pre-compute linked apps and service groups from projects */
-function computeAppsAndServices(projects: Project[]) {
-  const linkedApps: LinkedApp[] = [];
-  const serviceGroups: ServiceGroup[] = [];
+function computeAppsAndServices(items: Project[]) {
+  const linkedApps: { name: string; platform: string; projectName: string; url: string }[] = [];
+  const serviceGroups: { projectName: string; services: { name: string; platform: string }[] }[] = [];
   let totalAppCount = 0;
-
-  for (const project of projects) {
+  for (const project of items) {
     totalAppCount += project.apps.length;
     const services: { name: string; platform: string }[] = [];
-
     for (const app of project.apps) {
       const url = hasMatchingLink(app, project.links);
-      if (url) {
-        linkedApps.push({
-          name: app.name,
-          platform: app.platform,
-          projectName: project.title,
-          projectColor: project.brandColor,
-          url,
-        });
-      } else {
-        services.push({ name: app.name, platform: app.platform });
-      }
+      if (url) linkedApps.push({ name: app.name, platform: app.platform, projectName: project.title, url });
+      else services.push({ name: app.name, platform: app.platform });
     }
-
-    if (services.length > 0) {
-      serviceGroups.push({
-        projectName: project.title,
-        projectColor: project.brandColor,
-        services,
-      });
-    }
+    if (services.length > 0) serviceGroups.push({ projectName: project.title, services });
   }
-
   return { linkedApps, serviceGroups, totalAppCount };
 }
 
-/* ─── Screenshot Carousel ────────────────────────── */
-function ScreenshotCarousel({
-  screenshots,
-}: {
-  screenshots: { src: string; label: string }[];
-}) {
+function ScreenshotCarousel({ screenshots }: { screenshots: { src: string; label: string }[] }) {
   const [current, setCurrent] = useState(0);
-
   if (screenshots.length === 0) return null;
-
   return (
-    <div className="relative group/carousel">
-      <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-indigo-50">
-        <Image
-          src={screenshots[current].src}
-          alt={screenshots[current].label}
-          fill
-          className="object-cover object-top"
-          sizes="(max-width: 768px) 100vw, 50vw"
-          loading="lazy"
-        />
+    <div className="relative">
+      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-white border border-ink-950/10 shadow-sm">
+        <Image src={screenshots[current].src} alt={screenshots[current].label} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 50vw" />
       </div>
-
-      {/* Label */}
-      <p className="mt-3 text-xs text-gray-400 text-center">
-        {screenshots[current].label}
-      </p>
-
-      {/* Navigation */}
-      {screenshots.length > 1 && (
-        <>
-          <button
-            onClick={() =>
-              setCurrent(
-                (c) => (c - 1 + screenshots.length) % screenshots.length
-              )
-            }
-            className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity"
-          >
-            <HiChevronLeft className="w-5 h-5 text-gray-700" />
-          </button>
-          <button
-            onClick={() => setCurrent((c) => (c + 1) % screenshots.length)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 hover:bg-white rounded-full flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity"
-          >
-            <HiChevronRight className="w-5 h-5 text-gray-700" />
-          </button>
-          {/* Dots */}
-          <div className="flex justify-center gap-1.5 mt-2">
-            {screenshots.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`w-1.5 h-1.5 rounded-full transition-all ${
-                  i === current ? "bg-indigo-600 w-4" : "bg-indigo-200"
-                }`}
-              />
-            ))}
+      <div className="mt-3 flex items-center justify-between gap-2">
+        <p className="text-xs text-ink-500 font-mono min-w-0 sm:truncate">{screenshots[current].label}</p>
+        {screenshots.length > 1 && (
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button type="button" aria-label="Previous screenshot" onClick={() => setCurrent((c) => (c - 1 + screenshots.length) % screenshots.length)} className="w-8 h-8 rounded-full bg-white border border-ink-950/15 flex items-center justify-center hover:border-apricot-500 transition-colors">
+              <HiChevronLeft className="w-4 h-4" />
+            </button>
+            <button type="button" aria-label="Next screenshot" onClick={() => setCurrent((c) => (c + 1) % screenshots.length)} className="w-8 h-8 rounded-full bg-white border border-ink-950/15 flex items-center justify-center hover:border-apricot-500 transition-colors">
+              <HiChevronRight className="w-4 h-4" />
+            </button>
           </div>
-        </>
-      )}
+        )}
+      </div>
     </div>
   );
 }
 
-/* ─── Page ───────────────────────────────────────── */
+function Eyebrow({ children }: { children: ReactNode }) {
+  return <h4 className="font-mono text-[10px] font-semibold text-ink-400 uppercase tracking-[0.14em] mb-2.5">{children}</h4>;
+}
+
 export default function PortfolioPage() {
-  const { linkedApps, serviceGroups, totalAppCount } = useMemo(
-    () => computeAppsAndServices(projects),
-    []
-  );
-  const uniqueCountries = useMemo(
-    () => new Set(clients.map((c) => c.location.split(",").pop()?.trim())).size,
-    []
-  );
+  const [filter, setFilter] = useState<Category>("All");
+  const { linkedApps, serviceGroups, totalAppCount } = useMemo(() => computeAppsAndServices(projects), []);
+  const uniqueCountries = useMemo(() => new Set(clients.map((c) => c.location.split(",").pop()?.trim())).size, []);
+  const visibleProjects = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.category === filter)), [filter]);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -537,480 +457,222 @@ export default function PortfolioPage() {
     ],
   };
 
-  const heroStats = [
-    { value: `${totalAppCount}+`, label: "Apps Built" },
-    { value: "4", label: "Platforms" },
-    { value: `${clients.length}`, label: "Clients" },
-    { value: `${uniqueCountries}`, label: "Countries" },
-  ];
-
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: 0.04 },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 16 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <main className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <main className="min-h-screen bg-pearl text-ink-950 overflow-x-clip">
         <Navbar />
 
-        {/* ════════ 1. Hero Section — Dark indigo ════════ */}
-        <section className="bg-gradient-to-br from-indigo-900 via-blue-900 to-indigo-900 relative overflow-hidden">
-          {/* Subtle grid pattern overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.04]"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-              backgroundSize: "24px 24px",
-            }}
-          />
-
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="text-center"
-            >
-              <p className="text-sm font-semibold text-blue-300 uppercase tracking-[0.15em] mb-4">
-                Our Work
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight mb-4">
-                {totalAppCount}+ Apps Built for
-                <br />
-                Global Clients
-              </h1>
-              <p className="text-lg text-blue-200/80 max-w-2xl mx-auto mb-12">
-                From HIPAA-compliant healthcare platforms to multi-service
-                microservices architectures — we ship production-grade software
-                across web, mobile, and desktop.
-              </p>
-
-              {/* Stat Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden max-w-2xl mx-auto border border-white/10">
-                {heroStats.map((stat, i) => (
-                  <div
-                    key={i}
-                    className="bg-indigo-900/60 backdrop-blur-sm py-5 px-3 text-center"
-                  >
-                    <div className="text-2xl sm:text-3xl font-bold text-white">
-                      {stat.value}
-                    </div>
-                    <div className="text-xs text-blue-300/80 mt-1">
-                      {stat.label}
-                    </div>
+        <section className="pt-[116px] md:pt-[132px] pb-12">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+              <div>
+                <span className="bleed-eyebrow mb-3">Products, Portfolio &amp; Case Studies</span>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.0] text-ink-950 mb-4 max-w-3xl">
+                  {totalAppCount}+ Apps Built for{" "}
+                  <span className="text-navy-900">Global Clients.</span>
+                </h1>
+                <p className="bleed-sub">
+                  Owned SaaS products like easyShram, HIPAA-compliant healthcare platforms, legal billing microservices, and modern web applications.
+                </p>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+                {[
+                  { v: `${totalAppCount}+`, l: "Apps Built" },
+                  { v: "4", l: "Platforms" },
+                  { v: `${clients.length}`, l: "Clients" },
+                  { v: `${uniqueCountries}`, l: "Countries" },
+                ].map((s) => (
+                  <div key={s.l} className="rounded-[18px] bg-peach border border-apricot-500/20 px-4 py-3.5 text-center">
+                    <CountUp value={s.v} className="block font-display text-2xl font-extrabold text-navy-900" />
+                    <div className="text-[11px] text-ink-500 mt-0.5">{s.l}</div>
                   </div>
                 ))}
               </div>
-            </motion.div>
-          </div>
-        </section>
+            </div>
 
-        {/* ════════ 2. Apps Grid — Visual App Showcase ════════ */}
-        <section className="bg-gradient-to-b from-indigo-50/50 to-white py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-10"
-            >
-              <p className="text-sm font-semibold text-gray-400 uppercase tracking-[0.15em] mb-2">
-                Application Portfolio
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
-                Every App We&apos;ve Built
-              </h2>
-              <p className="text-gray-500 mt-2 max-w-xl">
-                {totalAppCount} individual applications across {clients.length}{" "}
-                client projects — web, mobile, desktop, and backend services.
-              </p>
-            </motion.div>
-
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-40px" }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
-            >
-              {/* Individual app cards (apps WITH links) */}
-              {linkedApps.map((app, i) => (
-                <motion.div
-                  key={`app-${app.projectName}-${app.name}-${i}`}
-                  variants={cardVariants}
-                  className="bg-white rounded-xl border border-indigo-100/50 hover:border-indigo-200 transition-colors p-4 flex flex-col"
-                >
-                  {/* App name + external link icon */}
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-sm font-bold text-gray-900 mb-1 leading-snug">
-                      {app.name}
-                    </h3>
-                    <a
-                      href={app.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-6 h-6 rounded-md text-gray-400 hover:text-gray-600 hover:bg-gray-50 transition-colors flex-shrink-0"
-                    >
-                      <HiExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-
-                  {/* Platform + Project badge row */}
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-gray-500 bg-gray-50 rounded-md px-1.5 py-0.5">
-                      <PlatformIcon platform={app.platform} />
-                      <PlatformLabel platform={app.platform} />
-                    </span>
-                    <span
-                      className="inline-flex items-center text-[11px] font-medium text-white rounded-md px-1.5 py-0.5 truncate max-w-[120px]"
-                      style={{ backgroundColor: app.projectColor }}
-                    >
-                      {app.projectName}
-                    </span>
-                  </div>
-
-                  {/* Platform detail */}
-                  <p className="text-[11px] text-gray-400/80 mt-auto leading-tight">
-                    {app.platform}
-                  </p>
-                </motion.div>
-              ))}
-
-              {/* Grouped service cards (apps WITHOUT links, one per project) */}
-              {serviceGroups.map((group, i) => (
-                <motion.div
-                  key={`services-${group.projectName}-${i}`}
-                  variants={cardVariants}
-                  className={`rounded-xl border border-dashed border-indigo-200 p-4 flex flex-col ${
-                    group.projectName === "LeanLaw Billing Platform"
-                      ? "bg-indigo-50/50 lg:col-span-2 xl:col-span-2 p-3"
-                      : "bg-indigo-50/50"
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setFilter(cat)}
+                  className={`px-4 py-2 rounded-full text-sm font-semibold border transition-all ${
+                    filter === cat ? "bg-apricot-500 border-apricot-500 text-white shadow-sm" : "bg-white border-ink-950/15 text-ink-700 hover:border-navy-900/40"
                   }`}
                 >
-                  {/* Header */}
-                  <div className="flex items-center gap-1.5 mb-2">
-                    <HiServer className="w-3.5 h-3.5 text-gray-400" />
-                    <h3 className="text-sm font-bold text-gray-900">
-                      Infrastructure &amp; Services
-                    </h3>
-                  </div>
-
-                  {/* Project badge */}
-                  <span
-                    className="inline-flex items-center self-start text-[11px] font-medium text-white rounded-md px-1.5 py-0.5 truncate max-w-[160px] mb-2"
-                    style={{ backgroundColor: group.projectColor }}
-                  >
-                    {group.projectName}
-                  </span>
-
-                  {/* Services list */}
-                  <div className="space-y-1 mt-0.5">
-                    {group.services.map((svc, j) => (
-                      <div
-                        key={j}
-                        className="flex items-start gap-1.5 text-[12px] text-gray-700/80"
-                      >
-                        <span className="mt-1.5 w-1 h-1 rounded-full bg-indigo-300 flex-shrink-0" />
-                        <span>
-                          <span className="font-medium">{svc.name}</span>
-                          <span className="text-gray-400/70">
-                            {" "}
-                            — {svc.platform}
-                          </span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Count badge */}
-                  <div className="mt-1.5 pt-1.5 border-t border-indigo-200/50 text-[10px] font-medium text-gray-400">
-                    {group.services.length} service{group.services.length !== 1 ? "s" : ""}
-                  </div>
-                </motion.div>
+                  {cat}
+                </button>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* ════════ 3. Project Deep-Dive Sections ════════ */}
-        <section className="bg-white py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-10"
-            >
-              <p className="text-sm font-semibold text-gray-400 uppercase tracking-[0.15em] mb-2">
-                Case Studies
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
-                Project Details
-              </h2>
-            </motion.div>
-
-            <div className="space-y-12">
-              {projects
-                .filter((p) => p.apps.length > 0)
-                .map((project, index) => (
-                  <motion.article
-                    key={index}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.4, ease: "easeOut" }}
-                    className="rounded-xl border border-indigo-100/50 hover:border-indigo-200 transition-colors bg-white overflow-hidden"
-                  >
-                    {/* Project header bar */}
-                    <div className="px-6 sm:px-8 py-4 flex items-center justify-between bg-gradient-to-r from-indigo-700 to-blue-600">
-                      <div className="flex items-center gap-3">
-                        {project.logo && (
-                          <div className="w-9 h-9 rounded-lg bg-white/20 p-1.5 flex items-center justify-center">
-                            <Image
-                              src={project.logo}
-                              alt={project.title}
-                              width={28}
-                              height={28}
-                              className="object-contain"
-                            />
-                          </div>
-                        )}
-                        <div>
-                          <h3 className="text-lg font-bold text-white">
-                            {project.title}
-                          </h3>
-                          <p className="text-white/60 text-xs">
-                            {project.client} · {project.location}
-                          </p>
-                        </div>
+        <section className="pb-16">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+            {visibleProjects.map((project) => (
+              <article key={project.title} className="bleed-panel overflow-hidden">
+                <div className="px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 bg-peach/70 border-b border-ink-950/[0.08]">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {project.logo && (
+                      <div className={`w-10 h-10 rounded-xl ${project.logoTile ?? "bg-white"} border border-ink-950/10 p-1.5 flex items-center justify-center shrink-0`}>
+                        <Image src={project.logo} alt={project.title} width={28} height={28} className="object-contain" />
                       </div>
-                      {project.featured && (
-                        <span className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white rounded-full">
-                          Featured
-                        </span>
-                      )}
+                    )}
+                    <div className="min-w-0">
+                      <h2 className="font-display text-lg sm:text-xl font-extrabold text-ink-950 leading-tight">{project.title}</h2>
+                      <p className="text-xs text-ink-500 mt-0.5">{project.client} · {project.location}</p>
                     </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="chip-bleed bg-white">{project.category}</span>
+                    {project.featured && (
+                      <span className="chip-navy inline-flex items-center gap-1"><HiSparkles className="w-3 h-3" /> Featured</span>
+                    )}
+                  </div>
+                </div>
 
-                    {/* Body: screenshot + info */}
-                    <div className="grid lg:grid-cols-2">
-                      {/* Screenshot carousel */}
-                      <div className="p-6 sm:p-8 bg-gradient-to-b from-indigo-50/80 to-white border-b lg:border-b-0 lg:border-r border-indigo-100">
-                        <ScreenshotCarousel
-                          screenshots={project.screenshots}
-                        />
+                <div className="grid grid-cols-1 lg:grid-cols-2">
+                  <div className="p-6 sm:p-8 bg-pearl border-b lg:border-b-0 lg:border-r border-ink-950/[0.08] flex flex-col justify-center">
+                    <ScreenshotCarousel screenshots={project.screenshots} />
+                    {project.screenshots.length === 0 && project.site && (
+                      <div className="py-4">
+                        <BrowserMockup url={project.site.url} name={project.site.logo ? project.title : project.client} tagline={project.site.tagline} monogram={project.site.monogram} logo={project.site.logo} surfaceClass={project.site.surfaceClass} />
                       </div>
+                    )}
+                    {project.screenshots.length === 0 && project.mockup && (
+                      <div className="py-4">
+                        <PhoneMockup icon={project.logo} name={project.title} subtitle={project.mockup.subtitle} features={project.mockup.features} />
+                      </div>
+                    )}
+                  </div>
 
-                      {/* Info */}
-                      <div className="p-6 sm:p-8 flex flex-col gap-5">
-                        <p className="text-sm text-gray-600 leading-relaxed">
-                          {project.description}
-                        </p>
-
-                        {/* Business Outcomes */}
-                        {project.outcomes &&
-                          project.outcomes.length > 0 && (
-                            <div>
-                              <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-                                Business Impact
-                              </h4>
-                              <div className="grid grid-cols-3 gap-3">
-                                {project.outcomes.map((o, i) => (
-                                  <div
-                                    key={i}
-                                    className="text-center p-3 rounded-lg bg-indigo-50 border border-indigo-100"
-                                  >
-                                    <div className="text-lg font-bold text-gray-700">
-                                      {o.metric}
-                                    </div>
-                                    <div className="text-[10px] text-gray-500 leading-tight">
-                                      {o.label}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
+                  <div className="p-6 sm:p-8 flex flex-col gap-5">
+                    <p className="text-[15px] text-ink-700 leading-relaxed">{project.description}</p>
+                    {project.outcomes && (
+                      <div>
+                        <Eyebrow>Business Impact</Eyebrow>
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {project.outcomes.map((o, i) => (
+                            <div key={i} className="text-center p-3 rounded-2xl bg-peach border border-apricot-500/15">
+                              <CountUp value={o.metric} className="block font-display text-lg sm:text-2xl font-extrabold text-navy-900" />
+                              <div className="text-[11px] text-ink-500 mt-0.5 leading-tight">{o.label}</div>
                             </div>
-                          )}
-
-                        {/* Links */}
-                        <div className="flex flex-wrap gap-2">
-                          {project.links.map((link, i) => (
-                            <a
-                              key={i}
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors text-gray-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100"
-                            >
-                              <link.icon className="w-3.5 h-3.5" />
-                              {link.label}
-                            </a>
                           ))}
                         </div>
                       </div>
+                    )}
+                    <div className="flex flex-wrap gap-2">
+                      {project.links.map((link, i) => (
+                        <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-white border border-ink-950/15 text-ink-950 hover:bg-navy-900 hover:border-navy-900 hover:text-white transition-colors">
+                          <link.icon className="w-3.5 h-3.5" /> {link.label}
+                        </a>
+                      ))}
                     </div>
-
-                    {/* Highlights */}
-                    <div className="px-6 sm:px-8 py-5 border-t border-indigo-100">
-                      <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">
-                        Highlights
-                      </h4>
-                      <div className="grid sm:grid-cols-2 gap-x-8 gap-y-1.5">
+                    <div className="pt-4 border-t border-ink-950/[0.08]">
+                      <Eyebrow>Highlights</Eyebrow>
+                      <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5">
                         {project.highlights.map((h, i) => (
-                          <div
-                            key={i}
-                            className="flex items-start gap-2.5 py-1"
-                          >
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 bg-indigo-500" />
-                            <span className="text-sm text-gray-600">
-                              {h}
-                            </span>
-                          </div>
+                          <li key={i} className="flex items-start gap-2 text-xs text-ink-700">
+                            <span className="mt-[6px] w-1.5 h-1.5 rounded-full bg-apricot-500 shrink-0" />
+                            <span>{h}</span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     </div>
-
-                    {/* Bottom bar: Services + Tech */}
-                    <div className="px-6 sm:px-8 py-5 bg-gradient-to-b from-indigo-50/50 to-white border-t border-indigo-100">
-                      <div className="grid lg:grid-cols-2 gap-6">
-                        <div>
-                          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-                            Services
-                          </h4>
-                          <div className="flex flex-wrap gap-1.5">
-                            {project.services.map((s, i) => (
-                              <span
-                                key={i}
-                                className="px-2.5 py-1 text-[11px] font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-md"
-                              >
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                        <div className="lg:border-l lg:border-indigo-200 lg:pl-6">
-                          <h4 className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-                            Tech Stack
-                          </h4>
-                          {project.techLabels ? (
-                            <div className="flex flex-wrap gap-1.5">
-                              {project.techLabels.map((t, i) => (
-                                <span
-                                  key={i}
-                                  className="px-2.5 py-1 text-[11px] font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-md"
-                                >
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          ) : (
-                            <div className="flex flex-wrap gap-2.5">
-                              {project.technologies.map((Tech, i) => (
-                                <Tech
-                                  key={i}
-                                  className="w-5 h-5 text-gray-400"
-                                />
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      </div>
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {(project.techLabels ?? []).map((t) => (<span key={t} className="chip-bleed font-mono">{t}</span>))}
                     </div>
-                  </motion.article>
-                ))}
-            </div>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* ════════ 4. Clients Section ════════ */}
-        <section className="bg-gradient-to-b from-indigo-50/50 to-white border-t border-indigo-100 py-16">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-10"
-            >
-              <p className="text-sm font-semibold text-gray-400 uppercase tracking-[0.15em] mb-2">
-                Partnerships
-              </p>
-              <h2 className="text-3xl font-bold text-gray-900 tracking-tight">
-                Our Clients
-              </h2>
-            </motion.div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {clients.map((client, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  className="bg-white rounded-xl border border-indigo-100/50 p-5 text-center"
-                >
-                  {client.logo ? (
-                    <div className="w-14 h-14 mx-auto mb-3 rounded-xl bg-white border border-indigo-100/50 p-2 flex items-center justify-center">
-                      <Image
-                        src={client.logo}
-                        alt={client.name}
-                        width={44}
-                        height={44}
-                        className="object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <div className="text-3xl mb-3">{client.flag}</div>
-                  )}
-                  <h3 className="text-sm font-semibold text-gray-900 mb-0.5">
-                    {client.name}
-                  </h3>
-                  <p className="text-xs text-gray-500 mb-1">
-                    {client.contact}
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    {client.flag} {client.location}
-                  </p>
-                </motion.div>
+        <section className="bleed-band-peach">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="mb-10">
+              <span className="bleed-eyebrow mb-2.5">Application Portfolio</span>
+              <h2 className="bleed-title text-3xl sm:text-5xl mb-3">Every app we&apos;ve built.</h2>
+              <p className="text-ink-500">{totalAppCount} individual applications across web, mobile, desktop, and backend microservices.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {linkedApps.map((app, i) => (
+                <div key={`app-${app.projectName}-${i}`} className="bleed-card p-5 flex flex-col">
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <h3 className="font-display text-[15px] font-extrabold text-ink-950 leading-snug">{app.name}</h3>
+                    <a href={app.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${app.name}`} className="w-7 h-7 rounded-lg border border-ink-950/10 flex items-center justify-center text-ink-500 hover:text-white hover:bg-navy-900 transition-colors shrink-0">
+                      <HiExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    <span className="chip-navy !text-[10px]"><PlatformIcon platform={app.platform} /> <PlatformLabel platform={app.platform} /></span>
+                    <span className="chip-bleed !text-[10px] max-w-[150px] truncate">{app.projectName}</span>
+                  </div>
+                  <p className="text-[11px] font-mono text-ink-400 mt-auto">{app.platform}</p>
+                </div>
+              ))}
+              {serviceGroups.map((group, i) => (
+                <div key={`svc-${group.projectName}-${i}`} className={`rounded-[22px] border border-dashed border-navy-900/30 bg-white/90 p-5 flex flex-col ${group.projectName === "LeanLaw Billing Platform" ? "lg:col-span-2" : ""}`}>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-7 h-7 rounded-lg bg-navy-100 text-navy-900 flex items-center justify-center"><HiServer className="w-4 h-4" /></span>
+                    <h3 className="font-display text-[15px] font-extrabold text-ink-950">Infrastructure &amp; Services</h3>
+                  </div>
+                  <span className="chip-bleed self-start !text-[10px] mb-3">{group.projectName}</span>
+                  <div className={`space-y-1.5 ${group.projectName === "LeanLaw Billing Platform" ? "sm:columns-2 sm:gap-6 sm:space-y-0 [&>*]:sm:mb-1.5 [&>*]:break-inside-avoid" : ""}`}>
+                    {group.services.map((svc, j) => (
+                      <div key={j} className="text-xs text-ink-700 flex items-start gap-2">
+                        <span className="mt-[6px] w-1 h-1 rounded-full bg-apricot-500 shrink-0" />
+                        <span><strong className="text-ink-950">{svc.name}</strong> — {svc.platform}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ════════ 5. CTA Section ════════ */}
-        <section className="bg-white py-16">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">
-                Ready to Build Something Great?
-              </h2>
-              <p className="text-gray-500 mb-8">
-                Let&apos;s discuss how we can help bring your project to life.
-              </p>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-500 rounded-xl hover:from-indigo-700 hover:to-blue-600 transition-all"
-              >
-                Start a Conversation
-                <HiExternalLink className="w-4 h-4" />
+        <section className="bleed-section">
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div className="mb-10">
+              <span className="bleed-eyebrow mb-2.5">Partnerships</span>
+              <h2 className="bleed-title text-3xl sm:text-5xl">Our clients.</h2>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-16">
+              {clients.map((client) => (
+                <div key={client.name} className="bleed-panel p-6 text-center flex flex-col">
+                  {client.logo ? (
+                    <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl border p-2.5 flex items-center justify-center ${"logoTile" in client ? client.logoTile : "bg-pearl border-ink-950/[0.08]"}`}>
+                      <Image src={client.logo} alt={client.name} width={44} height={44} className="object-contain" />
+                    </div>
+                  ) : (
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-rose-500 to-apricot-500 text-white font-display text-2xl font-extrabold flex items-center justify-center">
+                      {client.monogram}
+                    </div>
+                  )}
+                  <h3 className="font-display text-base font-extrabold text-ink-950 mb-1">{client.name}</h3>
+                  {client.contact && <p className="text-xs text-ink-500 mb-0.5">{client.contact}</p>}
+                  <p className="text-xs text-ink-400">{client.flag} {client.location}</p>
+                  <div className="mt-auto pt-4 border-t border-ink-950/[0.08] flex flex-col items-center gap-1.5">
+                    {client.products.map((product) => (
+                      <a key={product.url} href={product.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-navy-900 hover:text-apricot-600 transition-colors">
+                        {product.name} <HiExternalLink className="w-3 h-3 shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="navy-surface rounded-[28px] px-6 py-14 md:py-16 text-center">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white mb-4">Ready to build something great?</h2>
+              <p className="text-white/80 text-base md:text-lg mb-8 max-w-xl mx-auto">Let&apos;s discuss how we can bring your next platform, product, or squad to life.</p>
+              <Link href="/#contact" className="btn-apricot !px-7 !py-3.5">
+                Start a Conversation <HiExternalLink className="w-4 h-4" />
               </Link>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>

@@ -1,5 +1,6 @@
 ---
 title: "How to Hire Remote Developers from Nepal: A Step-by-Step Guide"
+seoTitle: "How to Hire Remote Developers from Nepal"
 description: "A practical guide to hiring remote developers from Nepal — covering legal setup, contracts, communication, time zone management, and success tips."
 date: "2025-03-12"
 author: "Ojas Technologies"

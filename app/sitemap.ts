@@ -1,25 +1,30 @@
 import type { MetadataRoute } from "next";
-import { getAllSlugs } from "./blog/lib";
+import { getAllPosts } from "./blog/lib";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const baseUrl = "https://ojastech.io";
 
+    // Bump when the content of these pages changes. Using the build time would
+    // report every page as new on each deploy, which search engines learn to ignore.
+    const PAGES_UPDATED = new Date("2026-12-27");
+
     const staticPages: MetadataRoute.Sitemap = [
-        { url: baseUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-        { url: `${baseUrl}/hire-developers`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-        { url: `${baseUrl}/portfolio`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-        { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-        { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-        { url: `${baseUrl}/software-development-nepal`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-        { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-        { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
-        { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+        { url: baseUrl, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 1 },
+        { url: `${baseUrl}/hire-developers`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+        { url: `${baseUrl}/portfolio`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+        { url: `${baseUrl}/about`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+        { url: `${baseUrl}/blog`, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 0.7 },
+        { url: `${baseUrl}/software-development-nepal`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+        { url: `${baseUrl}/contact`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.6 },
+        { url: `${baseUrl}/privacy`, lastModified: PAGES_UPDATED, changeFrequency: "yearly", priority: 0.3 },
+        { url: `${baseUrl}/terms`, lastModified: PAGES_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     ];
 
-    const blogSlugs = getAllSlugs();
-    const blogPages: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-        url: `${baseUrl}/blog/${slug}`,
-        lastModified: new Date(),
+    // Each post reports its own last edit rather than the build time, so a
+    // redeploy doesn't signal that every article changed.
+    const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+        url: `${baseUrl}/blog/${post.slug}`,
+        lastModified: new Date(post.updated),
         changeFrequency: "monthly",
         priority: 0.6,
     }));

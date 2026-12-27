@@ -1,21 +1,29 @@
 import Link from "next/link";
+import { HiArrowRight } from "react-icons/hi";
+import { Navbar } from "./components/navbar";
+import { Footer } from "./components/mainLayout/footer";
 
 export default function NotFound() {
-    return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50/50 to-white">
-            <div className="text-center space-y-6 px-4">
-                <h1 className="text-6xl font-bold bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">404</h1>
-                <h2 className="text-2xl font-semibold text-gray-900">Page Not Found</h2>
-                <p className="text-gray-500 max-w-md mx-auto">
-                    The page you&apos;re looking for doesn&apos;t exist or has been moved.
-                </p>
-                <Link
-                    href="/"
-                    className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-600 to-blue-500 text-white font-semibold rounded-xl hover:from-indigo-700 hover:to-blue-600 transition-all duration-200"
-                >
-                    Back to Home
-                </Link>
-            </div>
+  return (
+    <>
+      <Navbar />
+      <main className="min-h-[80vh] flex items-center justify-center bg-pearl text-ink-950 px-5 pt-28 pb-16">
+        <div className="bleed-panel max-w-xl w-full p-10 md:p-14 text-center">
+          <div className="font-display font-extrabold tracking-tighter leading-none text-[6rem] sm:text-[8rem] text-navy-900">
+            404
+          </div>
+          <h1 className="font-display text-2xl md:text-3xl font-extrabold text-ink-950 mt-2 mb-3">
+            Page not found
+          </h1>
+          <p className="text-ink-500 mb-8">
+            The page you&apos;re looking for doesn&apos;t exist or has been moved.
+          </p>
+          <Link href="/" className="btn-apricot">
+            Back to Home <HiArrowRight className="w-4 h-4" />
+          </Link>
         </div>
-    );
+      </main>
+      <Footer />
+    </>
+  );
 }

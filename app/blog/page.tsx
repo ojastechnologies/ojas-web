@@ -1,97 +1,119 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { HiArrowRight } from "react-icons/hi";
 import { Navbar } from "../components/navbar";
 import { Footer } from "../components/mainLayout/footer";
 import { getAllPosts } from "./lib";
+import { BlogListClient } from "./BlogListClient";
 
 export const metadata: Metadata = {
-    title: "Blog — .NET Development, AI Automation & Tech Insights",
-    description: "Expert insights on offshore .NET development, AI automation for businesses, and software engineering from Ojas Technologies. Learn about Blazor, React, Azure, and hiring developers in Nepal.",
+    title: "Blog: .NET, AI, App & Web Guides",
+    description:
+        "Practical guides on .NET, Azure, .NET MAUI, RAG and AI assistants, web design in Nepal, and hiring offshore developers, from the Ojas engineering team.",
     alternates: {
         canonical: "https://ojastech.io/blog",
     },
-    keywords: [".NET development blog", "AI automation insights", "offshore software development tips", "Nepal tech blog", "Blazor tutorials", "React development tips", "Azure cloud guides", "hire developers Nepal blog", "Ojas Technologies blog"],
+    keywords: [
+        ".NET development blog",
+        "dotnet engineering guides",
+        ".NET MAUI vs React Native",
+        "multi-platform desktop and mobile app blog",
+        "RAG pipelines and agentic AI guides",
+        "AI assistants for business",
+        "website design and Next.js guides Nepal",
+        "Blazor tutorials",
+        "Azure cloud guides",
+        "hire developers Nepal blog",
+        "Ojas Technologies blog",
+    ],
     openGraph: {
-        title: "Blog | Ojas Technologies",
-        description: "Expert insights on offshore .NET development, AI automation, hiring React developers in Nepal, and custom software engineering from Kathmandu.",
+        title: "Engineering Blog | Ojas Technologies",
+        description:
+            "In-depth guides on .NET (dotnet), multi-platform mobile & desktop apps, website design in Nepal, IT outstaffing, RAG pipelines, AI assistants, and agentic workflows.",
         url: "https://ojastech.io/blog",
         siteName: "Ojas Technologies",
         type: "website",
-        images: [{ url: "/img/full logo.jpeg", width: 600, height: 600, alt: "Ojas Technologies Blog" }],
+        images: [{ url: "/img/og-ojas.png", width: 1200, height: 630, alt: "Ojas Technologies Blog" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Blog | Ojas Technologies",
-        description: "Expert insights on offshore .NET development, AI automation, hiring React developers in Nepal, and custom software engineering from Kathmandu.",
-        images: ["/img/full logo.jpeg"],
+        title: "Engineering Blog | Ojas Technologies",
+        description:
+            "In-depth guides on .NET (dotnet), multi-platform apps, website design in Nepal, RAG pipelines, AI assistants & agentic workflows.",
+        images: ["/img/og-ojas.png"],
     },
 };
 
 export default function BlogPage() {
-    const posts = getAllPosts();
+    const posts = getAllPosts().map(({ content: _omit, ...meta }) => meta);
+
+    const blogJsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://ojastech.io" },
+                    { "@type": "ListItem", position: 2, name: "Blog", item: "https://ojastech.io/blog" },
+                ],
+            },
+            {
+                "@type": "Blog",
+                "@id": "https://ojastech.io/blog#blog",
+                url: "https://ojastech.io/blog",
+                name: "Ojas Technologies Engineering Blog",
+                publisher: { "@id": "https://ojastech.io/#organization" },
+            },
+        ],
+    };
 
     return (
         <>
-            <main className="min-h-screen bg-gradient-to-b from-indigo-50/50 to-white">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+            />
+            <main className="min-h-screen bg-pearl text-ink-950 overflow-x-hidden">
                 <Navbar />
 
-                {/* Header */}
-                <div className="bg-gradient-to-br from-indigo-900 via-blue-900">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
-                        <p className="text-sm font-semibold text-blue-200/70 uppercase tracking-widest mb-3">Our Blog</p>
-                        <h1 className="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">
-                            Insights & Resources
-                        </h1>
-                        <p className="text-lg text-blue-200/70 max-w-xl">
-                            AI automation guides, software development tips, and industry insights from the Ojas team.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Blog Posts */}
-                <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {posts.map((post) => (
-                            <Link key={post.slug} href={`/blog/${post.slug}`} className="group">
-                                <article className="h-full p-6 rounded-xl bg-white border border-indigo-100 hover:border-indigo-200 transition-colors duration-200 flex flex-col">
-                                    <div className="flex flex-wrap gap-2 mb-4">
-                                        {post.tags.slice(0, 2).map((tag) => (
-                                            <span key={tag} className="tag text-[11px]">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <h2 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors leading-snug">
-                                        {post.title}
-                                    </h2>
-
-                                    <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-1">
-                                        {post.description}
-                                    </p>
-
-                                    <div className="flex items-center justify-between text-xs text-gray-400 pt-4 border-t border-indigo-100">
-                                        <span>{post.date}</span>
-                                        <span>{post.readingTime}</span>
-                                    </div>
-                                </article>
-                            </Link>
-                        ))}
+                <section className="pt-[114px] md:pt-[132px] pb-8 md:pb-10">
+                    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+                        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                            <div>
+                                <span className="bleed-eyebrow mb-3">Our Blog · {posts.length} Dedicated Guides</span>
+                                <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] font-extrabold tracking-[-0.03em] leading-[1.02] text-ink-950 mb-4">
+                                    Insights &amp; <span className="text-apricot-600">engineering guides.</span>
+                                </h1>
+                                <p className="bleed-sub max-w-3xl">
+                                    {`All ${posts.length} in-depth articles from our Kathmandu studio — written for global CTOs, Nepali businesses, and product leaders building with .NET (dotnet), multi-platform mobile & desktop apps, modern website design, RAG pipelines, AI assistants, and agentic workflows.`}
+                                </p>
+                            </div>
+                            <div className="flex flex-wrap gap-2 shrink-0">
+                                <Link href="/hire-developers" className="btn-outline-bleed !py-2.5 !px-4 !text-xs">
+                                    Hire Dedicated Teams
+                                </Link>
+                                <Link href="/contact" className="btn-apricot !py-2.5 !px-4 !text-xs">
+                                    Discuss a Project <HiArrowRight className="w-3.5 h-3.5" />
+                                </Link>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                {/* CTA */}
-                <section className="py-16 bg-gradient-to-b from-indigo-50/50 to-white">
-                    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <h2 className="text-2xl font-bold text-gray-900 mb-3">Want to stay updated?</h2>
-                        <p className="text-gray-500 mb-8">
-                            Subscribe to our newsletter for the latest on AI, development, and tech trends.
+                <section className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-20">
+                    <BlogListClient posts={posts} />
+                </section>
+
+                <section className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pb-20">
+                    <div className="navy-surface rounded-[28px] px-6 py-14 text-center">
+                        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white mb-3">
+                            Have a software, web design, or AI project in mind?
+                        </h2>
+                        <p className="text-white/80 mb-7 max-w-xl mx-auto">
+                            Tell us what you&apos;re building — from dedicated .NET &amp; React squads to multi-platform apps, Nepal web design, or agentic AI. We reply within 24 hours.
                         </p>
-                        <Link
-                            href="/#contact"
-                            className="btn-primary"
-                        >
-                            Get in Touch
+                        <Link href="/#contact" className="btn-apricot">
+                            Get in Touch <HiArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
                 </section>

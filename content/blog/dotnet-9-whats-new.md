@@ -1,15 +1,19 @@
 ---
 title: ".NET 9: What's New and Why It Should Matter for Your Next Project"
+seoTitle: ".NET 9: What's New and Why It Matters"
 description: "Explore the most impactful new features in .NET 9 — performance gains, Blazor improvements, AOT compilation, and what they mean for your development projects."
 date: "2026-05-20"
+updated: "2026-12-27"
 author: "Ojas Technologies"
 tags: [".NET", ".NET 9", "Microsoft", "C#", "Technology"]
 readingTime: "7 min read"
 ---
 
+> **Update (December 2026):** .NET 8 and .NET 9 both reached end of support on November 10, 2026. Start new projects on **.NET 10 LTS**, which is supported until November 2028. This article remains as a reference for what .NET 9 introduced; see our [.NET 10 modernization guide](/blog/enterprise-dotnet-modernization-microservices-azure-guide) for the upgrade path.
+
 ## .NET 9 Is Here — What's Worth Getting Excited About?
 
-Microsoft released .NET 9 in November 2025, and it's one of the most impactful releases in recent memory. While every .NET release brings incremental improvements, .NET 9 delivers **genuinely meaningful advances** in performance, developer experience, and deployment options.
+Microsoft released .NET 9 in November 2024, and it's one of the most impactful releases in recent memory. While every .NET release brings incremental improvements, .NET 9 delivers **genuinely meaningful advances** in performance, developer experience, and deployment options.
 
 Here's what matters for your next project — from a practical engineering perspective.
 
@@ -82,17 +86,16 @@ For web API developers:
 
 ## Should You Upgrade?
 
-### Upgrade Now (.NET 8 → .NET 9)
+### Move to .NET 10 LTS
 
-- **New projects** — Absolutely. Start all new projects on .NET 9
-- **Existing apps with Blazor** — Upgrade for Blazor United benefits
-- **Microservices needing fast startup** — Native AOT is worth the migration cost
+- **New projects** — Start on .NET 10, the current long-term support release
+- **Existing .NET 8 and .NET 9 apps** — Both versions have stopped receiving security updates, so schedule the upgrade now
+- **Microservices needing fast startup** — Native AOT is worth evaluating as part of the move
 
-### Stay on .NET 8 (for now)
+### Plan Larger Upgrades Carefully
 
 - **Large enterprise apps** — Major upgrades need thorough testing
-- **Dependency-heavy projects** — Ensure all third-party libraries support .NET 9
-- **Production-critical systems** — Let the first few minor patches arrive
+- **Dependency-heavy projects** — Ensure all third-party libraries support .NET 10
 
 ## What We're Excited About at Ojas
 
@@ -100,9 +103,9 @@ As a .NET-focused development shop, we've been building with .NET 9 since its pr
 
 Native AOT is already making our containerized microservices deploy faster and run more efficiently. We're seeing 3-5x faster cold starts in our Kubernetes deployments.
 
-## Build Your Next Project on .NET 9
+## Build Your Next Project on .NET 10
 
-**Ready to build with .NET 9?** Our team has been working with .NET 9 since preview — we know the ins and outs of what works and what to watch for.
+**Ready to build on .NET 10, or move an older app to it?** Our team can help you plan the upgrade and ship it safely.
 
-→ [Hire .NET developers](/hire-developers) experienced with .NET 9
+→ [Hire .NET developers](/hire-developers)
 → [Read more about our .NET projects](/blog)
