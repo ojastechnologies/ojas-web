@@ -17,6 +17,8 @@ const display = Manrope({
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  // Small labels only: let the hero image and main fonts load first.
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -323,7 +325,8 @@ export default function RootLayout({
       <body className={`${inter.className} ${display.variable} ${mono.variable} antialiased bg-pearl text-ink-950`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-S8CHW8DB9E"
-          strategy="afterInteractive"
+          // After the page has loaded, so it doesn't compete with the hero image.
+          strategy="lazyOnload"
         />
         <Script id="google-analytics" strategy="afterInteractive">
           {`
