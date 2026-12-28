@@ -56,6 +56,7 @@ Pricing in Nepal varies widely depending on whether you hire a freelancer custom
 
 At **Ojas Technologies Pvt. Ltd.** (Tokha-03, Kathmandu), we pair **global-standard UI/UX website design** with **enterprise `.NET (dotnet)`, `Next.js`, multi-platform mobile/desktop, and applied AI engineering** — giving Nepali and international brands a single team that sweats both visual polish and engineering rigor.
 
+→ [Try 20 website designs with your own business name on them](/website-designs)  
 → [See our live websites, apps & SaaS products](/portfolio)  
 → [Explore our Nepal engineering & design studio](/software-development-nepal)  
 → [Request a website or web app proposal — reply within 24 hours](/contact)

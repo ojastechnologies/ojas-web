@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Aina Ghar: sample beauty salon website</title>
+<meta name="description" content="A sample beauty salon website made of five tall mirrors. Pick a mirror, a person and a time. Designed by Ojas Technologies. The salon, people and prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="beauty-salon" data-kind="salons and spas"  defer></script>
+<style>
+:root{--c:#a10f3d;--bl:#ffdcdc;--p:#ffeceb;--ink:#3b0a1a}
+body{font:400 19px/1.55 'jost',system-ui,sans-serif;color:var(--ink);background:var(--bl)}
+h1,h2,h3,.bo{font-family:'bodoni',Didot,serif;font-weight:500;letter-spacing:-.02em;line-height:1}
+header{display:flex;align-items:center;gap:28px;padding:20px clamp(18px,3.6vw,56px)}.logo{font:500 31px 'bodoni',serif;letter-spacing:-.02em;text-decoration:none}header nav{margin-left:auto;display:flex;gap:28px}header nav a{text-decoration:none;font-weight:500}
+.hall{display:flex;flex-direction:column;height:calc(100svh - 86px);min-height:540px;max-height:960px;padding:0 clamp(12px,3.6vw,56px)}
+.hall h1{font-size:clamp(46px,min(7.4vw,12svh),112px);text-align:center;padding-bottom:clamp(12px,2.6svh,28px)}
+.mir{flex:1;display:flex;gap:clamp(8px,1.3vw,20px);min-height:0}
+.m{flex:1;position:relative;min-width:0;border-radius:999px 999px 0 0;overflow:hidden;transition:flex-grow .8s cubic-bezier(.2,.8,.2,1);border:7px solid #fff;border-bottom:0;background:#fff;text-align:left}
+.m[aria-pressed=true]{flex-grow:2.3}.m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.m[aria-pressed=true] img{transform:scale(1.04)}
+.m::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 48%,rgba(255,255,255,.16) 53%,transparent 56%);transform:translateX(var(--g,-60%));transition:transform .5s ease-out}
+.m span{position:absolute;z-index:2;left:50%;bottom:clamp(18px,9%,72px);transform:translateX(-50%);background:#fff;padding:9px 18px;border-radius:99px;font-weight:500;white-space:nowrap;transition:background .3s,color .3s}.m[aria-pressed=true] span{background:var(--c);color:#fff}
+.m:focus-visible{outline:4px solid var(--c);outline-offset:3px}
+/* the seat and the receipt */
+.seat{background:var(--c);color:#fff}.seat>div{max-width:1260px;margin:auto;padding:clamp(60px,8vw,120px) clamp(18px,3.6vw,56px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,6vw,96px);align-items:start}
+.seat h2{font-size:clamp(46px,6vw,92px);margin-bottom:30px}.seat fieldset+fieldset{margin-top:28px}.seat legend{font-size:21px;margin-bottom:12px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.st button{text-align:center;padding:14px 8px;border-radius:120px 120px 18px 18px;background:#b92c56;transition:.35s;line-height:1.25}.st b{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:var(--bl);color:var(--c);font:500 40px 'bodoni',serif}.st button[aria-pressed=true]{background:#fff;color:var(--ink)}.st span{display:block;font-size:16px}
+.tm{display:flex;flex-wrap:wrap;gap:8px}.tm button{min-height:50px;padding:0 20px;border-radius:99px;background:#b92c56;font-weight:500}.tm button[aria-pressed=true]{background:#fff;color:var(--ink)}.tm button:disabled{background:none;box-shadow:inset 0 0 0 1px #d6718f;color:#f4c3d1;text-decoration:line-through;cursor:default}
+.rc{background:#fff;color:var(--ink);padding:30px 28px 44px;position:relative;font-size:19px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.rc h3{font-size:36px;text-align:center;padding-bottom:18px}.rc li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;animation:pr .5s cubic-bezier(.2,.8,.2,1) backwards}@keyframes pr{from{opacity:0;transform:translateY(-14px)}}.rc li:last-child{border-top:1px solid var(--ink);margin-top:10px;padding-top:16px;font:500 34px/1 'bodoni',serif}
+.add{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;cursor:pointer}.add input{width:22px;height:22px;accent-color:var(--c)}
+.btn{width:100%;min-height:58px;border-radius:99px;background:var(--c);color:#fff;font-weight:500;font-size:20px;margin-top:20px}.btn:hover{background:#7f0a2f}
+.list{max-width:1260px;margin:auto;padding:clamp(70px,9vw,140px) clamp(18px,3.6vw,56px)}.list h2,.rm h2{font-size:clamp(46px,6.4vw,100px)}.list ul{columns:2;column-gap:clamp(30px,6vw,96px);margin-top:36px}.list li{break-inside:avoid;display:flex;align-items:baseline;gap:12px;padding:13px 0;font-size:22px}.list li::before{order:1;content:"";flex:1;border-bottom:2px dotted var(--c)}.list li b{order:2;font:500 27px/1 'bodoni',serif}
+.rm{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:clamp(28px,5vw,80px);padding:0 clamp(18px,3.6vw,56px) clamp(70px,9vw,140px) 0}.rm img{width:100%;aspect-ratio:4/3.1;object-fit:cover;border-radius:0 999px 0 0}.rm p{margin-top:20px;font-size:21px;max-width:34ch}
+footer{background:#fff;padding:48px clamp(18px,3.6vw,56px);display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between}
+@media(max-width:860px){header nav{display:none}.hall{height:auto;max-height:none;padding:0 0 26px}.mir{overflow-x:auto;scroll-snap-type:x mandatory;height:min(62svh,520px);padding:6px 18px 0;flex:none;scrollbar-width:none}.m,.m[aria-pressed=true]{flex:0 0 66vw;scroll-snap-align:center}.seat>div,.rm{grid-template-columns:1fr}.st b{width:62px;height:62px;font-size:30px}.list ul{columns:1}.list li{font-size:20px}.rm{padding-right:0}.rm div{padding:0 18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#seat">Skip to booking</a>
+<header><a class="logo" href="#top" data-brand>Aina Ghar</a><nav aria-label="Main"><a href="#seat">Your seat</a><a href="#list">Prices</a><a href="#rm">The room</a></nav></header>
+<main>
+<section class="hall" id="top"><h1>Pick your mirror</h1><div class="mir" id="mir" role="group" aria-label="What would you like today?"></div></section>
+<section class="seat" id="seat"><div><div><h2 id="sh"></h2><fieldset><legend>With whom?</legend><div class="st" id="st"></div></fieldset><fieldset><legend>When, tomorrow?</legend><div class="tm" id="tm"></div></fieldset></div><div class="rc"><h3 data-brand>Aina Ghar</h3><ul id="rc" aria-live="polite"></ul><label class="add"><input type="checkbox" id="oil"> Head massage first, ten minutes</label><button class="btn" id="ok">Keep my seat</button></div></div></section>
+<section class="list" id="list"><h2>Everything, and what it costs</h2><ul id="pl"></ul></section>
+<section class="rm" id="rm"><img data-r src="/website-demos/kit/photos/salon-room.webp" alt="A bright salon with tall arched mirrors" loading="lazy" width="1120" height="836"><div><h2>Come early, there’s tea</h2><p>Six chairs, one cat, no loud television. Jhamsikhel, behind the bakery. Closed on Tuesdays.</p></div></section>
+</main>
+<footer><p class="logo" data-brand>Aina Ghar</p><p>Open 10 to 7</p><p><a href="tel:0">01-0000000</a></p></footer>
+<script type="module">
+const {$,$$,rs,say,calm}=kit,P="/website-demos/kit/photos/salon-";
+const M=[["hair","Hair","Cut and blow dry",1200,"A woman with freshly cut hair"],["skin","Skin","Glow facial, one hour",2500,"A woman with a towel on her hair, eyes closed"],["bride","Wedding","Bridal makeup and hair",18000,"A bride in red and gold"],["nails","Nails","Shape and gel colour",1500,"Hands with red nails"],["man","For men","Cut and beard",800,"A man with a neat beard"]];
+const S=[["Reema","quick and quiet"],["Sujata","loves colour"],["Anil","very careful"]],T=["10:00","11:30","1:00","2:30","4:00","5:30"],busy={0:[1,4],1:[0,2],2:[3,5]};let m=0,s=0,t=2;
+$("#mir").innerHTML=M.map((x,i)=>`<button class="m" data-i="${i}" aria-pressed="false"><img src="${P+x[0]}.webp" alt="${x[4]}" width="720" height="960"><span>${x[1]}</span></button>`).join("");
+const draw=()=>{$$(".m").forEach((b,i)=>b.setAttribute("aria-pressed",i==m));$("#sh").textContent=M[m][2]+".";$("#st").innerHTML=S.map((x,i)=>`<button data-s="${i}" aria-pressed="${i==s}"><b aria-hidden="true">${x[0][0]}</b>${x[0]}<span>${x[1]}</span></button>`).join("");if(busy[s].includes(t))t=T.findIndex((_,i)=>!busy[s].includes(i));$("#tm").innerHTML=T.map((x,i)=>`<button data-t="${i}" aria-pressed="${i==t}" ${busy[s].includes(i)?"disabled":""}>${x}</button>`).join("");const o=$("#oil").checked?300:0;$("#rc").innerHTML=[[M[m][2],rs(M[m][3])],["With "+S[s][0],""],["Tomorrow at "+T[t],""],...(o?[["Head massage",rs(o)]]:[]),["Total",rs(M[m][3]+o)]].map((r,i)=>`<li style="animation-delay:${i*.07}s"><span>${r[0]}</span><span>${r[1]}</span></li>`).join("")};draw();
+$("#mir").onclick=e=>{const b=e.target.closest(".m");if(!b)return;const i=+b.dataset.i;if(i==m)$("#seat").scrollIntoView();m=i;draw();b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})};
+// Light slides over the glass as you move past it.
+if(!calm)$("#mir").onpointermove=e=>$$(".m").forEach(b=>{const r=b.getBoundingClientRect();b.style.setProperty("--g",Math.max(-70,Math.min(70,(e.clientX-r.left-r.width/2)/r.width*70))+"%")});
+$("#st").onclick=e=>{const b=e.target.closest("button");if(b){s=+b.dataset.s;draw();$(`[data-s="${s}"]`).focus({preventScroll:true})}};$("#tm").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){t=+b.dataset.t;draw();$(`[data-t="${t}"]`).focus({preventScroll:true})}};$("#oil").onchange=draw;$("#ok").onclick=()=>say("This is a sample salon, so no seat was kept.");
+$("#pl").innerHTML=[["Cut and blow dry",1200],["Cut and beard",800],["Fringe only",200],["Colour, roots",2800],["Colour, all over",5500],["Oil and head massage",600],["Glow facial",2500],["Threading",80],["Waxing, arms",700],["Nails, gel colour",1500],["Henna, both hands",1800],["Bridal makeup and hair",18000]].map(x=>`<li>${x[0]}<b>${rs(x[1])}</b></li>`).join("");
+</script>
+</body></html>

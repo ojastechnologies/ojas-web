@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Rang Bhitra: sample interior design website</title>
+<meta name="description" content="A sample interior design website where you paint the wall and furnish the room yourself. Designed by Ojas Technologies. The studio and its prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="interior-design" data-kind="interior designers and architects" data-side="left" defer></script>
+<style>
+:root{--wall:#f2b233;--deep:#6b4300;--tint:#fff4db;--ink:#231a33}
+body{font:400 18px/1.6 'hanken',system-ui,sans-serif;color:var(--ink);background:var(--tint);transition:background .9s}
+h1,h2,h3,.sy{font-family:'syne',system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.98}
+.room{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--wall);transition:background .9s}
+.room>svg{position:absolute;inset:0;width:100%;height:100%}.it{transition:transform .8s cubic-bezier(.2,1.2,.3,1),opacity .4s}.it.no{opacity:0;transform:translateY(-70px)}
+header{position:relative;z-index:3;display:flex;gap:26px;align-items:center;padding:24px clamp(18px,3.4vw,52px)}.logo{font:700 25px 'syne',sans-serif;text-decoration:none;letter-spacing:-.03em}header nav{margin-left:auto;display:flex;gap:26px}header nav a{text-decoration:none;font-weight:600}
+.room h1{position:relative;z-index:2;padding:clamp(4px,2svh,24px) clamp(18px,3.4vw,52px);font-size:clamp(50px,7.6vw,128px);max-width:10ch;color:var(--deep);transition:color .9s}
+.sw{position:absolute;z-index:4;right:clamp(14px,3.4vw,52px);top:92px;display:grid;gap:8px}.sw button{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:46px;font-weight:600;color:var(--deep);transition:color .9s}.sw i{width:46px;height:46px;border-radius:50% 50% 50% 12px;background:var(--c);border:3px solid #fff;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.sw [aria-pressed=true] i{transform:scale(1.22) rotate(-14deg)}.sw span{opacity:0;transition:opacity .3s}.sw button:hover span,.sw [aria-pressed=true] span,.sw button:focus-visible span{opacity:1}
+.bill{position:absolute;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;border-radius:24px;padding:12px 12px 12px 22px;display:flex;align-items:center;gap:20px;width:max-content;max-width:calc(100% - 24px)}.bill ul{display:flex;gap:6px;flex-wrap:wrap}.bill li button{min-height:46px;padding:0 15px;border-radius:14px;background:#f1eef6;font-weight:600;transition:.3s}.bill li button[aria-pressed=true]{background:var(--ink);color:#fff}.bill strong{font:700 27px 'syne',sans-serif;letter-spacing:-.04em;white-space:nowrap;min-width:150px}
+.w{max-width:1320px;margin:auto;padding:clamp(70px,9vw,140px) clamp(18px,3.4vw,52px)}.w h2{font-size:clamp(44px,6.4vw,104px)}
+/* drawing to built */
+.cmp{position:relative;margin-top:44px;border-radius:30px;overflow:hidden;aspect-ratio:16/8.6;touch-action:pan-y;background:#fff}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:5px;margin-left:-2px;background:#fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}.cmp b{position:absolute;z-index:2;left:var(--x);top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:25px}.cmp:focus-within b{outline:4px solid var(--ink)}
+.rooms{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.rooms button{min-height:50px;padding:0 22px;border-radius:99px;font-weight:600;background:#fff}.rooms button[aria-pressed=true]{background:var(--ink);color:#fff}
+.how{background:var(--ink);color:#fff}.how ol{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;align-items:end}.how li{padding:22px 20px 26px;color:var(--ink);background:var(--c);min-height:var(--h)}.how li b{font:700 30px/1 'syne',sans-serif;display:block;margin-bottom:10px;letter-spacing:-.03em}
+.say{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,90px);align-items:center}.say p{font-size:21px;margin:20px 0}.say label{display:block;font-weight:600;margin-top:16px}.say input[type=range]{width:100%;height:44px;accent-color:var(--ink)}.say .sy{font-size:clamp(38px,5vw,76px)}
+footer{background:var(--wall);color:var(--deep);transition:.9s}footer .w{padding-block:52px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between;font-weight:600}
+@media(max-width:900px){header nav{display:none}.room>svg{inset:auto;left:-42%;width:200%;max-width:none;height:auto;bottom:120px}.room::before{content:"";position:absolute;left:0;right:0;bottom:0;height:122px;background:#c98f5d}.sw{top:196px;left:18px;right:18px;display:flex;justify-content:space-between}.sw span{display:none}.sw i{width:42px;height:42px}.bill{flex-direction:column;align-items:stretch;padding:14px;bottom:14px;gap:10px;width:calc(100% - 24px)}.bill ul{justify-content:space-between}.bill li button{padding:0 11px;font-size:16px}.bill strong{text-align:right}.cmp{aspect-ratio:4/4.4}.how ol{grid-template-columns:1fr 1fr}.how li{min-height:190px}.say{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#built">Skip to our work</a>
+<section class="room" id="top"><svg id="room" viewBox="0 0 1600 900" style="z-index:1" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A drawing of a living room">
+<g transform="translate(130)" fill="#fff" opacity=".28"><path d="M770 200l210 0 250 490H1010z"/></g><path d="M0 690h1600v210H0z" fill="#c98f5d"/><path d="M0 690h1600v14H0z" fill="#fff"/><g stroke="#b67b49" stroke-width="3"><path d="M0 760h1600M0 830h1600M260 704v56M700 704v56M1180 704v56M420 760v70M980 760v70M1400 760v70"/></g>
+<g transform="translate(130)"><rect x="700" y="130" width="270" height="330" rx="135 " fill="#fff"/><path d="M718 325V265a117 117 0 01234 0v177H718z" fill="#bfe6f7"/><path d="M718 442v-60l60-50 50 40 60-70 64 66v74z" fill="#7db892"/><path d="M835 148v294M718 320h234" stroke="#fff" stroke-width="10"/></g>
+<g class="it" data-it="art"><g transform="translate(306 140) scale(.82)"><rect x="420" y="250" width="170" height="210" fill="#fff"/><path d="M436 266h138v178H436z" fill="#2f4fd8"/><circle cx="505" cy="330" r="38" fill="#ffd23f"/><path d="M436 444l60-80 36 42 42-54v92z" fill="#ff6b57"/></g></g>
+<g class="it" data-it="rug"><ellipse cx="800" cy="800" rx="520" ry="62" fill="#e8543f"/><ellipse cx="800" cy="800" rx="440" ry="48" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="26 16"/><ellipse cx="800" cy="800" rx="340" ry="34" fill="#ffb8a6"/></g>
+<g class="it" data-it="lamp"><path d="M1180 420v340" stroke="#231a33" stroke-width="9"/><path d="M1130 768h100" stroke="#231a33" stroke-width="13" stroke-linecap="round"/><path d="M1120 430l34-112h52l34 112z" fill="#fff3c2"/><path d="M1120 430h120l130 270H990z" fill="#fff6cf" opacity=".34"/></g>
+<g class="it" data-it="sofa"><rect x="480" y="540" width="560" height="160" rx="46" fill="#2b5d54"/><rect x="440" y="600" width="110" height="150" rx="40" fill="#234d46"/><rect x="970" y="600" width="110" height="150" rx="40" fill="#234d46"/><rect x="540" y="640" width="440" height="84" rx="26" fill="#37776b"/><path d="M500 750v34M1020 750v34" stroke="#231a33" stroke-width="13" stroke-linecap="round"/><rect x="570" y="566" width="104" height="96" rx="20" fill="#ffd23f" transform="rotate(-9 620 614)"/><rect x="850" y="566" width="104" height="96" rx="20" fill="#ffb8d2" transform="rotate(8 900 614)"/></g>
+<g class="it" data-it="plant"><path d="M312 640q-90-60-92-180 84 34 100 150zM324 640q-20-150 60-230 40 120-34 230zM334 640q30-90 124-110-20 90-108 124z" fill="#2f8f5b"/><path d="M262 636h130l-18 130h-94z" fill="#e2703a"/></g></svg>
+<header><a class="logo" href="#top" data-brand>Rang Bhitra</a><nav aria-label="Main"><a href="#built">Drawn and built</a><a href="#how">How it goes</a><a href="#cost">Cost</a></nav></header><h1>Go on, paint the wall.</h1>
+<div class="sw" id="sw" role="group" aria-label="Wall colour"></div><div class="bill"><ul id="its"></ul><strong id="tot" aria-live="polite"></strong></div></section>
+<main>
+<section class="w" id="built"><h2>First we draw it. Then it’s real.</h2><div class="cmp" id="cmp" style="--x:50%"><img id="real" src="/website-demos/kit/photos/int-living.webp" alt="The finished room" loading="lazy" width="1120" height="836"><img id="sk" class="top" src="/website-demos/kit/photos/int-living-sketch.webp" alt="The drawing of the same room" loading="lazy" width="1120" height="836"><b aria-hidden="true">↔</b><input type="range" min="0" max="100" value="50" id="cx" aria-label="Slide between the drawing and the finished room"></div><div class="rooms" id="rooms" role="group" aria-label="Choose a room"></div></section>
+<section class="how" id="how"><div class="w"><h2>Four visits, one new room</h2><ol><li style="--c:#ffd23f;--h:210px"><b>We listen</b>Tea at your home. We measure everything, even the cat’s corner.</li><li style="--c:#ffb8d2;--h:260px"><b>We draw</b>Three ideas on paper. You may hate two of them.</li><li style="--c:#9fdcc0;--h:310px"><b>You touch</b>Cloth, wood and paint, in your own light at your own window.</li><li style="--c:#a9c4ff;--h:360px"><b>We build</b>Six weeks. We send a photo every evening.</li></ol></div></section>
+<section class="w say" id="cost"><div><h2>What would yours cost?</h2><p>A guess to begin with. The real number comes after the tea.</p></div><div><label>Size of the room <span id="ft"></span><input type="range" id="sz" min="80" max="600" step="10" value="180"></label><p class="sy" id="cc" aria-live="polite"></p></div></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Rang Bhitra</p><p>Sanepa, Lalitpur</p><p><a href="mailto:x">hello@example.com</a></p></div></footer>
+<script type="module">
+const {$,$$,rs}=kit,P="/website-demos/kit/photos/int-";
+const C=[["Turmeric","#f2b233","#5a3700","#fff4db"],["Rose","#f7a6b8","#6e1230","#ffeef2"],["Sky","#8fcdf0","#0b3a5c","#e9f6fd"],["Mint","#9fdcbd","#0d4630","#eaf8f1"],["Brick","#e8794f","#3d1303","#ffeee7"],["Lilac","#c4b1f5","#33186e","#f3eeff"]];
+const I=[["sofa","Sofa",68000,1],["lamp","Lamp",9500,1],["rug","Rug",24000,1],["plant","Plant",1800,1],["art","Picture",6000,0]];let c=0;
+const wall=()=>{const s=document.documentElement.style;s.setProperty("--wall",C[c][1]);s.setProperty("--deep",C[c][2]);s.setProperty("--tint",C[c][3]);$$("#sw button").forEach((b,i)=>b.setAttribute("aria-pressed",i==c))};
+$("#sw").innerHTML=C.map((x,i)=>`<button data-c="${i}"><span>${x[0]}</span><i style="--c:${x[1]}"></i></button>`).join("");$$("#sw button").forEach(b=>b.setAttribute("aria-label",b.textContent));wall();$("#sw").onclick=e=>{const b=e.target.closest("button");if(b){c=+b.dataset.c;wall()}};
+$("#its").innerHTML=I.map((x,i)=>`<li><button data-i="${i}">${x[1]}</button></li>`).join("");const items=()=>{I.forEach((x,i)=>{$(`[data-it="${x[0]}"]`).classList.toggle("no",!x[3]);$(`[data-i="${i}"]`).setAttribute("aria-pressed",!!x[3])});$("#tot").textContent=rs(I.reduce((a,x)=>a+x[2]*x[3],14000))};items();$("#its").onclick=e=>{const b=e.target.closest("button");if(b){I[b.dataset.i][3]^=1;items()}};
+$("#cx").oninput=e=>$("#cmp").style.setProperty("--x",e.target.value+"%");
+const R=[["living","Living room"],["kitchen","Kitchen"],["bed","Bedroom"]];$("#rooms").innerHTML=R.map((r,i)=>`<button data-r2="${r[0]}" aria-pressed="${!i}">${r[1]}</button>`).join("");$("#rooms").onclick=e=>{const b=e.target.closest("button");if(b){$$("#rooms button").forEach(x=>x.setAttribute("aria-pressed",x==b));$("#real").src=P+b.dataset.r2+".webp";$("#sk").src=P+b.dataset.r2+"-sketch.webp"}};
+const cost=()=>{const s=+$("#sz").value;$("#ft").textContent=`, ${s} square feet`;$("#cc").textContent=`${rs(s*1400)} to ${rs(s*2300)}`};$("#sz").oninput=cost;cost();
+</script>
+</body></html>

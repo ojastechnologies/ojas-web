@@ -85,7 +85,7 @@ export const Navbar = () => {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`px-3 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`px-2 xl:px-3 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors whitespace-nowrap ${
                     active
                       ? "text-apricot-600 bg-peach"
                       : "text-ink-500 hover:text-apricot-600 hover:bg-peach/60"

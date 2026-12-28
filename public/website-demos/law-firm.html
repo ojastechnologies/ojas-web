@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Nyaya Kunj: sample law firm website</title>
+<meta name="description" content="A sample law firm website that begins with your question and answers it in plain words. Designed by Ojas Technologies. The firm, people and fees are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="law-firm" data-kind="law firms and advisers"  defer></script>
+<style>
+:root{--g:#0b4a3a;--hl:#fff06b;--ink:#10231d;--pale:#e6f3ee}
+body{font:400 20px/1.62 'newsreader',Georgia,serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.02}.u{font-family:'libre-franklin',system-ui,sans-serif}
+header{display:flex;align-items:center;gap:28px;padding:22px clamp(18px,3.6vw,56px);font:600 17px 'libre-franklin',sans-serif}.logo{font:500 27px 'newsreader',serif;letter-spacing:-.03em;text-decoration:none}header nav{margin-left:auto;display:flex;gap:26px}header nav a{text-decoration:none}
+mark{color:inherit;background:linear-gradient(100deg,transparent .6%,var(--hl) 2.5%,var(--hl) 97%,transparent 99%) no-repeat 0 60%/0 82%;transition:background-size .9s cubic-bezier(.4,0,.2,1);transition-delay:var(--d,.25s);padding:0 .12em;margin:0 -.12em}.on mark{background-size:100% 82%}
+/* the index of questions, and the page that answers */
+.desk{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:start}
+.idx{padding:clamp(8px,2vw,28px) clamp(18px,3vw,50px) 70px clamp(18px,3.6vw,56px)}.idx h1{font-size:clamp(46px,7.4vw,118px);margin-bottom:26px}
+.idx button{display:block;width:100%;text-align:left;font-size:clamp(23px,2.35vw,36px);line-height:1.16;letter-spacing:-.02em;padding:15px 0;border-top:1px solid #b8cfc6;transition:padding .4s cubic-bezier(.2,.8,.2,1),color .3s}.idx button:hover{padding-left:12px}.idx [aria-expanded=true]{color:var(--g);padding-left:22px;position:relative}.idx [aria-expanded=true]::before{content:"";position:absolute;left:0;top:16px;bottom:14px;width:7px;background:var(--hl);border-radius:4px}
+.page{position:sticky;top:0;min-height:100svh;background:var(--g);color:#fff;padding:clamp(28px,4vw,64px);display:flex;align-items:center}
+.sheet{background:#fff;color:var(--ink);padding:clamp(24px,3.2vw,50px);width:100%;border-radius:3px;position:relative;animation:sh .6s cubic-bezier(.2,.8,.2,1)}@keyframes sh{from{opacity:0;transform:translateY(26px) rotate(.8deg)}}
+.sheet h2{font-size:clamp(29px,2.8vw,44px);margin-bottom:18px}.sheet .st{margin:20px 0 0;counter-reset:s}.sheet .st li{counter-increment:s;padding:10px 0 10px 40px;position:relative;line-height:1.42}.sheet .st li::before{content:counter(s);position:absolute;left:0;top:8px;font-size:28px;line-height:1.2;color:var(--g)}
+.sheet dl{display:grid;grid-template-columns:repeat(2,auto);gap:4px 34px;justify-content:start;margin-top:22px;padding-top:18px;border-top:1px solid #b8cfc6;font:500 16px/1.4 'libre-franklin',sans-serif}.sheet dd{font-weight:700;font-size:19px}.sheet div.f{grid-column:auto}
+.w{max-width:1280px;margin:auto;padding:clamp(76px,10vw,150px) clamp(18px,3.6vw,56px)}
+.plain{background:var(--pale)}.plain h2,.who h2,.fee h2{font-size:clamp(44px,6vw,92px)}.plain .t{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:42px;font-size:clamp(20px,1.8vw,25px)}.plain .t>p:first-child{color:#48625a}
+.plain button{border-bottom:3px solid var(--g);font-weight:500}
+.plain button.op{background:var(--hl);border-color:transparent;border-radius:3px}
+.who{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(20px,3.5vw,54px);align-items:end}.who img{width:100%;aspect-ratio:3/3.9;object-fit:cover}.who h3{font-size:29px;margin-top:16px}.who p{font-size:19px;line-height:1.45}
+.fee{background:var(--hl)}.fee table{width:100%;border-collapse:collapse;margin-top:38px;font-size:clamp(20px,1.8vw,25px)}.fee td,.fee th{text-align:left;font-weight:400;padding:17px 14px 17px 0;border-top:1.5px solid var(--ink)}.fee td:last-child{text-align:right;font-weight:600}
+footer{background:var(--g);color:#fff}footer .w{padding-block:54px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between}
+@media(max-width:900px){header nav{display:none}.desk{display:block}.idx{padding-bottom:0}.page{display:none}.in{background:var(--g);margin:0 -18px;padding:16px}.plain .t,.who{grid-template-columns:1fr}.who img{aspect-ratio:4/3.6;object-position:50% 12%}.who>div:first-child{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#q">Skip to the questions</a>
+<header><a class="logo" href="#top" data-brand>Nyaya Kunj</a><nav aria-label="Main"><a href="#plain">Plain words</a><a href="#who">Who we are</a><a href="#fee">Fees</a></nav></header>
+<main>
+<section class="desk" id="top"><div class="idx"><h1>What happened?</h1><div id="q"></div></div><div class="page" id="page" aria-live="polite"></div></section>
+<section class="plain" id="plain"><div class="w"><h2>We translate.</h2><div class="t"><p id="hard"></p><p id="easy" aria-live="polite"></p></div></div></section>
+<section class="w who" id="who"><div><h2>Two people, one phone</h2><p style="margin-top:20px">When you ring, one of us answers. There is no assistant and no music.</p></div><figure data-r><img src="/website-demos/kit/photos/law-1.webp" alt="" loading="lazy" width="720" height="964"><h3>Sarita Sample</h3><p>Family, land and wills. Asks the question you were avoiding.</p></figure><figure data-r style="--d:.12s"><img src="/website-demos/kit/photos/law-2.webp" alt="" loading="lazy" width="720" height="964"><h3>Prakash Sample</h3><p>Work, business and contracts. Reads the small print for fun.</p></figure></section>
+<section class="fee" id="fee"><div class="w"><h2>Fees, before you ask</h2><table><tbody><tr><th scope="row">First talk, thirty minutes</th><td>Free</td></tr><tr><th scope="row">A letter to the other side</th><td>Rs 5,000</td></tr><tr><th scope="row">Checking a contract, up to ten pages</th><td>Rs 8,000</td></tr><tr><th scope="row">Starting a company, everything</th><td>Rs 35,000</td></tr><tr><th scope="row">Going to court</th><td>A fixed price, agreed first</td></tr></tbody></table></div></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Nyaya Kunj</p><p>Anamnagar, Kathmandu</p><p><a href="tel:0">01-0000000</a></p></div></footer>
+<script type="module">
+const {$,$$,say}=kit;
+const A=[["My landlord wants me out","You have time. <mark>Nobody can put you on the street today.</mark> A landlord must tell you in writing and give you time to find another home.",["Do not sign anything new.","Find your agreement and rent receipts.","We write one letter. Most cases end there."],"2 to 4 weeks","Rs 5,000"],["We want to divorce","If you both agree, <mark style='--d:.4s'>it can be quiet and quite quick.</mark> If you don’t, we first try to sit everybody down at one table.",["Talk to us alone first, not together.","List the home, the savings and the loans.","We write it all on two pages you can read."],"3 months to a year","Fixed, agreed first"],["My company hasn’t paid me","Work that is done must be paid. <mark>Keep the messages, even the short ones.</mark> They count.",["Write down the months and the amounts.","We send a letter with a date on it.","If the date passes, the labour office is next."],"3 to 8 weeks","Rs 5,000"],["My brother sold our land","Family land usually <mark>needs more than one signature.</mark> We go and look at the papers before anyone shouts.",["Bring any land paper, however old.","We check the record at the land office.","If it was wrong, we ask the court to stop it."],"Check: 1 week","Rs 8,000"],["I am starting a company","Good. It is mostly forms, and <mark>we have done these forms many times.</mark>",["Choose three names, in case two are taken.","Bring citizenship papers and photos.","We register it and explain the tax days."],"7 to 15 days","Rs 35,000"],["I want to write a will","It takes an hour, and it is <mark>the kindest paper you will ever sign.</mark>",["List what you have.","List who you love. They may not match.","Two people watch you sign."],"1 week","Rs 10,000"]];
+let k=0;const sheet=a=>`<article class="sheet"><h2>${a[0]}</h2><p>${a[1]}</p><ol class="st">${a[2].map(s=>`<li>${s}</li>`).join("")}</ol><dl><div><dt>How long</dt><dd>${a[3]}</dd></div><div><dt>What it costs</dt><dd>${a[4]}</dd></div></dl></article>`;
+const small=matchMedia("(max-width:900px)");const draw=()=>{$("#q").innerHTML=A.map((a,i)=>`<button data-q="${i}" aria-expanded="${i==k}">${a[0]}</button>${small.matches&&i==k?`<div class="in">${sheet(a)}</div>`:""}`).join("");$("#page").innerHTML=k<0?"":sheet(A[k]);setTimeout(()=>$$(".sheet").forEach(s=>s.classList.add("on")),60)};draw();small.onchange=()=>{if(k<0)k=0;draw()};
+$("#q").onclick=e=>{const b=e.target.closest("[data-q]");if(b){const i=+b.dataset.q;k=small.matches&&i==k?-1:i;draw();$(`[data-q="${i}"]`).focus({preventScroll:true});if(small.matches&&k>=0)$(`[data-q="${i}"]`).scrollIntoView({block:"start",behavior:"smooth"})}};
+const Z=["The Lessee shall ",["indemnify and hold harmless","pay for any trouble caused to"]," the Lessor, and this agreement may be terminated ",["forthwith","that same day"]," by either party ",["notwithstanding","even if there is"]," any prior arrangement, ",["save where","unless"]," rent is held ",["in escrow","by a third person both sides trust"],"."];const opn=new Set([1]);
+const tr=()=>{$("#hard").innerHTML="“"+Z.map((z,i)=>typeof z=="string"?z:`<button data-z="${i}" class="${opn.has(i)?"op":""}" aria-pressed="${opn.has(i)}">${opn.has(i)?z[1]:z[0]}</button>`).join("")+"”";const l=5-opn.size;$("#easy").textContent=l?`This is from a real kind of rent paper. Press the underlined words and we will say them the way you would. ${l} left.`:"There. It says you pay for damage, either of you can end it the same day, and money held by a trusted third person is safe. It always could have said that."};tr();
+$("#hard").onclick=e=>{const b=e.target.closest("[data-z]");if(b){const i=+b.dataset.z;opn.has(i)?opn.delete(i):opn.add(i);tr();$(`[data-z="${i}"]`).focus()}};
+</script>
+</body></html>

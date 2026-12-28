@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Padhai Naksa: sample education consultancy website</title>
+<meta name="description" content="A sample study abroad consultancy website that builds a student’s plan on a board of notes. Designed by Ojas Technologies. The company and its figures are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="education-consultancy" data-kind="education consultancies" data-side="left" defer></script>
+<style>
+:root{--v:#5a35f0;--y:#ffe14d;--ink:#1d1640;--p:#ffc2dd;--m:#b6f2d3;--s:#c5ddff}
+body{font:400 18px/1.6 'bricolage',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.98}.hand{font-family:'kalam',cursive;letter-spacing:0}
+header{display:flex;align-items:center;gap:26px;padding:18px clamp(18px,3vw,44px)}.logo{font-weight:800;font-size:25px;letter-spacing:-.04em;text-decoration:none}header nav{margin-left:auto;display:flex;gap:24px;align-items:center}header nav a{text-decoration:none;font-weight:600}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:13px;background:var(--v);color:#fff!important;font-weight:700}
+/* questions on the left, the board on the right */
+.plan{display:grid;grid-template-columns:minmax(320px,31%) 1fr;gap:0;min-height:calc(100svh - 86px)}
+.qs{padding:12px clamp(18px,2.4vw,40px) 34px clamp(18px,3vw,44px)}.qs h1{font-size:clamp(38px,min(3.7vw,7svh),64px);margin-bottom:20px}
+.qs fieldset+fieldset{margin-top:14px}.qs legend{font-weight:700;margin-bottom:8px}.op{display:flex;flex-wrap:wrap;gap:7px}.op button{min-height:46px;padding:0 15px;border-radius:12px;background:#efeaff;font-weight:600;transition:.25s}.op button:hover{background:#ddd3ff}.op button[aria-pressed=true]{background:var(--v);color:#fff}
+.board{background:var(--v);border-radius:34px 0 0 0;padding:clamp(20px,2.6vw,40px);position:relative;color:#fff;overflow:hidden}
+.board>p{font-size:clamp(20px,1.9vw,27px);font-weight:600;line-height:1.25;max-width:32ch;min-height:2.5em}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px;margin-top:26px}
+.n{position:relative;color:var(--ink);background:var(--c);padding:26px 16px 18px;min-height:172px;transform:rotate(var(--t));animation:pin .6s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:var(--w);box-shadow:0 10px 18px rgba(24,8,90,.28);border-radius:2px 2px 26px 2px;transition:transform .35s}
+@keyframes pin{from{opacity:0;transform:translateY(-46px) rotate(calc(var(--t)*-3))}}
+.n:hover{transform:rotate(0) translateY(-5px);z-index:2}.n::before{content:"";position:absolute;left:50%;top:8px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#ff4b3e}
+.n b{font:700 22px/1.15 'kalam',cursive;display:block}.n span{font:400 17px/1.35 'kalam',cursive;display:block;margin-top:6px}.n i{font-style:normal;font-weight:700;font-size:15px}
+.n.done{opacity:.96}.n.done b{text-decoration:line-through;text-decoration-thickness:2px}.n button{margin-top:8px;min-height:32px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.cost{margin-top:30px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}.cost b{font-size:clamp(24px,2.3vw,34px);letter-spacing:-.03em;line-height:1.1}.cost a{background:var(--y);color:var(--ink)!important;text-decoration:none}
+.w{max-width:1280px;margin:auto;padding:clamp(70px,9vw,130px) clamp(18px,3vw,44px)}.w h2{font-size:clamp(42px,5.6vw,86px)}
+.no{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}.no ul{font-size:clamp(21px,2vw,27px);line-height:1.35}.no li{padding:20px 0;border-top:2px solid var(--ink)}.no img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border-radius:34px 34px 34px 200px}
+.cls{background:var(--y)}.cls table{width:100%;border-collapse:collapse;margin-top:34px;font-size:20px}.cls th{font-weight:700;text-align:left}.cls th,.cls td{padding:16px 12px 16px 0;border-top:2px solid var(--ink);vertical-align:top}
+footer{background:var(--ink);color:#fff}footer .w{padding-block:54px;display:flex;flex-wrap:wrap;gap:24px 70px;justify-content:space-between}
+@media(max-width:1180px){.notes{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.qs h1{font-size:44px}header nav a:not(.btn){display:none}.plan{grid-template-columns:1fr}.board{border-radius:34px 34px 0 0}.notes{grid-template-columns:1fr 1fr;gap:18px 12px}.n{padding:26px 12px 14px;min-height:150px}.n b{font-size:19px}.n span{font-size:16px}.no{grid-template-columns:1fr}.cls td,.cls th{font-size:17px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#board">Skip to the plan</a>
+<header><a class="logo" href="#top" data-brand>Padhai Naksa</a><nav aria-label="Main"><a href="#honest">What we can’t do</a><a href="#cls">Free classes</a><a class="btn" href="#cls">Come and talk</a></nav></header>
+<main>
+<section class="plan" id="top"><div class="qs"><h1>Answer four things. See your whole plan.</h1><div id="qs"></div></div><div class="board" id="board"><p id="sum" aria-live="polite"></p><div class="notes" id="notes"></div><div class="cost"><b id="cost"></b><a class="btn" href="#cls">Talk about this plan</a></div></div></section>
+<section class="w no" id="honest"><div><h2>What we can’t do</h2><ul style="margin-top:34px"><li>We can’t promise a visa. Nobody can.</li><li>We can’t write your essay. We will read it five times.</li><li>We don’t take money from you before a college says yes.</li><li>If you should wait a year, we will say so.</li></ul></div><img data-r src="/website-demos/kit/photos/counsellor.webp" alt="A counsellor talking with a student" loading="lazy" width="1120" height="836"></section>
+<section class="cls" id="cls"><div class="w"><h2>Free classes this month</h2><table><thead class="sr"><tr><th>Class</th><th>When</th><th>Places</th></tr></thead><tbody><tr><th>English test, writing</th><td>Sunday to Friday, 7 am</td><td>6 places</td></tr><tr><th>English test, speaking</th><td>Saturday, 11 am</td><td>10 places</td></tr><tr><th>Japanese, first words</th><td>Sunday to Friday, 5 pm</td><td>4 places</td></tr><tr><th>Parents’ evening: money and safety</th><td>Last Friday, 5:30 pm</td><td>30 chairs, and tea</td></tr></tbody></table></div></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Padhai Naksa</p><p>Putalisadak, Kathmandu</p><p><a href="tel:0">01-0000000</a></p></div></footer>
+<script type="module">
+const {$,$$,say}=kit;
+const Q=[["Where?","c",["Australia","Japan","United Kingdom","Canada"]],["To study what?","s",["IT","Nursing","Business","Cooking"]],["When do you want to start?","m",[]],["Have you taken a language test?","t",["Not yet","Yes, done"]]];
+const now=new Date(),M=i=>new Date(now.getFullYear(),now.getMonth()+i,1),mn=d=>d.toLocaleDateString("en-GB",{month:"long",year:"numeric"}),off=[7,10,14];Q[2][2]=off.map(o=>mn(M(o)));
+const a={c:0,s:0,m:1,t:0},done=new Set();const lakh=[[26,"English"],[15,"Japanese"],[24,"English"],[28,"English"]],col=["#ffe14d","#b6f2d3","#ffc2dd","#c5ddff"],tilt=[-2.2,1.4,-1,2.4,1.8,-1.6,1,-2];
+const draw=()=>{$("#qs").innerHTML=Q.map(q=>`<fieldset><legend>${q[0]}</legend><div class="op">${q[2].map((o,i)=>`<button data-q="${q[1]}" data-i="${i}" aria-pressed="${a[q[1]]==i}">${o}</button>`).join("")}</div></fieldset>`).join("");board()};
+const board=()=>{const o=off[a.m],c=Q[0][2][a.c],s=Q[1][2][a.s],[l,lang]=lakh[a.c],at=f=>mn(M(Math.max(0,Math.round(o*f))));
+const N=[a.t?["Language test","You have it. Check that it is less than two years old.",0]:[lang+" test","Book it now. Free class at 7 am.",.06],["Choose three","One dream, one likely, one safe.",.14],["Say why","One page on why "+s+". We read it five times.",.22],["Apply","Three forms, three fees.",.3],["The yes letter","Read it twice. Then dance.",.48],["Money papers","Bank letter, tax papers, parents’ income.",.58],["Visa","Fingerprints, health check, then waiting.",.7],["Pack","A cooker, a warm coat, your grandmother’s pickle.",.94]];
+$("#notes").innerHTML=N.map((n,i)=>`<article class="n ${done.has(i)||(i==0&&a.t)?"done":""}" style="--c:${col[(i*3+(i>3))%4]};--t:${tilt[i]}deg;--w:${i*.05}s"><i>${at(n[2])}</i><b>${n[0]}</b><span>${n[1]}</span>${i==0&&a.t?"":`<button data-n="${i}" aria-label="${n[0]}: ${done.has(i)?"not done yet":"mark as done"}">${done.has(i)?"Not yet":"Done"}</button>`}</article>`).join("");
+$("#sum").textContent=`${s} in ${c=="United Kingdom"?"the "+c:c}, starting ${Q[2][2][a.m]}. You have ${o} months, and that is ${o<8?"tight. Start this week.":o<12?"enough, if you begin now.":"plenty. Take a breath."}`;$("#cost").textContent=`About Rs ${l+(a.s==1?4:a.s==3?-3:0)} lakh for the first year`};
+$("#qs").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;a[b.dataset.q]=+b.dataset.i;done.clear();draw();$(`[data-q="${b.dataset.q}"][data-i="${b.dataset.i}"]`).focus({preventScroll:true})};
+$("#notes").onclick=e=>{const b=e.target.closest("[data-n]");if(b){const i=+b.dataset.n;done.has(i)?done.delete(i):done.add(i);const n=b.closest(".n");n.classList.toggle("done");b.textContent=done.has(i)?"Not yet":"Done"}};draw();
+</script>
+</body></html>

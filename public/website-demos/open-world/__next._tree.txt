@@ -1,0 +1,6 @@
+:HL["/website-demos/_next/static/chunks/0qzah44hkfc3k.css","style"]
+:HL["/website-demos/_next/static/chunks/19kaxurr4hyyf.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"design","t":"d","k":"open-world","s":["about","demands","employers"]},"h":131136,"c":"$Q2"}]]
+0:{"b":"pzduZe_XEXCQJ-l5IOMXx","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}

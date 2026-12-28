@@ -9,6 +9,7 @@ import { Pillars } from "./components/mainLayout/pillars";
 import { TechBar } from "./components/mainLayout/techbar";
 import { Testimonials } from "./components/mainLayout/testimonials";
 import { BlogPreview } from "./components/mainLayout/blog-preview";
+import { WebsiteDesignsPreview } from "./components/mainLayout/website-designs-preview";
 import { Contact } from "./components/mainLayout/contact";
 import { Footer } from "./components/mainLayout/footer";
 
@@ -27,6 +28,7 @@ export default function Home() {
         <TechBar />
         <Testimonials />
         <BlogPreview />
+        <WebsiteDesignsPreview />
         <Contact />
       </main>
       <Footer />
