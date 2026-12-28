@@ -1,6 +1,6 @@
 /**
  * The website designs at /website-designs. One entry makes the card in the list, the design's own page,
- * its sitemap record and its search texts. The sample website itself is a file in public/website-demos,
+ * and its sitemap record. Search titles, texts and questions are in search.ts. The sample website itself is a file in public/website-demos,
  * and its photos are in public/website-designs/<slug> (home, long, phone, a, b, c and share).
  */
 export const DESIGNS_PATH = "/website-designs";
@@ -30,9 +30,6 @@ export interface Design {
     /** The panel behind the photos is mixed from this. */
     colour: string;
     line: string;
-    /** Search result title and text. */
-    title: string;
-    description: string;
     about: string[];
     /** Captions for the photos a, b and c. */
     looks: { title: string; text: string }[];
@@ -50,8 +47,6 @@ export const DESIGNS: Design[] = [
         group: "food-travel",
         colour: "#12635c",
         line: "The menu is one long table seen from above. Scroll, and the plates come to you.",
-        title: "Restaurant Website Design in Nepal",
-        description: "A restaurant website design where the menu is one long table seen from above. Guests order from the plate and pick their own table. Try the live sample.",
         about: [
             "Most restaurant websites hide the food behind a menu file. Here the food is the website. The visitor walks along a table, each plate turns a little as it comes into view, and the price is right next to it.",
             "Pressing Add writes the dish on an order slip. Further down, the guest looks at a plan of the room and chooses the table by the window before anyone else does.",
@@ -72,8 +67,6 @@ export const DESIGNS: Design[] = [
         group: "shops",
         colour: "#2b3f8c",
         line: "Shop from a photo of a room. Press a dot on the throw, and it is in the bag.",
-        title: "E-commerce Website Design in Nepal",
-        description: "An e-commerce website design where people shop from a photo of a real room. Press a dot, see the price, add it to the bag. Try the live online shop sample.",
         about: [
             "People do not buy a basket. They buy how a room looks with the basket in it. So this shop opens with the room, and every object in it has a small dot that tells its name and price.",
             "Below, the same things stand on shelves for anyone who prefers to browse. A small map of the city answers the question every buyer in Nepal asks: when will it arrive?",
@@ -94,8 +87,6 @@ export const DESIGNS: Design[] = [
         group: "food-travel",
         colour: "#2f7fa3",
         line: "One lake, from first light to stars. The guest slides the day and books the room.",
-        title: "Hotel Website Design in Nepal",
-        description: "A hotel website design with a lake that changes from dawn to night as the guest moves a slider. Booking stays on the first screen. Try the live sample.",
         about: [
             "A hotel sells a morning, an evening and the quiet in between. This design lets the guest see all of them: move the sun along its line and the lake turns gold, then pink, then dark with stars.",
             "The booking bar stays on the first screen, with the price already worked out. Each room is shown in the shape of its own window, so people remember which one they liked.",
@@ -116,8 +107,6 @@ export const DESIGNS: Design[] = [
         group: "learning",
         colour: "#f3c21b",
         line: "Ring the bell and see what a child does all day, from the first song to the bus home.",
-        title: "School Website Design in Nepal",
-        description: "A bright school website design. A big clock shows a child's whole day, hopscotch squares explain joining, and parents find the right class by age.",
         about: [
             "Parents want to know one thing: what will my child do there all day? This website answers it first. Ring the bell, and the clock moves to the next lesson with one honest sentence about it.",
             "Joining is drawn as a game of hopscotch with seven squares. A parent picks the child's age and sees the class and what is learned there.",
@@ -138,8 +127,6 @@ export const DESIGNS: Design[] = [
         group: "food-travel",
         colour: "#f2641f",
         line: "Scroll, and a small hiker walks the trek day by day along its real height line.",
-        title: "Trekking and Travel Agency Website Design",
-        description: "A trekking agency website design where a hiker walks each trek along its height line as you scroll. With dates, prices and an honest fitness check.",
         about: [
             "A list of days does not tell anyone how a trek feels. Here the visitor walks it: scrolling moves a hiker along the height line, and each night has its own village, height and hours of walking.",
             "Then come the two questions people are shy to ask. Can I do this? And what does it cost, with everything counted?",
@@ -160,8 +147,6 @@ export const DESIGNS: Design[] = [
         group: "health-beauty",
         colour: "#2c50d6",
         line: "“Where does it hurt?” Point to it, and the right doctor and a free time appear.",
-        title: "Clinic and Hospital Website Design in Nepal",
-        description: "A clinic and hospital website design where patients point to what hurts, see the right doctor and take a number. Test prices are easy to find too.",
         about: [
             "Sick people do not know the name of the department they need. They know where it hurts. So the website begins with a body, and pointing at the knee brings up the bone doctor and the times that are free today.",
             "One press gives the patient a number with the hour and the room. Test prices are listed openly, with a search box that understands “sugar” as well as the medical name.",
@@ -182,8 +167,6 @@ export const DESIGNS: Design[] = [
         group: "homes",
         colour: "#12805f",
         line: "The map comes first. Every home you like becomes a key on your ring.",
-        title: "Real Estate Website Design in Nepal",
-        description: "A real estate website design that starts with a map. Buyers save homes as keys on a ring, compare them and see the monthly cost. Try the live sample.",
         about: [
             "In Nepal people choose the place before the house. So this website is a map with prices on it, and the list beside it follows whatever the visitor filters.",
             "Saving a home hangs its key on a ring in the corner. When there are three keys on the ring, the website offers to show all three in one morning.",
@@ -204,8 +187,6 @@ export const DESIGNS: Design[] = [
         group: "health-beauty",
         colour: "#a5123f",
         line: "Five tall mirrors: hair, skin, wedding, nails, men. Step up to one and book it.",
-        title: "Beauty Salon Website Design in Nepal",
-        description: "A beauty salon website design made of five tall mirrors. Clients pick a mirror, a stylist and a time, and the bill adds itself up. Try the live sample.",
         about: [
             "A salon is a row of mirrors, so the website is one too. The mirror you choose grows wider, and the rest of the page changes to that service with its own price.",
             "Then choose who does it and when. The bill on the right is a paper receipt that adds itself up, so there are no surprises at the counter.",
@@ -227,8 +208,6 @@ export const DESIGNS: Design[] = [
         group: "manpower",
         colour: "#2a6fc4",
         line: "The Earth turns between day and night, and a plane flies through all seven hiring steps.",
-        title: "Manpower Agency Website Design: Open World",
-        description: "A manpower agency website design with a turning Earth, a plane that flies through seven hiring steps, and jobs that open like flights. Four pages to try.",
         about: [
             "The first screen is the Earth as it looks right now, half in sun and half in the dark, with Kathmandu in the middle of the picture. Press Dubai or Tokyo and the route is drawn there.",
             "Further down the visitor flies. A small plane goes from the demand letter to the first day of work, and every stop explains one step in one or two sentences.",
@@ -249,8 +228,6 @@ export const DESIGNS: Design[] = [
         group: "services",
         colour: "#7f86ff",
         line: "No tour, no video. The first thing on the page is the product, and it works.",
-        title: "Startup and SaaS Website Design",
-        description: "A startup and SaaS website design where the first screen is the product itself. Type “sold tea 120” and the shop's accounts write themselves. Try it live.",
         about: [
             "Software websites like to talk about the product. This one hands it over. Type a line the way a shopkeeper would say it, and it becomes an entry in the book, with the day's total next to it.",
             "Everything further down uses the lines the visitor just typed: the evening message, the reminder to a customer who owes money, and the price.",
@@ -271,8 +248,6 @@ export const DESIGNS: Design[] = [
         group: "health-beauty",
         colour: "#b6ea2a",
         line: "Do ten squats right on the page. Then load the bar to see what a year costs.",
-        title: "Gym and Fitness Website Design",
-        description: "A gym website design with a week you filter by the hour you are free, ten squats to do on the page, and prices you load like a barbell. Try it live.",
         about: [
             "The letters are wide and heavy, the green is loud, and the website asks you to move before it asks you to pay. Ten squats, counted out loud on the page.",
             "The timetable starts from the visitor's day. Press 6 am and only the classes at six stay bright. Prices are weights: a longer plan puts more plates on the bar.",
@@ -293,8 +268,6 @@ export const DESIGNS: Design[] = [
         group: "shops",
         colour: "#1c7a43",
         line: "A cloth bag that fills up as you shop. Tomatoes really do land on top of the spinach.",
-        title: "Grocery Delivery Website Design",
-        description: "A grocery delivery website design where a cloth bag fills up as people shop. Choose a delivery hour, add a whole meal at once and send the order.",
         about: [
             "The bag is always in sight. Press a vegetable and it drops in, and the total underneath changes with it. People understand it without reading anything.",
             "The delivery hour is asked first, because it is what decides whether someone orders. And for the evening when nobody knows what to cook, one press adds a whole meal.",
@@ -315,8 +288,6 @@ export const DESIGNS: Design[] = [
         group: "services",
         colour: "#0d5140",
         line: "It asks “What happened?” and answers in plain words, with the fee written down.",
-        title: "Law Firm Website Design in Nepal",
-        description: "A law firm website design that starts with the client's question and answers in plain words, with steps, time and fee. Calm, clear and easy to trust.",
         about: [
             "Nobody arrives at a lawyer's website on a good day. This one does not begin with the firm's history. It begins with six sentences people actually say, such as “My landlord wants me out”.",
             "Pressing one opens a sheet with the most important line marked in yellow, the next three steps, how long it takes and what it costs.",
@@ -337,8 +308,6 @@ export const DESIGNS: Design[] = [
         group: "homes",
         colour: "#e9a821",
         line: "Paint the wall of the first screen, move in a sofa, and watch the price add up.",
-        title: "Interior Design Website Design",
-        description: "An interior design website where visitors paint the wall, furnish the room and see the price. A slider turns a drawing into the finished room.",
         about: [
             "The first screen is a room, and the visitor gets the brush. Six colours of paint change the wall and every heading on the page with it. Sofa, lamp and rug come and go, and the price keeps up.",
             "Then the proof: one slider, with the pencil drawing on the left and the finished room on the right.",
@@ -359,8 +328,6 @@ export const DESIGNS: Design[] = [
         group: "learning",
         colour: "#5a35e8",
         line: "Four answers, and the student's whole year is pinned up on a board of notes.",
-        title: "Education Consultancy Website Design in Nepal",
-        description: "An education consultancy website design that turns four answers into a month-by-month study abroad plan on sticky notes, with the first year's cost.",
         about: [
             "Students leave most consultancy websites with a list of flags. They leave this one with a plan. Country, subject, start and language test: four answers, and eight notes appear with a month on each.",
             "The page also says what the company cannot do, such as promise a visa. Parents read that part twice, and it is why they ring.",
@@ -382,8 +349,6 @@ export const DESIGNS: Design[] = [
         group: "manpower",
         colour: "#f2b705",
         line: "Two tall doors on one bright page: “I need workers” and “I need a job”.",
-        title: "Manpower Agency Website Design: Marigold",
-        description: "A bright manpower website design in marigold yellow. Two photo doors, one for employers and one for workers, and a demand letter that writes itself.",
         about: [
             "Two kinds of people visit a manpower agency, and they want opposite things. This design meets them with two doors as tall as the screen. Each leads to pages written only for them.",
             "The menu stays at the side on a computer, so the photos of people at work get all the room. Yellow is used like the flower is at home: generously, and to say welcome.",
@@ -404,8 +369,6 @@ export const DESIGNS: Design[] = [
         group: "services",
         colour: "#1746e0",
         line: "Slide the amount, and the water runs further down the hill to one more house.",
-        title: "NGO and Charity Website Design in Nepal",
-        description: "An NGO and charity website design where a gift runs down the hill as water and reaches real taps. Shows where every hundred rupees goes. Try it live.",
         about: [
             "“Your support matters” is hard to picture. Here the donor moves a slider, and water runs down the hill. At Rs 2,500 it reaches one home. Slide on, and the next house gets its tap.",
             "Under it, a hundred drops show where a hundred rupees go: how many to pipes, how many to getting there, how many to the office.",
@@ -426,8 +389,6 @@ export const DESIGNS: Design[] = [
         group: "shops",
         colour: "#b5173f",
         line: "The buyer weaves a shawl on the page, then sees the price for three hundred of them.",
-        title: "Handicraft and Export Website Design",
-        description: "A handicraft and export website design where buyers weave their own shawl on a loom, then see price, weeks and boxes for their order. Try it live.",
         about: [
             "A buyer in another country cannot touch the wool. So the website gives them the loom. Pick colours and a pattern, and the shawl is woven thread by thread in front of them.",
             "The same shawl then goes into the order. Slide to three hundred pieces and see the price for each, the total, the weeks and the boxes.",
@@ -448,8 +409,6 @@ export const DESIGNS: Design[] = [
         group: "services",
         colour: "#f58a1f",
         line: "“How long is your tea?” Two, five or fifteen minutes, and the paper lays itself out.",
-        title: "News Portal Website Design in Nepal",
-        description: "A news portal website design that asks how long you have. Two, five or fifteen minutes, and the front page lays itself out to fit. Try the live sample.",
         about: [
             "News websites show everything to everyone. This one asks how long your tea is. Two minutes gives you headlines, five gives you short stories, fifteen gives you a front page like a real paper.",
             "A small ring counts the minutes down as the reader scrolls, so the news has an end. People come back to things that end.",
@@ -471,8 +430,6 @@ export const DESIGNS: Design[] = [
         group: "manpower",
         colour: "#d98a3d",
         line: "An office folder that opens on the screen. Sheets turn, and stamps say what is done.",
-        title: "Manpower Agency Website Design: The Folder",
-        description: "A manpower agency website design that looks like a tidy office folder. Sheets turn, stamps land, and employers watch their demand letter being written.",
         about: [
             "Hiring from abroad is paperwork, and employers fear it. This design puts the whole job into one folder: cover, demand letter, shortlist, visa papers and boarding pass, each on its own sheet.",
             "Every sheet that is finished gets a stamp. The coloured tabs at the edge are the menu, so finding a page feels like finding a paper.",

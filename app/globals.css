@@ -197,3 +197,9 @@ body {
     .design-card { animation: design-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
   }
 }
+
+/* Nepali letters have signs above and below the line, so headings need more room and no tight spacing. */
+:is(h1, h2, h3, h4):lang(ne) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}

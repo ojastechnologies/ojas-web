@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { HiCheck } from "react-icons/hi";
 import { Navbar } from "../../components/navbar";
 import { Footer } from "../../components/mainLayout/footer";
+import { SEARCH, TIERS } from "../search";
 import { DESIGNS, DESIGNS_PATH, demoPath, designPath, getDesign, heading, nextDesigns, photo, sharePhoto } from "../designs";
 import { BrowserFrame, panel } from "../components/browser-frame";
 import { BuildSection } from "../components/build-section";
@@ -23,14 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (!design) return {};
     const url = `${SITE}${designPath(design.slug)}`;
     const image = { url: sharePhoto(design.slug), width: 1200, height: 630, alt: `${heading(design)}: ${design.name}` };
-    const title = `${design.title} | Ojas Technologies`;
+    const search = SEARCH[design.slug];
+    const title = `${search.title} | Ojas`;
     return {
         title: { absolute: title },
-        description: design.description,
-        keywords: design.keywords,
+        description: search.description,
+        keywords: [...design.keywords, ...search.keywords],
         alternates: { canonical: url },
-        openGraph: { title, description: design.description, url, siteName: "Ojas Technologies", type: "website", images: [image] },
-        twitter: { card: "summary_large_image", title, description: design.description, images: [image.url] },
+        openGraph: { title, description: search.description, url, siteName: "Ojas Technologies", type: "website", images: [image] },
+        twitter: { card: "summary_large_image", title, description: search.description, images: [image.url] },
     };
 }
 
@@ -42,6 +44,16 @@ export default async function DesignPage({ params }: Props) {
     if (!design) notFound();
     const url = `${SITE}${designPath(design.slug)}`;
     const title = heading(design);
+    const search = SEARCH[design.slug];
+    const tier = TIERS[search.tier];
+    const kind = `${design.sector.toLowerCase().replace("ngo", "NGO")} website`;
+    const faqs = [
+        ...search.faqs,
+        {
+            q: `What does ${/^[aeiou]|^NGO/.test(kind) ? "an" : "a"} ${kind} cost in Nepal?`,
+            a: `Most cost ${tier.price} and take ${tier.time}. ${search.tier === "shop" ? "The price is higher than for a simple company website because people sign in, add things or pay on it." : "Online payment, sign-ins or a booking system make it a larger job, usually from NPR 4,00,000."} Tell us what you need and we will give you one clear price.`,
+        },
+    ];
     const jsonLd = {
         "@context": "https://schema.org",
         "@graph": [
@@ -49,11 +61,11 @@ export default async function DesignPage({ params }: Props) {
                 "@type": "CreativeWork",
                 "@id": `${url}#design`,
                 name: `${design.name}: ${title}`,
-                description: design.description,
+                description: search.description,
                 url,
                 image: [`${SITE}${photo(design.slug, "home")}`, ...(["a", "b", "c"] as const).map((p) => `${SITE}${photo(design.slug, p)}`)],
                 genre: title,
-                keywords: design.keywords.join(", "),
+                keywords: [...design.keywords, ...search.keywords].join(", "),
                 inLanguage: "en",
                 creator: { "@id": `${SITE}/#organization` },
                 isPartOf: { "@id": `${SITE}${DESIGNS_PATH}#collection` },
@@ -66,6 +78,12 @@ export default async function DesignPage({ params }: Props) {
                 provider: { "@id": `${SITE}/#organization` },
                 areaServed: { "@type": "Country", name: "Nepal" },
                 url,
+                offers: { "@type": "Offer", url, priceSpecification: { "@type": "PriceSpecification", priceCurrency: "NPR", minPrice: tier.min, maxPrice: tier.max } },
+            },
+            {
+                "@type": "FAQPage",
+                "@id": `${url}#faq`,
+                mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
             },
             {
                 "@type": "BreadcrumbList",
@@ -182,6 +200,14 @@ export default async function DesignPage({ params }: Props) {
                                         </li>
                                     ))}
                                 </ul>
+                                <h3 className="mt-10 font-display text-[22px] font-extrabold tracking-[-0.015em]">Pages and features we can build in</h3>
+                                <ul className="mt-4 grid gap-x-10 border-t border-ink-950/10 text-[17px] text-ink-900 sm:grid-cols-2">
+                                    {search.pages.map((p) => (
+                                        <li key={p} className="border-b border-ink-950/10 py-3">
+                                            {p}
+                                        </li>
+                                    ))}
+                                </ul>
                                 <p className="mt-8 max-w-[62ch] text-[16px] leading-relaxed text-ink-700">
                                     {design.name} is a sample. The business, its people and its prices are invented. See{" "}
                                     <Link href="/blog/website-design-company-nepal-cost-seo-guide" className="font-semibold text-apricot-600 underline underline-offset-4">
@@ -190,6 +216,22 @@ export default async function DesignPage({ params }: Props) {
                                     .
                                 </p>
                             </div>
+                        </div>
+                    </section>
+
+                    <section aria-labelledby="questions" className="pt-16 md:pt-24">
+                        <div className="mx-auto grid max-w-[1360px] gap-x-14 gap-y-8 px-5 sm:px-8 lg:grid-cols-[1fr_1.7fr] lg:px-10">
+                            <h2 id="questions" className="bleed-title text-3xl sm:text-[42px]">
+                                Questions about {kind}s
+                            </h2>
+                            <dl className="divide-y divide-ink-950/10 border-y border-ink-950/10">
+                                {faqs.map((f) => (
+                                    <div key={f.q} className="py-6">
+                                        <dt className="font-display text-[20px] font-extrabold leading-snug tracking-[-0.01em]">{f.q}</dt>
+                                        <dd className="mt-2 max-w-[68ch] text-[17px] leading-relaxed text-ink-700">{f.a}</dd>
+                                    </div>
+                                ))}
+                            </dl>
                         </div>
                     </section>
 
