@@ -61,13 +61,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             publishedTime: post.date,
             modifiedTime: post.updated,
             authors: [post.author || "Ojas Technologies"],
-            images: [{ url: "/img/og-ojas.png", width: 1200, height: 630, alt: post.title }],
+            images: [{ url: post.image || "/img/og-ojas.png", width: 1200, height: 630, alt: post.title }],
         },
         twitter: {
             card: "summary_large_image",
             title: `${post.title} | Ojas Technologies`,
             description: post.description,
-            images: ["/img/og-ojas.png"],
+            images: [post.image || "/img/og-ojas.png"],
         },
     };
 }
@@ -89,7 +89,7 @@ function decodeBasicEntities(str: string): string {
 function slugifyHeading(text: string): string {
     return text
         .toLowerCase()
-        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/[^a-z0-9\u0900-\u097f\s-]/g, "")
         .trim()
         .replace(/\s+/g, "-")
         .replace(/-+/g, "-") || "section";
@@ -147,6 +147,7 @@ export default async function BlogPostPage({ params }: Props) {
                 "@id": `https://ojastech.io/blog/${post.slug}#article`,
                 headline: post.title,
                 description: post.description,
+                inLanguage: post.lang || "en",
                 datePublished: post.date,
                 dateModified: post.updated,
                 author: {
@@ -165,7 +166,7 @@ export default async function BlogPostPage({ params }: Props) {
                 },
                 image: {
                     "@type": "ImageObject",
-                    url: "https://ojastech.io/img/og-ojas.png",
+                    url: `https://ojastech.io${post.image || "/img/og-ojas.png"}`,
                 },
                 mainEntityOfPage: {
                     "@type": "WebPage",
@@ -214,11 +215,11 @@ export default async function BlogPostPage({ params }: Props) {
                             ))}
                         </div>
 
-                        <h1 className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-ink-950 tracking-[-0.028em] mb-5 leading-[1.08] max-w-5xl break-words">
+                        <h1 lang={post.lang} className="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-ink-950 tracking-[-0.028em] mb-5 leading-[1.08] max-w-5xl break-words">
                             {post.title}
                         </h1>
 
-                        <p className="text-base sm:text-lg text-ink-500 leading-relaxed max-w-4xl mb-6">
+                        <p lang={post.lang} className="text-base sm:text-lg text-ink-500 leading-relaxed max-w-4xl mb-6">
                             {post.description}
                         </p>
 
@@ -262,7 +263,7 @@ export default async function BlogPostPage({ params }: Props) {
 
                     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px] gap-7 lg:gap-10 items-start">
                         {/* Wide Main Article Surface */}
-                        <article className="min-w-0 bleed-panel p-5 sm:p-9 lg:p-12 xl:p-14">
+                        <article lang={post.lang} className="min-w-0 bleed-panel p-5 sm:p-9 lg:p-12 xl:p-14">
                             <div
                                 className="prose-bleed prose-base sm:prose-lg max-w-none
                                     prose-h2:scroll-mt-28 prose-h2:mt-11 prose-h2:mb-4 prose-h2:text-2xl sm:prose-h2:text-[28px]
@@ -383,7 +384,7 @@ export default async function BlogPostPage({ params }: Props) {
                                                 <span key={tag} className="chip-navy !text-[10px] !px-2.5 !py-0.5">{tag}</span>
                                             ))}
                                         </div>
-                                        <h4 className="font-display text-lg font-extrabold text-ink-950 group-hover:text-apricot-600 transition-colors mb-2.5 leading-snug">
+                                        <h4 lang={rp.lang} className="font-display text-lg font-extrabold text-ink-950 group-hover:text-apricot-600 transition-colors mb-2.5 leading-snug">
                                             {rp.title}
                                         </h4>
                                         <p className="text-sm text-ink-500 line-clamp-2 flex-1 leading-relaxed">{rp.description}</p>

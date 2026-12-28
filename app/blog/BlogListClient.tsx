@@ -134,7 +134,7 @@ export function BlogListClient({ posts }: { posts: PostCard[] }) {
                       </span>
                     ))}
                   </div>
-                  <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-950 tracking-[-0.025em] leading-[1.1] mb-3.5 group-hover:text-apricot-600 transition-colors">
+                  <h2 lang={lead.lang} className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-950 tracking-[-0.025em] leading-[1.1] mb-3.5 group-hover:text-apricot-600 transition-colors">
                     {lead.title}
                   </h2>
                   <p className="text-[15.5px] text-ink-700 leading-relaxed mb-5 max-w-3xl">
@@ -186,7 +186,7 @@ export function BlogListClient({ posts }: { posts: PostCard[] }) {
                   ))}
                 </div>
 
-                <h2 className="font-display text-xl font-extrabold text-ink-950 mb-3 group-hover:text-apricot-600 transition-colors leading-snug tracking-tight">
+                <h2 lang={post.lang} className="font-display text-xl font-extrabold text-ink-950 mb-3 group-hover:text-apricot-600 transition-colors leading-snug tracking-tight">
                   {post.title}
                 </h2>
 

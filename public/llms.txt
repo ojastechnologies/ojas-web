@@ -26,7 +26,7 @@
 
 ## Website Designs You Can Try
 
-Ojas Technologies designs and builds websites for businesses in Nepal. Twenty designs are open to everyone at https://ojastech.io/website-designs, each with a live sample (the businesses in the samples are invented). A visitor can type their own business name and see it on the sample. To ask for a design: WhatsApp or phone +977-9841185541, or contact@ojastech.io.
+Ojas Technologies designs and builds websites for businesses in Nepal. Twenty designs are open to everyone at https://ojastech.io/website-designs, each with a live sample (the businesses in the samples are invented). A visitor can type their own business name and see it on the sample. A company website with several pages usually costs NPR 1,20,000 to 3,50,000 and takes 2 to 4 weeks; an online shop or portal usually costs NPR 4,00,000 to 12,00,000 and takes 5 to 10 weeks. To ask for a design: WhatsApp or phone +977-9841185541, or contact@ojastech.io.
 
 - [Restaurant website design: Pidhi Kitchen](https://ojastech.io/website-designs/restaurant): The menu is one long table seen from above. Scroll, and the plates come to you.
 - [Online shop website design: Kapas & Kath](https://ojastech.io/website-designs/ecommerce): Shop from a photo of a room. Press a dot on the throw, and it is in the bag.
@@ -49,6 +49,10 @@ Ojas Technologies designs and builds websites for businesses in Nepal. Twenty de
 - [News portal website design: Bihani Patra](https://ojastech.io/website-designs/news-portal): “How long is your tea?” Two, five or fifteen minutes, and the paper lays itself out.
 - [Manpower agency website design: The Folder](https://ojastech.io/website-designs/manpower-the-folder): An office folder that opens on the screen. Sheets turn, and stamps say what is done.
 
+Also suits: housing company (/website-designs/real-estate); architect, construction company (/website-designs/interior-design); audit and tax firm, lawyer (/website-designs/law-firm); bakery, bar, café (/website-designs/restaurant); barber shop, beauty parlour, make-up artist, spa (/website-designs/beauty-salon); blog and magazine (/website-designs/news-portal); carpet maker, export company, pashmina seller (/website-designs/handicraft-export); charity, trust or club (/website-designs/ngo); clothing shop, furniture shop (/website-designs/ecommerce); college, montessori (/website-designs/school); dance school, sports club, yoga studio (/website-designs/gym-fitness); dental clinic, diagnostic lab, pharmacy (/website-designs/clinic-hospital); guest house, homestay, resort (/website-designs/hotel); HR company (/website-designs/manpower-the-folder); IT company, mobile app (/website-designs/software-startup); job agency (/website-designs/manpower-marigold); kirana shop, supermarket (/website-designs/grocery-delivery); language class, training centre, visa consultancy (/website-designs/education-consultancy); recruitment agency (/website-designs/manpower-open-world); tour company, travel agency (/website-designs/trekking-agency).
+
+Guides: [Website design ideas for 17 kinds of business](https://ojastech.io/blog/website-design-ideas-examples-nepal), [How to make a website, in Nepali](https://ojastech.io/blog/website-kasari-banaune-nepal), [Website cost in Nepal](https://ojastech.io/blog/website-design-company-nepal-cost-seo-guide).
+
 ## Owned Products & Featured Case Studies
 
 - **easyShram** (https://easyshram.com) — Compliance-first SaaS built and operated by Ojas Technologies for licensed foreign-employment agencies in Nepal (bilingual EN/नेपाली, dual BS/AD calendar).
@@ -64,6 +68,6 @@ Ojas Technologies designs and builds websites for businesses in Nepal. Twenty de
 - Website Designs (20 live samples): https://ojastech.io/website-designs
 - Products, Portfolio & Case Studies: https://ojastech.io/portfolio
 - Software Development, Web Design & IT Outsourcing in Nepal: https://ojastech.io/software-development-nepal
-- Engineering Blog (26 In-Depth Guides): https://ojastech.io/blog
+- Engineering Blog (28 In-Depth Guides): https://ojastech.io/blog
 - About Ojas Technologies: https://ojastech.io/about
 - Contact: https://ojastech.io/contact

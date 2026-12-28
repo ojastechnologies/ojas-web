@@ -28,8 +28,8 @@ export default function Home() {
         <TechBar />
         <Testimonials />
         <BlogPreview />
-        <WebsiteDesignsPreview />
         <Contact />
+        <WebsiteDesignsPreview />
       </main>
       <Footer />
     </div>

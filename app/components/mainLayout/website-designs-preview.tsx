@@ -49,8 +49,9 @@ export function WebsiteDesignsPreview() {
                             </span>
                         ))}
                     </h2>
-                    <Link href="/website-designs" className="btn-navy mt-9 !px-7 !py-4 !text-base">
-                        Try all 20 designs <HiArrowRight aria-hidden className="h-4 w-4" />
+                    <p className="mt-6 max-w-[46ch] text-[18px] leading-relaxed text-ink-700">Twenty website designs are open for you to try. Type your business name and see it on each one.</p>
+                    <Link href="/website-designs" className="btn-navy mt-8 !px-7 !py-4 !text-base">
+                        See all 20 website designs <HiArrowRight aria-hidden className="h-4 w-4" />
                     </Link>
                 </div>
                 <div aria-hidden className="overflow-hidden rounded-2xl border border-ink-950/10 bg-white shadow-[0_34px_70px_-32px_rgba(11,22,44,0.45)]">

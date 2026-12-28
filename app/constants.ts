@@ -65,7 +65,6 @@ export const NAV_ITEMS = [
     { name: "Home", href: "/" },
     { name: "Capabilities", href: "/#ai" },
     { name: "Hire Developers", href: "/hire-developers" },
-    { name: "Website Designs", href: "/website-designs" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Blog", href: "/blog" },
     { name: "About", href: "/about" },

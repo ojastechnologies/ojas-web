@@ -14,6 +14,10 @@ export interface BlogPost {
     author: string;
     tags: string[];
     readingTime: string;
+    /** Share picture, when the article has its own. */
+    image?: string;
+    /** "ne" for an article in Nepali. */
+    lang?: string;
     content: string;
 }
 
@@ -40,6 +44,8 @@ export function getAllPosts(): BlogPost[] {
                 author: data.author || "Ojas Technologies",
                 tags: data.tags || [],
                 readingTime: data.readingTime || `${Math.ceil(content.split(/\s+/).length / 200)} min read`,
+                image: data.image,
+                lang: data.lang,
                 content,
             };
         })
@@ -64,6 +70,8 @@ export function getPostBySlug(slug: string): BlogPost | null {
             author: data.author || "Ojas Technologies",
             tags: data.tags || [],
             readingTime: data.readingTime || `${Math.ceil(content.split(/\s+/).length / 200)} min read`,
+            image: data.image,
+            lang: data.lang,
             content,
         };
     } catch {
