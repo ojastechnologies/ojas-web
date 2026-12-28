@@ -24,6 +24,31 @@
 4. **Website Design & UI/UX Engineering in Nepal**
    - High-converting corporate websites, modern SaaS product interfaces, design systems, and SEO-first Next.js web experiences crafted in Kathmandu, Nepal for global and Nepali brands — optimized for accessibility and Core Web Vitals.
 
+## Website Designs You Can Try
+
+Ojas Technologies designs and builds websites for businesses in Nepal. Twenty designs are open to everyone at https://ojastech.io/website-designs, each with a live sample (the businesses in the samples are invented). A visitor can type their own business name and see it on the sample. To ask for a design: WhatsApp or phone +977-9841185541, or contact@ojastech.io.
+
+- [Restaurant website design: Pidhi Kitchen](https://ojastech.io/website-designs/restaurant): The menu is one long table seen from above. Scroll, and the plates come to you.
+- [Online shop website design: Kapas & Kath](https://ojastech.io/website-designs/ecommerce): Shop from a photo of a room. Press a dot on the throw, and it is in the bag.
+- [Hotel website design: Taal Kinar Lodge](https://ojastech.io/website-designs/hotel): One lake, from first light to stars. The guest slides the day and books the room.
+- [School website design: Kalilo Paila School](https://ojastech.io/website-designs/school): Ring the bell and see what a child does all day, from the first song to the bus home.
+- [Trekking agency website design: Nagbeli Trails](https://ojastech.io/website-designs/trekking-agency): Scroll, and a small hiker walks the trek day by day along its real height line.
+- [Clinic and hospital website design: Sanchai Clinic](https://ojastech.io/website-designs/clinic-hospital): “Where does it hurt?” Point to it, and the right doctor and a free time appear.
+- [Real estate website design: Gharko Saancho](https://ojastech.io/website-designs/real-estate): The map comes first. Every home you like becomes a key on your ring.
+- [Beauty salon website design: Aina Ghar](https://ojastech.io/website-designs/beauty-salon): Five tall mirrors: hair, skin, wedding, nails, men. Step up to one and book it.
+- [Manpower agency website design: Open World](https://ojastech.io/website-designs/manpower-open-world): The Earth turns between day and night, and a plane flies through all seven hiring steps.
+- [Software and startup website design: Dokan Didi](https://ojastech.io/website-designs/software-startup): No tour, no video. The first thing on the page is the product, and it works.
+- [Gym website design: Pasina Club](https://ojastech.io/website-designs/gym-fitness): Do ten squats right on the page. Then load the bar to see what a year costs.
+- [Grocery delivery website design: Jhola Fresh](https://ojastech.io/website-designs/grocery-delivery): A cloth bag that fills up as you shop. Tomatoes really do land on top of the spinach.
+- [Law firm website design: Nyaya Kunj](https://ojastech.io/website-designs/law-firm): It asks “What happened?” and answers in plain words, with the fee written down.
+- [Interior design website design: Rang Bhitra](https://ojastech.io/website-designs/interior-design): Paint the wall of the first screen, move in a sofa, and watch the price add up.
+- [Education consultancy website design: Padhai Naksa](https://ojastech.io/website-designs/education-consultancy): Four answers, and the student's whole year is pinned up on a board of notes.
+- [Manpower agency website design: Marigold](https://ojastech.io/website-designs/manpower-marigold): Two tall doors on one bright page: “I need workers” and “I need a job”.
+- [NGO and charity website design: Thopa Thopa](https://ojastech.io/website-designs/ngo): Slide the amount, and the water runs further down the hill to one more house.
+- [Handicraft export website design: Tantu Works](https://ojastech.io/website-designs/handicraft-export): The buyer weaves a shawl on the page, then sees the price for three hundred of them.
+- [News portal website design: Bihani Patra](https://ojastech.io/website-designs/news-portal): “How long is your tea?” Two, five or fifteen minutes, and the paper lays itself out.
+- [Manpower agency website design: The Folder](https://ojastech.io/website-designs/manpower-the-folder): An office folder that opens on the screen. Sheets turn, and stamps say what is done.
+
 ## Owned Products & Featured Case Studies
 
 - **easyShram** (https://easyshram.com) — Compliance-first SaaS built and operated by Ojas Technologies for licensed foreign-employment agencies in Nepal (bilingual EN/नेपाली, dual BS/AD calendar).
@@ -36,6 +61,7 @@
 
 - Home: https://ojastech.io
 - Hire Dedicated .NET, React, Multi-Platform & AI Developers: https://ojastech.io/hire-developers
+- Website Designs (20 live samples): https://ojastech.io/website-designs
 - Products, Portfolio & Case Studies: https://ojastech.io/portfolio
 - Software Development, Web Design & IT Outsourcing in Nepal: https://ojastech.io/software-development-nepal
 - Engineering Blog (26 In-Depth Guides): https://ojastech.io/blog

@@ -184,3 +184,16 @@ body {
          prose-a:text-navy-900 prose-a:font-semibold prose-a:underline prose-a:decoration-navy-900/30 hover:prose-a:decoration-apricot-500 hover:prose-a:text-apricot-600
          prose-strong:text-ink-950 prose-code:text-navy-900 max-w-none;
 }
+
+/* ─── Website designs (/website-designs) ────────── */
+@keyframes design-scroll { to { transform: translateY(calc(-100% + 240px)); } }
+/* Movement only: a card that starts see-through would be blank to search engines and in printed pages. */
+@keyframes design-in { from { transform: translateY(34px); } }
+/* Pointing at a card scrolls slowly through the whole home page of that sample. */
+.design-long { animation: page-fade 0.4s ease-out, design-scroll 14s 0.7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .design-long { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .design-card { animation: design-in linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}

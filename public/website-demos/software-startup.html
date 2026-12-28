@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Dokan Didi: sample software company website</title>
+<meta name="description" content="A sample website for a software product where the first screen is the product itself, ready to try. Designed by Ojas Technologies. The product, people and prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="software-startup" data-kind="software companies and startups"  defer></script>
+<style>
+:root{--p:#8794ff;--ink:#14143c;--co:#ff6f5e;--mi:#a8f0cf;--ye:#ffe27a}
+body{font:500 18px/1.58 'jakarta',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:800;letter-spacing:-.045em;line-height:1}
+.hero{background:var(--p);padding:0 clamp(14px,3vw,44px) clamp(40px,5vw,70px)}
+header{max-width:1260px;margin:auto;display:flex;align-items:center;gap:26px;height:80px}.logo{font-weight:800;font-size:23px;letter-spacing:-.04em;text-decoration:none}header nav{margin-left:auto;display:flex;gap:26px}header nav a{text-decoration:none;font-weight:700}
+.hero h1{text-align:center;font-size:clamp(42px,min(6.4vw,11svh),96px);max-width:15ch;margin:clamp(6px,2svh,22px) auto clamp(18px,3svh,32px)}
+.line{max-width:860px;margin:auto;display:flex;background:#fff;border-radius:24px;padding:9px;box-shadow:0 18px 44px rgba(20,20,80,.22)}.line input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:clamp(20px,2.3vw,31px);font-weight:700;letter-spacing:-.03em;padding:0 20px;height:66px}.line input::placeholder{color:#6d6f96}.line:focus-within{box-shadow:0 0 0 4px var(--ink)}.line button{border-radius:17px;background:var(--co);color:#2d0600;font-weight:800;padding:0 clamp(18px,2.6vw,34px);font-size:19px}
+.ex{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px auto 26px}.ex button{min-height:44px;padding:0 16px;border-radius:99px;background:#a5afff;font-weight:700;font-size:16px;transition:background .25s}.ex button:hover{background:#fff}
+.app{max-width:1260px;margin:auto;display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.card{background:#fff;border-radius:28px;padding:22px 26px}
+.led{min-height:300px}.led li{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1.5px solid #e6e8ff}.led li:first-child.nw{animation:drop .6s cubic-bezier(.2,1.2,.3,1)}@keyframes drop{from{opacity:0;transform:translateY(-36px)}}.led i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px;background:var(--k)}.led b{font-weight:800;font-size:19px;letter-spacing:-.02em;display:block;line-height:1.25}.led small{font-size:15px;font-weight:600;color:#4b4d78}.led strong{font-size:21px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sum{display:flex;flex-direction:column}.sum .big{font-weight:800;font-size:clamp(46px,5vw,74px);letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}.bars{flex:1;display:flex;align-items:flex-end;gap:9px;min-height:150px;margin-top:20px}.bars div{flex:1;text-align:center;font-weight:700;font-size:15px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bars i{display:block;border-radius:11px;background:#d9ddff;height:var(--h);margin-bottom:7px;transition:height .8s cubic-bezier(.2,1.2,.3,1)}.bars .td i{background:var(--co)}
+.w{max-width:1260px;margin:auto;padding:clamp(76px,9vw,140px) clamp(16px,3vw,44px)}.w h2{font-size:clamp(40px,5.4vw,82px)}
+.eve{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}.eve p.x{font-size:21px;margin-top:20px;max-width:34ch}.ph{background:var(--mi);border-radius:44px;padding:clamp(24px,4vw,56px)}.bub{background:#fff;border-radius:24px 24px 24px 6px;padding:18px 20px;font-size:19px;line-height:1.5;max-width:400px}.bub+.bub{margin-top:12px}.bub.me{margin-left:auto;background:var(--ink);color:#fff;border-radius:24px 24px 6px 24px;width:max-content}
+.owe{background:var(--ye)}.owe .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:end}.tone{display:flex;gap:8px;margin:26px 0 0;flex-wrap:wrap}.tone button{min-height:52px;padding:0 22px;border-radius:99px;background:#fff;font-weight:800}.tone button[aria-pressed=true]{background:var(--ink);color:#fff}.owe blockquote{margin:0;font-weight:800;font-size:clamp(28px,3.3vw,48px);letter-spacing:-.04em;line-height:1.12;min-height:5.7em;display:flex;align-items:flex-end}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:44px;overflow:hidden;margin-top:40px}.pr>*{min-height:430px}.pr img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}.pr div{background:var(--co);color:#2d0600;padding:clamp(26px,4vw,60px);display:flex;flex-direction:column;justify-content:center}.pr .big{font-size:clamp(44px,5.4vw,84px);font-weight:800;letter-spacing:-.06em;line-height:.95}.pr input{accent-color:var(--ink);width:100%;height:46px;margin:12px 0}
+footer{background:var(--ink);color:#fff}footer .w{padding-block:50px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between}
+@media(max-width:860px){header nav{display:none}.app,.eve,.owe .w,.pr{grid-template-columns:1fr}.card{padding:16px 18px;border-radius:24px}.line input{height:56px;padding:0 12px}.pr>*{min-height:320px}.led{min-height:0}.owe blockquote{min-height:6.8em}}
+</style>
+</head>
+<body>
+<a class="skip" href="#in">Skip to trying it</a>
+<section class="hero" id="top"><header><a class="logo" href="#top" data-brand>Dokan Didi</a><nav aria-label="Main"><a href="#eve">Every evening</a><a href="#owe">Money owed</a><a href="#pr">Price</a></nav></header>
+<h1>Type it like you’d say it.</h1><form class="line" id="f"><label class="sr" for="in">What happened in the shop?</label><input id="in" autocomplete="off" placeholder="sold tea 120"><button>Write it</button></form><div class="ex" id="ex"></div>
+<div class="app"><div class="card led"><ul id="led" aria-live="polite"></ul></div><div class="card sum"><p>In the box today</p><p class="big" id="big"></p><div class="bars" id="bars" aria-hidden="true"></div></div></div></section>
+<main>
+<section class="w eve" id="eve"><div><h2>Then she writes to you at eight.</h2><p class="x">One message each evening, in the words you use. This one is about the lines you just typed.</p></div><div class="ph"><p class="bub" id="msg"></p><p class="bub me">Thank you, Didi</p></div></section>
+<section class="owe" id="owe"><div class="w"><div><h2>Asking for money, without the shame</h2><div class="tone" id="tone" role="group" aria-label="How should it sound?"></div></div><blockquote id="ask" aria-live="polite"></blockquote></div></section>
+<section class="w" id="pr"><h2>Free while you’re small</h2><div class="pr"><img src="/website-demos/kit/photos/shop-didi.webp" alt="A smiling shopkeeper with her phone" loading="lazy" width="720" height="960"><div><label for="s">I sell about <b id="sv"></b> a month</label><input id="s" type="range" min="1" max="20" value="3"><p class="big" id="pv" aria-live="polite"></p><p style="margin-top:12px">Every feature is in every price. Take your ledger out as a spreadsheet any day.</p></div></div></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Dokan Didi</p><p>Made for small shops</p><p><a href="mailto:x">didi@example.com</a></p></div></footer>
+<script type="module">
+const {$,$$,rs,calm}=kit;
+const E=["sold tea 120","rice 2400","paid milk man 850","Hari owes 600","2 oil 540"],L=[{n:"Biscuits",a:180,k:"in"},{n:"Electricity",a:640,k:"out"},{n:"Vegetables",a:1260,k:"in"}],W=[62,48,71,55,80,66];
+const esc=s=>s.replace(/[<>&"]/g,"");
+const read=s=>{s=esc(s.trim());const n=[...s.matchAll(/\d[\d,]*/g)];if(!n.length)return null;const last=n.at(-1),a=+last[0].replace(/,/g,"");let t=(s.slice(0,last.index)+s.slice(last.index+last[0].length)).replace(/\b(rs|rupees|for|to|the)\b\.?/gi," ");const k=/\b(owes?|credit|udharo|later)\b/i.test(t)?"owe":/\b(paid|pay|bought|buy|rent|gave)\b/i.test(t)?"out":"in";t=t.replace(/\b(sold|paid|pay|bought|buy|gave|owes?|credit|udharo|later)\b/gi,"").replace(/\s+/g," ").trim()||(k=="in"?"Sale":k=="out"?"Payment":"Someone");return {n:t[0].toUpperCase()+t.slice(1),a:Math.min(a,9999999),k}};
+const K={in:["+","#a8f0cf","Sale"],out:["−","#ffd0ca","Paid out"],owe:["?","#ffe27a","Will pay later"]};
+const draw=nw=>{$("#led").innerHTML=L.slice(-5).reverse().map((l,i)=>`<li class="${nw&&!i?"nw":""}"><i style="--k:${K[l.k][1]}">${K[l.k][0]}</i><span><b>${l.n}</b><small>${K[l.k][2]}</small></span><strong>${l.k=="out"?"−":""}${rs(l.a)}</strong></li>`).join("");const s=k=>L.filter(l=>l.k==k).reduce((a,l)=>a+l.a,0),inn=s("in"),out=s("out"),owe=s("owe"),box=4000+inn-out;$("#big").textContent=rs(box);const mx=Math.max(8000,box);$("#bars").innerHTML=["S","M","T","W","T","F"].map((d,i)=>`<div><i style="--h:${W[i]*(8000/mx)}%"></i>${d}</div>`).join("")+`<div class="td"><i style="--h:${Math.max(4,box/mx*86)}%"></i>Now</div>`;
+const best=L.filter(l=>l.k=="in").sort((a,b)=>b.a-a.a)[0],o=L.filter(l=>l.k=="owe");$("#msg").textContent=`You sold ${rs(inn)} today. ${best.n} did best. ${rs(out)} went out.${o.length?` ${o.map(x=>x.n).join(" and ")} will pay ${rs(owe)} later. Shall I remind them on Friday?`:" Nobody owes you anything. Sleep well."}`;const w=o.at(-1)||{n:"Hari",a:600};who=[w.n,w.a];tone()};
+let who=["Hari",600],tn=0;const TT=[["Gentle",w=>`“Namaste ${w[0]}, hope home is well. Your ${rs(w[1])} is still in my book. No hurry, this week is fine.”`],["Clear",w=>`“${w[0]}, please send ${rs(w[1])} by Friday. Thank you.”`],["Funny",w=>`“${w[0]}, your ${rs(w[1])} is lonely here without its friends. Please send them.”`]];
+const tone=()=>{$("#tone").innerHTML=TT.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==tn}">${t[0]}</button>`).join("");$("#ask").textContent=TT[tn][1](who)};$("#tone").onclick=e=>{const b=e.target.closest("button");if(b){tn=+b.dataset.t;tone();$(`[data-t="${tn}"]`).focus({preventScroll:true})}};
+const add=s=>{const r=read(s);if(!r){$("#in").placeholder="Add a number, like: tea 120";$("#in").value="";return}L.push(r);draw(1);$("#in").value=""};
+$("#f").dataset.own=1;$("#f").onsubmit=e=>{e.preventDefault();add($("#in").value||E[0])};$("#ex").innerHTML=E.map(x=>`<button>${x}</button>`).join("");$("#ex").onclick=e=>{if(e.target.matches("button")){stop=1;add(e.target.textContent)}};
+draw();const pr=()=>{const v=+$("#s").value;$("#sv").textContent=`Rs ${v} lakh`;$("#pv").textContent=v<=1?"Free":rs(v<=5?300:v<=12?600:1000)+" a month"};$("#s").oninput=pr;pr();
+// Shows how it works once: a line types itself, then waits for you.
+let stop=calm||innerWidth<700;$("#in").onfocus=()=>stop=1;const demo="Sita owes 450";let i=0;const ty=()=>{if(stop){if($("#in").value&&demo.startsWith($("#in").value))$("#in").value="";return}$("#in").value=demo.slice(0,++i);i<demo.length?setTimeout(ty,85):setTimeout(()=>{if(!stop)add(demo)},700)};setTimeout(ty,1300);
+</script>
+</body></html>

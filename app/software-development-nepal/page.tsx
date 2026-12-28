@@ -60,7 +60,7 @@ const reasons = [
 
 const services = [
     { title: ".NET (dotnet) & Microsoft Teams", body: "Enterprise APIs, microservices, and web platforms built with .NET 10 (dotnet), ASP.NET Core, C#, Blazor, SignalR, OpenIdDict, and Azure.", href: "/hire-developers", cta: "Hire .NET Teams" },
-    { title: "Website Design & Modern Web Apps", body: "Custom UI/UX website design in Nepal, high-converting corporate & SaaS sites, and SEO-first full-stack web apps built with Next.js, React, and TypeScript.", href: "/portfolio", cta: "View Design & Web Work" },
+    { title: "Website Design & Modern Web Apps", body: "Custom UI/UX website design in Nepal, high-converting corporate & SaaS sites, and SEO-first full-stack web apps built with Next.js, React, and TypeScript.", href: "/website-designs", cta: "Try Our Website Designs" },
     { title: "Multi-Platform Mobile & Desktop Apps", body: "Single-codebase native iOS, Android, Windows, and macOS apps using .NET MAUI alongside cross-platform React Native mobile apps.", href: "/portfolio", cta: "See Multi-Platform Apps" },
     { title: "AI Assistants, RAG & Agentic Workflows", body: "Custom AI assistants, cited enterprise RAG pipelines, and tool-calling agentic workflows powered by Semantic Kernel, LangChain, Azure OpenAI & Claude.", href: "/#rag", cta: "Explore RAG & Agents" },
     { title: "IT Outstaffing & Dedicated Squads", body: "Scale your roadmap with dedicated .NET (dotnet), React, multi-platform mobile, and DevOps engineers embedded directly into your Slack and GitHub.", href: "/hire-developers", cta: "Configure a Squad" },

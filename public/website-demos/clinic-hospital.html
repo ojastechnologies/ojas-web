@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Sanchai Clinic: sample clinic and hospital website</title>
+<meta name="description" content="A sample clinic website where you point to what hurts and book the right doctor. Designed by Ojas Technologies. The clinic, doctors and prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="clinic-hospital" data-kind="clinics and hospitals" data-side="left" defer></script>
+<style>
+:root{--b:#2d50d6;--ink:#131c47;--tint:#edf1ff;--body:#ffd3c6;--hot:#ff6b4e}
+body{font:400 18px/1.6 'onest',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.sos{background:#ffe3dc;text-align:center;padding:10px 16px;font-size:16px}.sos a{font-weight:700}
+header,.w{max-width:1320px;margin:auto;padding-inline:clamp(18px,3.4vw,48px)}
+header{display:flex;align-items:center;gap:28px;height:78px}.logo{font-weight:700;font-size:23px;letter-spacing:-.03em;text-decoration:none;display:flex;gap:10px;align-items:center}.logo::before{content:"";width:24px;height:24px;background:var(--b);clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%)}
+nav{margin-left:auto;display:flex;gap:26px}nav a{text-decoration:none;font-weight:500}
+.find{display:grid;grid-template-columns:minmax(0,1fr) 330px minmax(0,1.05fr);gap:clamp(16px,2.6vw,44px);align-items:center;padding-top:10px;padding-bottom:70px;min-height:min(680px,calc(100svh - 124px))}
+.find h1{font-size:clamp(46px,5.6vw,88px)}.find .lead{margin:20px 0 24px;font-size:20px;max-width:26ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;padding:0 18px;border-radius:99px;background:var(--tint);font-weight:500;transition:.25s}.chips button:hover{background:#dbe3ff}.chips button[aria-pressed=true]{background:var(--b);color:#fff}
+.man{position:relative;background:var(--tint);border-radius:190px;padding:26px 30px}.man svg{width:100%;height:min(560px,calc(100svh - 210px));min-height:400px}
+.man .sp{cursor:pointer}.sp circle{transition:r .4s cubic-bezier(.3,1.6,.5,1),fill .3s;fill:#fff;stroke:var(--b);stroke-width:3}.sp:hover circle{r:13}.sp[aria-pressed=true] circle{fill:var(--hot);stroke:#fff;r:16}.sp .h{fill:transparent!important;stroke:none!important;r:24!important}.sp:focus-visible{outline:none}.sp:focus-visible circle:not(.h){stroke-width:6}
+.pulse{fill:none;stroke:var(--hot);stroke-width:3;animation:pu 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pu{from{transform:scale(.6);opacity:.9}to{transform:scale(2.1);opacity:0}}
+.card{border:1.5px solid #ccd6fb;border-radius:32px;padding:26px;animation:up .5s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.card h2{font-size:clamp(27px,2.4vw,36px)}.card>p{margin:8px 0 18px}
+.doc{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;padding:16px 0;border-top:1.5px solid #dfe6fd}.doc img{width:104px;height:116px;object-fit:cover;object-position:50% 10%;border-radius:24px}.doc h3{font-size:22px}.doc p{font-size:16px;line-height:1.4}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}.slots button{min-height:46px;padding:0 15px;border-radius:14px;border:1.5px solid #b9c7fa;font-weight:600;font-size:16px}.slots button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;border-radius:18px;background:var(--b);color:#fff;font-weight:600;font-size:18px;transition:background .25s}.btn:hover{background:#1f3cae}
+.tk{background:var(--b);color:#fff;border:0;text-align:center;-webkit-mask:radial-gradient(circle 15px at 0 62%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% 62%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 62%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% 62%,#0000 98%,#000) 100% 0/51% 100% no-repeat}.tk b{display:block;font-size:112px;line-height:1;letter-spacing:-.06em;font-weight:600;margin:10px 0}.tk button{text-decoration:underline;text-underline-offset:4px;min-height:44px}
+/* before you come */
+.come{background:var(--b);color:#fff}.come .w{padding-block:clamp(64px,8vw,120px);display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,6vw,100px)}.come h2,.lab h2,.team h2{font-size:clamp(38px,4.8vw,72px)}
+.come ol{counter-reset:a}.come li{counter-increment:a;display:grid;grid-template-columns:74px 1fr;align-items:baseline;padding:20px 0;border-top:1.5px solid rgba(255,255,255,.35);font-size:21px}.come li::before{content:counter(a);font-size:40px;font-weight:600;line-height:1}
+.lab{padding-block:clamp(64px,8vw,120px);display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(30px,6vw,100px)}.lab input{width:100%;height:64px;border-radius:20px;border:2px solid var(--b);padding:0 22px;font-size:20px;margin-bottom:12px}
+.lab li{display:grid;grid-template-columns:1fr auto auto;gap:22px;padding:15px 6px;border-bottom:1.5px solid #dfe6fd}.lab li b{font-weight:600}
+.team{padding-bottom:clamp(64px,8vw,120px)}.team ul{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}.team li{background:var(--tint);border-radius:32px;overflow:hidden}.team li:nth-child(even){margin-top:44px}.team img{width:100%;aspect-ratio:3/3.5;object-fit:cover;object-position:50% 0}.team div{padding:18px 20px 22px}.team h3{font-size:21px}
+footer{background:var(--ink);color:#fff}footer .w{padding-block:50px;display:flex;flex-wrap:wrap;gap:24px 70px;justify-content:space-between}
+@media(max-width:1020px){.find{grid-template-columns:1fr 1fr;align-items:start}.find>div:first-child{grid-column:1/-1}.man svg{height:480px}}
+@media(max-width:720px){nav{display:none}.find,.come .w,.lab{grid-template-columns:1fr}.man{max-width:340px;margin:auto;width:100%}.man svg{height:430px}.team ul{grid-template-columns:1fr 1fr;gap:12px}.team li:nth-child(even){margin-top:24px}.team div{padding:14px}.team h3{font-size:18px}.lab li{gap:12px;font-size:17px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#find">Skip to finding a doctor</a>
+<p class="sos">Emergency, day or night: <a href="tel:0">01-0000000</a></p>
+<header><a class="logo" href="#find" ><span data-brand>Sanchai Clinic</span></a><nav aria-label="Main"><a href="#come">Before you come</a><a href="#lab">Test prices</a><a href="#team">Doctors</a></nav></header>
+<main>
+<section class="w find" id="find"><div><h1>Where does it hurt?</h1><p class="lead">Point to it. We will show you the right doctor and a free time.</p><div class="chips" id="chips" role="group" aria-label="Or choose a word"></div></div>
+<div class="man"><svg id="man" viewBox="0 0 240 520" role="group" aria-label="A picture of a body"><path fill="#ffd3c6" d="M120 8c26 0 40 20 40 46 0 22-9 38-22 46v14c0 8 6 11 16 14 32 8 44 24 48 58l12 104c2 18-20 22-24 5l-22-96-4 70c0 18 6 32 6 58l-4 152c-1 22-34 22-36 0l-9-138h-2l-9 138c-2 22-35 22-36 0l-4-152c0-26 6-40 6-58l-4-70-22 96c-4 17-26 13-24-5l12-104c4-34 16-50 48-58 10-3 16-6 16-14v-14C89 92 80 76 80 54 80 28 94 8 120 8z"/><g id="sp"></g></svg></div>
+<div id="out" aria-live="polite"></div></section>
+<section class="come" id="come"><div class="w"><h2>Before you come</h2><ol><li>Bring your old reports, even if they are years old.</li><li>For a blood test, do not eat after 10 at night. Water is fine.</li><li>Come ten minutes early. Your number is called, not your turn in the queue.</li><li>Bring somebody with you if you feel weak. We have chairs for them too.</li></ol></div></section>
+<section class="w lab" id="lab"><div><h2>What does a test cost?</h2><p style="margin-top:18px;font-size:20px">Type its name. The price here is the price you pay.</p></div><div><label class="sr" for="q">Find a test</label><input id="q" type="search" placeholder="Try “sugar” or “thyroid”"><ul id="tests"></ul></div></section>
+<section class="w team" id="team"><h2>Our doctors</h2><ul id="tm"></ul></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Sanchai Clinic</p><p>Maharajgunj, Kathmandu</p><p>Open 7 am to 8 pm, every day</p></div></footer>
+<script type="module">
+const {$,$$,rs,say}=kit,P="/website-demos/kit/photos/doc-";
+const D={1:["Dr. Anupama Sample","Heart and blood pressure","22 years"],2:["Dr. Rajendra Sample","Stomach and general medicine","26 years"],3:["Dr. Nisha Sample","Ear, nose, throat and eyes","6 years"],4:["Bikash Sample","Bones, joints and exercise","11 years"]};
+const A=[["Head","It could be tiredness, eyes or blood pressure. Start with general medicine.",120,34,2],["Eyes","A test takes ten minutes. Bring your old glasses.",134,54,3],["Ear or throat","If you cannot swallow or breathe well, ring us now.",120,92,3],["Chest","If the pain is strong or goes to your arm, ring us now. Do not wait for a booking.",138,158,1],["Stomach","Write down what you ate and when it began.",116,226,2],["Back","Most back pain gets better in weeks. We will show you how.",84,196,4],["Hand or wrist","Can you hold a cup? Tell the doctor.",214,292,4],["Knee","Bring the shoes you walk in most.",96,404,4]];
+let i=7,slot=1,done=false;const S=["Today 3:20","Today 4:40","Tomorrow 8:00","Tomorrow 9:15"];
+const pic=()=>{$("#sp").innerHTML=A.map((a,j)=>`<g class="sp" role="button" tabindex="0" aria-pressed="${j==i}" aria-label="${a[0]}" data-i="${j}">${j==i?`<circle class="pulse" cx="${a[2]}" cy="${a[3]}" r="18" style="fill:none;stroke:#ff6b4e"/>`:""}<circle cx="${a[2]}" cy="${a[3]}" r="9"/><circle class="h" cx="${a[2]}" cy="${a[3]}" r="24"/></g>`).join("");$("#chips").innerHTML=A.map((a,j)=>`<button aria-pressed="${j==i}" data-i="${j}">${a[0]}</button>`).join("")};
+const card=()=>{const a=A[i],d=D[a[4]];$("#out").innerHTML=done?`<div class="card tk"><p>Your number</p><b>${7+i*3+slot}</b><h2>${S[slot]}</h2><p style="margin-top:26px">${d[0]}<br>Room ${a[4]}, first floor</p><button data-x>Change it</button></div>`:`<div class="card"><h2>${a[0]}</h2><p>${a[1]}</p><div class="doc"><img src="${P+a[4]}.webp" alt="" width="720" height="964"><div><h3>${d[0]}</h3><p>${d[1]}<br>${d[2]} of work. ${rs(700)} a visit.</p></div></div><div class="slots" role="group" aria-label="Free times">${S.map((s,j)=>`<button aria-pressed="${j==slot}" data-s="${j}">${s}</button>`).join("")}</div><button class="btn" data-ok>Take a number</button></div>`};
+const pick=j=>{i=j;done=false;pic();card()};pic();card();
+for(const id of ["#sp","#chips"]){$(id).onclick=e=>{const b=e.target.closest("[data-i]");if(b){pick(+b.dataset.i);$(`${id} [data-i="${i}"]`).focus({preventScroll:true})}}}
+$("#sp").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();e.target.closest("[data-i]").dispatchEvent(new MouseEvent("click",{bubbles:true}))}};
+$("#out").onclick=e=>{const s=e.target.closest("[data-s]");if(s){slot=+s.dataset.s;$$("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b==s))}if(e.target.closest("[data-ok]")){done=true;card();say("This is a sample clinic, so nothing was booked.")}if(e.target.closest("[data-x]")){done=false;card()}};
+const Q=[["Blood sugar","empty stomach",150,"2 hours"],["Thyroid","TSH, T3, T4",1100,"same day"],["Full blood count","CBC",450,"2 hours"],["Cholesterol","lipid profile",900,"same day"],["Liver","LFT",950,"same day"],["Kidney","RFT",850,"same day"],["Vitamin D","",2200,"2 days"],["X-ray, chest","",600,"20 minutes"],["Heart trace","ECG",400,"10 minutes"],["Video X-ray, stomach","ultrasound",1400,"30 minutes"]];
+const list=()=>{const v=$("#q").value.trim().toLowerCase(),r=Q.filter(q=>(q[0]+q[1]).toLowerCase().includes(v));$("#tests").innerHTML=r.slice(0,6).map(q=>`<li><span><b>${q[0]}</b>${q[1]?", "+q[1]:""}</span><span>${q[3]}</span><b>${rs(q[2])}</b></li>`).join("")||"<li>We do not have that one. Ring us and we will tell you who does.</li>"};list();$("#q").oninput=list;
+$("#tm").innerHTML=Object.entries(D).map(([k,d])=>`<li data-r style="--d:${k*.08}s"><img src="${P+k}.webp" alt="" loading="lazy" width="720" height="964"><div><h3>${d[0]}</h3><p>${d[1]}</p></div></li>`).join("");
+</script>
+</body></html>

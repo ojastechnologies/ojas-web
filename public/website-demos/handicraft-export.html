@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Tantu Works: sample handicraft export website</title>
+<meta name="description" content="A sample handicraft website where a buyer designs a shawl on a loom and sees the price and delivery time. Designed by Ojas Technologies. The workshop and its prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="handicraft-export" data-kind="handicraft makers and exporters" data-side="left" defer></script>
+<style>
+:root{--a:#b3123b;--b:#f6a51b;--c:#17406d;--on:#fff;--ink:#1c1a22}
+body{font:400 19px/1.58 'alegreya-sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:'alegreya',Georgia,serif;font-weight:700;letter-spacing:-.025em;line-height:.98}
+.band{position:fixed;left:0;top:0;width:clamp(12px,3vw,46px);height:100%;z-index:10;clip-path:inset(0 0 calc(100% - var(--w,6%)) 0)}
+.off{margin-left:clamp(12px,3vw,46px)}
+header{display:flex;align-items:center;gap:28px;padding:20px clamp(16px,3vw,46px)}.logo{font:700 29px 'alegreya',serif;letter-spacing:-.025em;text-decoration:none}header nav{margin-left:auto;display:flex;gap:28px}header nav a{text-decoration:none;font-weight:700}
+.loom{display:grid;grid-template-columns:minmax(330px,1fr) 1.35fr;gap:clamp(20px,4vw,70px);padding:0 clamp(16px,3vw,46px);min-height:calc(100svh - 80px)}
+.ctl{align-self:center;padding:10px 0 40px}.ctl h1{font-size:clamp(58px,min(7.2vw,13svh),118px)}.ctl>p{font-size:21px;margin:14px 0 22px;max-width:30ch}
+.ctl fieldset+fieldset{margin-top:18px}.ctl legend{font-weight:700;margin-bottom:8px}
+.pal{display:flex;gap:10px;flex-wrap:wrap}.pal button{width:74px;height:58px;border-radius:12px;overflow:hidden;display:flex;outline-offset:3px}.pal button i{flex:1}.pal button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.pat{display:flex;gap:8px;flex-wrap:wrap}.pat button{min-height:48px;padding:0 18px;border-radius:12px;background:#f0eef3;font-weight:700}.pat button[aria-pressed=true]{background:var(--ink);color:#fff}
+.hang{position:relative;display:flex;flex-direction:column;align-items:center}.rod{width:100%;height:16px;border-radius:9px;background:#9a6334;position:relative;z-index:2;margin-top:4px}.hang canvas{width:88%;flex:1;min-height:0;height:100px;display:block;image-rendering:auto;transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate}@keyframes sway{from{transform:perspective(1200px) rotateX(1.2deg) skewX(-.5deg)}to{transform:perspective(1200px) rotateX(-1.6deg) skewX(.6deg)}}
+/* order */
+.ord{background:var(--a);color:var(--on);transition:background .8s}.ord>div{padding:clamp(60px,8vw,120px) clamp(16px,3vw,46px);max-width:1340px}.ord h2,.mk h2,.ship h2{font-size:clamp(46px,6.2vw,98px)}
+.ord input{width:100%;height:56px;accent-color:var(--b);margin:20px 0 8px}.ord dl{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:20px}.ord dd{font:700 clamp(32px,3.8vw,60px)/1 'alegreya',serif;letter-spacing:-.03em}.ord dt{font-size:18px;margin-bottom:6px}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin-top:34px;min-height:44px}.box i{width:40px;height:34px;background:var(--b);border-radius:4px;position:relative;animation:dp .4s cubic-bezier(.3,1.5,.5,1) backwards}.box i::before{content:"";position:absolute;left:0;right:0;top:45%;height:4px;background:var(--a);transition:background .8s}@keyframes dp{from{transform:translateY(-22px);opacity:0}}
+.mk{padding:clamp(70px,9vw,140px) clamp(16px,3vw,46px)}.mk .g{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:18px;margin-top:40px}.mk figure{position:relative}.mk img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}.mk figure:first-child{grid-row:1/3}.mk figure:first-child img{aspect-ratio:auto}.mk figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:9px 16px 2px 0;font-weight:700;max-width:88%}
+.ship{padding:0 clamp(16px,3vw,46px) clamp(70px,9vw,140px)}.ship ol{margin-top:30px;border-top:3px solid var(--ink)}.ship li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid #cfcad6;font-size:21px}.ship li b{font:700 26px/1.2 'alegreya',serif}
+.btn{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;border-radius:12px;background:var(--b);color:#1c1a22;font-weight:700;font-size:20px;margin-top:30px}
+footer{background:var(--c);color:#fff;transition:background .8s;padding:50px clamp(16px,3vw,46px) 90px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between}
+@media(max-width:860px){header nav{display:none}.loom{grid-template-columns:1fr;gap:0}.hang{order:-1;height:44svh;min-height:300px}.ctl{padding:22px 0 44px}.ctl h1{font-size:58px}.pal button{width:60px;height:50px}.ord dl{grid-template-columns:1fr 1fr}.mk .g{grid-template-columns:1fr 1fr}.mk figure:first-child{grid-column:1/3;grid-row:auto}.ship li{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ord">Skip to ordering</a><canvas class="band" id="band" aria-hidden="true"></canvas>
+<div class="off"><header><a class="logo" href="#top" data-brand>Tantu Works</a><nav aria-label="Main"><a href="#ord">Order</a><a href="#mk">The makers</a><a href="#ship">Shipping</a></nav></header>
+<main>
+<section class="loom" id="top"><div class="ctl"><h1>Weave your own.</h1><p>Choose three colours and a pattern. We make it by hand in Kirtipur and send it anywhere.</p><fieldset><legend>Colours</legend><div class="pal" id="pal"></div></fieldset><fieldset><legend>Pattern</legend><div class="pat" id="pat"></div></fieldset></div>
+<div class="hang"><div class="rod"></div><canvas id="cv" role="img" aria-label="Your shawl"></canvas></div></section>
+<section class="ord" id="ord"><div><h2><span id="q">40</span> shawls like this</h2><label class="sr" for="n">How many shawls</label><input id="n" type="range" min="10" max="500" step="10" value="40"><dl aria-live="polite"><div><dt>Each one</dt><dd id="e"></dd></div><div><dt>All together</dt><dd id="al"></dd></div><div><dt>Ready in</dt><dd id="wk"></dd></div><div><dt>Boxes</dt><dd id="bx"></dd></div></dl><div class="box" id="box" aria-hidden="true"></div><button class="btn" id="ask">Send me one to touch first</button></div></section>
+<section class="mk" id="mk"><h2>Made by people you can ring</h2><div class="g"><figure data-r><img src="/website-demos/kit/photos/craft-loom.webp" alt="A weaver at a wooden loom" loading="lazy" width="1120" height="836"><figcaption>One shawl takes four days on this loom.</figcaption></figure><figure data-r><img src="/website-demos/kit/photos/craft-wool.webp" alt="Dyed wool" loading="lazy" width="1120" height="836"><figcaption>Dyed on Mondays</figcaption></figure><figure data-r><img src="/website-demos/kit/photos/craft-maker.webp" alt="A craftsperson at work" loading="lazy" width="1120" height="836"><figcaption>Checked twice</figcaption></figure><figure data-r><img src="/website-demos/kit/photos/craft-felt.webp" alt="Felt pieces" loading="lazy" width="1120" height="836"><figcaption>Felt from the ends</figcaption></figure><figure data-r><img src="/website-demos/kit/photos/craft-shawl.webp" alt="Folded shawls" loading="lazy" width="1120" height="836"><figcaption>Folded, not rolled</figcaption></figure></div></section>
+<section class="ship" id="ship"><h2>How it reaches you</h2><ol><li><b>Week 0</b>You approve one sample. You keep it.</li><li><b>Half to start</b>The wool is bought and dyed. We send a photo.</li><li><b>Half when ready</b>You see every piece on video before you pay.</li><li><b>5 to 8 days by air</b>We do the export papers, the origin paper and the box labels.</li></ol></section>
+</main>
+<footer><p class="logo" data-brand>Tantu Works</p><p>Kirtipur, Kathmandu</p><p><a href="mailto:x">orders@example.com</a></p></footer></div>
+<script type="module">
+const {$,$$,say,clamp,onScroll,calm}=kit;
+const C=[["Festival","#b3123b","#f6a51b","#17406d"],["Forest","#1f6b45","#f2d16b","#7a2e4d"],["Sky","#1f63c4","#ffffff","#ff7f6b"],["Plum","#6c2a86","#ffb3c7","#1c7a83"],["Earth","#a2481f","#f0c48a","#2b2a45"]],N=["Diamonds","Checks","Stripes","Steps"];let c=0,p=0,raf=0;
+// One thread is one cell. The pattern says which colour of yarn is on top.
+const top_=(x,y,k)=>{if(k==0){const u=Math.abs((x%24)-12),v=Math.abs((y%24)-12),d=u+v;return d<4?2:d<8?1:d<11?0:(d>20?2:0)}if(k==1){const a=x%26<9,b=y%26<9;return a&&b?1:a||b?2:(x%26==17||y%26==17)?1:0}if(k==2){const m=y%34;return m<12?0:m<15?1:m<21?2:m<24?1:m<28?0:2}const s=(Math.floor(x/4)+Math.floor(y/4))%6,t=Math.floor(y/24)%2;return s==(t?0:3)?1:s==(t?1:4)?2:0};
+const sh=(h,f)=>{const n=parseInt(h.slice(1),16);return `rgb(${[16,8,0].map(s=>clamp(Math.round(((n>>s)&255)*f),0,255)).join()})`};
+const weave=(cv,W,H,cell,k,done)=>{const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;const g=cv.getContext("2d");g.scale(d,d);const col=C[c].slice(1),lo=col.map(x=>sh(x,.84)),hi=col.map(x=>sh(x,1.06)),fr=done?0:34,nx=Math.ceil(W/cell),ny=Math.floor((H-fr)/cell);
+const row=y=>{for(let x=0;x<nx;x++){const t=top_(x,y,k),o=(x+y)%2;g.fillStyle=o?hi[t]:lo[t];g.fillRect(x*cell,y*cell,cell-.5,cell-.5)}};
+const fringe=()=>{for(let x=2;x<W;x+=9){g.strokeStyle=col[(x>>3)%3==1?1:0];g.lineWidth=2.4;g.beginPath();g.moveTo(x,ny*cell);g.quadraticCurveTo(x+3,ny*cell+16,x-1+(x%4),ny*cell+fr-3);g.stroke()}};
+if(done||calm){for(let y=0;y<ny;y++)row(y);if(!done)fringe();return}cancelAnimationFrame(raf);let y=0;const s=performance.now(),f=n=>{const e=Math.min(ny,Math.ceil(Math.max(0,n-s)/1300*ny));for(;y<e;y++)row(y);y<ny?raf=requestAnimationFrame(f):fringe()};raf=requestAnimationFrame(f)};
+const lum=h=>{const n=parseInt(h.slice(1),16);return ((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)>150};
+const draw=()=>{const [,a,b,d]=C[c],s=document.documentElement.style;s.setProperty("--a",a);s.setProperty("--b",b);s.setProperty("--c",lum(d)?a:d);const r=$("#cv").parentElement.getBoundingClientRect();weave($("#cv"),Math.round(r.width*.88),Math.round(r.height-22),innerWidth<860?4:6,p);weave($("#band"),46,innerHeight,4,p,1);
+$("#pal").innerHTML=C.map((x,i)=>`<button data-c="${i}" aria-pressed="${i==c}" aria-label="${x[0]}">${x.slice(1).map(h=>`<i style="background:${h};${h=="#ffffff"?"box-shadow:inset 0 0 0 1px #ccc":""}"></i>`).join("")}</button>`).join("");$("#pat").innerHTML=N.map((x,i)=>`<button data-p="${i}" aria-pressed="${i==p}">${x}</button>`).join("");ord()};
+const ord=()=>{const n=+$("#n").value,e=Math.round((58-Math.log10(n/10)*16)*(p==0?1.12:p==2?.94:1)),bx=Math.ceil(n/25);$("#q").textContent=n;$("#e").textContent="$"+e;$("#al").textContent="$"+(e*n).toLocaleString("en-US");$("#wk").textContent=Math.ceil(2+n/38)+" weeks";$("#bx").textContent=bx;const h=$("#box").children.length;if(bx>h)$("#box").insertAdjacentHTML("beforeend",Array.from({length:bx-h},(_,i)=>`<i style="animation-delay:${i*.03}s"></i>`).join(""));else while($("#box").children.length>bx)$("#box").lastChild.remove()};
+$("#pal").onclick=e=>{const b=e.target.closest("button");if(b){c=+b.dataset.c;draw();$(`[data-c="${c}"]`).focus({preventScroll:true})}};$("#pat").onclick=e=>{const b=e.target.closest("button");if(b){p=+b.dataset.p;draw();$(`[data-p="${p}"]`).focus({preventScroll:true})}};$("#n").oninput=ord;$("#ask").onclick=()=>say("This is a sample workshop, so nothing was sent.");
+document.fonts.ready.then(draw);let W=innerWidth;addEventListener("resize",()=>{if(innerWidth!=W){W=innerWidth;draw()}});onScroll(()=>$("#band").style.setProperty("--w",6+94*clamp(scrollY/(document.body.scrollHeight-innerHeight),0,1)+"%"));
+</script>
+</body></html>

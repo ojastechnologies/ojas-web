@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Taal Kinar Lodge: sample hotel website</title>
+<meta name="description" content="A sample hotel website where the lake changes from dawn to night. Designed by Ojas Technologies. The hotel and its prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="hotel" data-kind="hotels and resorts" data-side="left" defer></script>
+<style>
+:root{--s1:#7cc4ee;--s2:#e8f6ff;--snow:#fff;--m1:#9db8d6;--m2:#5e9a83;--m3:#2f6f56;--w1:#8fcbe6;--w2:#3f8fb5;--fore:#17493a;--win:#cfe6ee;--txt:#0d2c3a;--ink:#0d2c3a;--glow:0}
+body{font:400 17px/1.65 'mulish',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:'marcellus',Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em}
+.lake{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden;color:var(--txt)}
+.lake>svg{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;z-index:3;display:flex;align-items:center;gap:30px;padding:26px clamp(18px,4vw,60px)}
+.logo{font:400 27px 'marcellus',serif;text-decoration:none}header nav{margin-left:auto;display:flex;gap:30px}header nav a{text-decoration:none;font-weight:700}
+.hi{position:relative;z-index:3;text-align:center;padding:clamp(4px,3svh,40px) 20px 0}.hi h1{font-size:clamp(42px,6.6vw,104px)}.hi p{font-size:clamp(18px,1.7vw,22px);margin-top:12px;font-weight:600;min-height:1.7em}
+.dock{position:absolute;z-index:4;left:50%;bottom:clamp(14px,3svh,34px);transform:translateX(-50%);width:min(990px,calc(100% - 28px))}
+.day{display:flex;align-items:center;gap:18px;padding:0 10px 14px;color:#fff;font-weight:700}
+.day input{flex:1;appearance:none;height:44px;background:none;margin:0;cursor:grab}.day input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:rgba(255,255,255,.75)}.day input::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.75)}
+.day input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-15px;border-radius:50%;background:#ffd766;border:5px solid #fff}.day input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#ffd766;border:5px solid #fff}
+.day output{min-width:92px;font:400 25px 'marcellus',serif}
+.ask{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr auto;background:#fff;color:var(--ink);border-radius:22px;padding:10px;gap:4px;box-shadow:0 20px 50px rgba(8,34,46,.22)}
+.ask label{padding:9px 16px;font-size:14px;font-weight:700;display:block;border-radius:14px}.ask label:focus-within{background:#eaf4f8}.ask select{display:block;width:100%;border:0;background:none;font-size:18px;font-weight:600;padding:3px 0;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:15px;background:#0d5f7c;color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:background .3s}.btn:hover{background:#0a4860}
+.w{max-width:1300px;margin:auto;padding:clamp(72px,9vw,140px) clamp(18px,4vw,60px)}
+.intro{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}.intro p{font:400 clamp(26px,3.1vw,44px)/1.3 'marcellus',serif}
+/* rooms seen through three windows */
+.rooms{display:grid;grid-template-columns:1.25fr 1fr .85fr;gap:clamp(20px,3.4vw,54px);align-items:end}
+.rm button{display:block;width:100%;text-align:left}.rm .v{overflow:hidden;display:block;aspect-ratio:var(--a);border-radius:var(--r);outline:10px solid #e6eef0;outline-offset:-10px;position:relative}
+.rm img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.rm:hover img{transform:scale(1.06)}
+.rm h3{font-size:29px;margin-top:22px}.rm p{color:#3f5a66}
+/* a day here */
+.dayw{background:#fff3d2}.dayw .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.dayw img{border-radius:24px 24px 280px 24px;aspect-ratio:1/1.02;object-fit:cover;width:100%}
+.dayw h2{font-size:clamp(38px,5vw,72px);margin-bottom:26px}
+.dayw li button{display:grid;grid-template-columns:92px 1fr;gap:14px;width:100%;text-align:left;padding:18px 0;border-top:1px solid #dcc88c;align-items:baseline}.dayw li button b{font:400 24px 'marcellus',serif}.dayw li button:hover b{color:#0d5f7c}
+.come{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px}.come h2{grid-column:1/-1;font-size:clamp(38px,5vw,72px)}.come h3{font-size:26px;margin-bottom:6px}
+footer{background:#0b2b38;color:#fff}footer .w{padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:26px 80px;justify-content:space-between}
+.boat{animation:boat 60s linear infinite alternate}@keyframes boat{from{transform:translateX(-140px)}to{transform:translateX(520px)}}
+.rip path{animation:rip 6s ease-in-out infinite alternate}.rip path:nth-child(2n){animation-duration:8s;animation-direction:alternate-reverse}@keyframes rip{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+@media(max-width:860px){header nav{display:none}.ask{grid-template-columns:1fr 1fr}.ask .btn{grid-column:1/-1}.ask label{padding:6px 12px}.ask label:nth-child(4){display:none}.ask label:nth-child(3){grid-column:1/-1}.intro,.rooms,.dayw .w,.come{grid-template-columns:1fr}.rm:nth-child(n) .v{aspect-ratio:4/3.2}.dock{bottom:74px}.day output{min-width:80px;font-size:21px}}
+@media(max-height:680px){.hi p{margin-top:4px}.hi{padding-top:0}.hi h1{font-size:clamp(36px,5vw,60px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#rooms">Skip to the rooms</a>
+<section class="lake" id="lake">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".62" style="stop-color:var(--s2)"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--w2)"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="mf"><rect y="590" width="1600" height="230" fill="url(#fade)"/></mask>
+<g id="hills"><g transform="matrix(1 0 0 .74 0 154)"><path fill="var(--m1)" d="M0 480l120-60 110 34 130-104 96 58 118-150 60 46 74-134 58 96 66 30 92-106 120 122 92-40 140 110 118-74 206 114v170H0z"/><path fill="var(--snow)" d="M574 258l60 46 74-134 58 96 66 30 92-106 60 61-34 16-26-22-30 40-36-22-40 44-34-54-44 30-28-20-46 62-40-30-36 14z"/><path fill="var(--snow)" d="M360 350l96 58 60-76-10 60-34 34-24-14-30 20-26-34-40 12z" opacity=".9"/><path fill="var(--m2)" d="M0 520q140-90 300-46t290-22 270 34 320-60 420 62v104H0z"/><path fill="var(--m3)" d="M0 566q200-62 420-18t430-8 380-16 370 24v44H0z"/></g></g></defs>
+<rect width="1600" height="900" fill="url(#sky)"/><g id="stars" fill="#fff" style="opacity:var(--glow)"></g>
+<circle id="sun" r="40" fill="#fff3c4"/><use href="#hills"/>
+<rect y="590" width="1600" height="310" fill="url(#wat)"/><g mask="url(#mf)"><use href="#hills" transform="matrix(1 0 0 -1 0 1182)"/></g>
+<g class="rip" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"><path d="M180 660h120M700 640h80M1180 676h150"/><path d="M420 706h170M940 690h90M1380 726h130"/><path d="M90 760h130M620 756h110M1040 770h170"/></g>
+<g transform="translate(0 -52)"><g class="boat"><path d="M600 690q70 26 150 0l-16 24q-58 12-118 0z" fill="#d9452b"/><path d="M640 692q34-46 76 0" fill="none" stroke="#fff" stroke-width="7"/><path d="M660 690v-22" stroke="#5b2d15" stroke-width="7"/></g></g>
+<g fill="var(--fore)"><path d="M0 900V742q90-34 190-10t170 40 120 128zM1600 900V680q-140-34-270 0t-210 96-60 124z"/><path d="M60 740q-8-110 30-150 40 44 28 150zM132 744q-4-80 24-112 28 34 20 114zM1530 690q-10-150 32-196 42 58 30 196z"/></g>
+<g transform="translate(1256 528)"><path d="M0 60L118-8 236 60z" fill="#8a3b22"/><path d="M14 58h208v94H14z" fill="#f4e6cf"/><path d="M0 152h236v12H0z" fill="#6b3a1f"/><g style="fill:var(--win)"><path d="M34 80h34v40H34zM82 80h34v40H82zM130 80h34v40h-34zM178 80h30v72h-30z"/></g><path d="M100 26h36v24h-36z" style="fill:var(--win)"/></g>
+</svg>
+<header><a class="logo" href="#lake" data-brand>Taal Kinar Lodge</a><nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#day">A day here</a><a href="#come">Getting here</a></nav></header>
+<div class="hi"><h1>Wake up on the lake.</h1><p id="line" aria-live="polite"></p></div>
+<div class="dock"><div class="day"><output id="clock" for="t"></output><input id="t" type="range" min="5" max="21" step=".05" value="9" aria-label="Time of day at the lake"></div>
+<form class="ask" id="ask"><label>Arrive<select id="a"></select></label><label>Nights<select id="n"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></label><label>Guests<select><option>1 person</option><option selected>2 people</option><option>A family of 4</option></select></label><label>Room<select id="r"></select></label><button class="btn" id="cost">Ask for a room</button></form></div>
+</section>
+<main>
+<section class="w intro"><h2>Nine rooms, one lake</h2><p data-r>We are a twenty minute walk from the noise. There is a red boat, a garden with lemon trees, and tea whenever you want it.</p></section>
+<section class="w" id="rooms" style="padding-top:0"><div class="rooms" id="rm"></div></section>
+<section class="dayw" id="day"><div class="w"><img src="/website-demos/kit/photos/lodge-breakfast.webp" alt="Breakfast on a terrace beside the lake" loading="lazy" width="1120" height="836"><div><h2>A day here</h2><ol id="hours"></ol></div></div></section>
+<section class="w come" id="come"><h2>Getting here</h2><div data-r><h3>By air</h3><p>25 minutes from Kathmandu. We fetch you from the airport for free.</p></div><div data-r style="--d:.1s"><h3>By bus</h3><p>Tourist buses leave Kathmandu at 7 in the morning and arrive by 3.</p></div><div data-r style="--d:.2s"><h3>By boat</h3><p>The last ten minutes, if you like. Ring us from the jetty.</p></div></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Taal Kinar Lodge</p><p>Lakeside north, Pokhara</p><p><a href="tel:0">061-000000</a><br><a href="mailto:x">stay@example.com</a></p></div></footer>
+<script type="module">
+const {$,rs,say,calm}=kit,P="/website-demos/kit/photos/";
+const R=[["lake","The lake room","Big window, one large bed",6500,"1/1.02","24px"],["family","The family room","Two beds and a balcony",8800,"1/1.12","24px 24px 24px 160px"],["attic","The attic","A round window over the hills",5200,"1/1","50%"]];
+$("#rm").innerHTML=R.map((r,i)=>`<article class="rm" data-r style="--d:${i*.1}s"><button data-k="${i}"><span class="v" style="--a:${r[4]};--r:${r[5]}"><img src="${P}room-${r[0]}.webp" alt="${r[1]}" loading="lazy" width="1120" height="836"></span><h3>${r[1]}</h3><p>${r[2]}. ${rs(r[3])} a night, with breakfast.</p></button></article>`).join("");
+$("#r").innerHTML=R.map(r=>`<option>${r[1]}</option>`).join("");
+const d=new Date();$("#a").innerHTML=Array.from({length:14},(_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i+1);return `<option>${x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</option>`}).join("");
+const cost=()=>$("#cost").textContent="Ask, "+rs(R[$("#r").selectedIndex][3]*+$("#n").value);$("#r").onchange=$("#n").onchange=cost;cost();
+$("#rm").onclick=e=>{const b=e.target.closest("[data-k]");if(b){$("#r").selectedIndex=b.dataset.k;cost();$("#lake").scrollIntoView();say(R[b.dataset.k][1]+" is chosen. Pick your dates.")}};
+$("#ask").dataset.own=1;$("#ask").onsubmit=e=>{e.preventDefault();say("This is a sample hotel, so no room was booked.")};
+// The light over the lake: colours at a few hours, mixed in between.
+const V=["s1","s2","snow","m1","m2","m3","w1","w2","fore","win","txt"];
+const K=[[5,"3d5c93 f6b7a4 ffd9cf 7c7fae 3f5f7d 27475f d9a3a6 3b5b86 122f3f ffd27a ffffff"],[6.6,"86b9e6 ffd9b0 ffe2c2 a9a5c6 5d8c87 326a5d f3c9ae 4f8db0 17443c f6e3b0 0d2c3a"],[9,"6fbcec e4f5ff ffffff 9db8d6 5e9a83 2f6f56 98d0ea 3a8bb3 17493a cfe6ee 0d2c3a"],[14,"4fa9e6 d8f1ff ffffff 8fb0d4 55a07a 2a7550 7cc6ea 2c83b4 15503a d6ecf2 0d2c3a"],[17.2,"6f9fd8 ffdfa0 ffe9b8 a398bf 6b8a74 3b6551 f5cf98 5a87a5 1b4236 ffe08a 0d2c3a"],[18.5,"4a4f94 ff9b73 ffc2a0 7a6aa0 4a5a72 2c4556 f0987a 46558c 142b3a ffd066 ffffff"],[20,"16224f 3e4d8c a9b6e0 38477e 21385a 162a45 34467f 101d44 0a1a2a ffcf5c ffffff"],[21,"0e1840 2a3872 8f9dd0 2b3a6c 1a2e4d 11223a 27376c 0b1536 071522 ffcf5c ffffff"]].map(k=>[k[0],k[1].split(" ").map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)))]);
+const L=[[5,"Five in the morning. Only the fishermen are up."],[6.4,"First light on the snow. Tea is on."],[8,"The mist lifts and breakfast is outside."],[11,"The red boat is yours for the morning."],[14,"Lemon trees, a book, nobody calling."],[16.8,"Gold on the water. Stay for this one."],[18.2,"The hills turn pink for ten minutes."],[19.4,"Dinner by lamplight. Then stars."]];
+const root=document.documentElement;$("#stars").innerHTML=Array.from({length:70},(_,i)=>`<circle cx="${(i*227)%1600}" cy="${(i*89)%330}" r="${1+i%3*.7}"/>`).join("");
+const paint=t=>{let i=K.findIndex(k=>k[0]>t);if(i<0)i=K.length-1;if(!i)i=1;const [a,A]=K[i-1],[b,B]=K[i],f=(t-a)/(b-a);V.forEach((v,j)=>root.style.setProperty("--"+v,`rgb(${A[j].map((x,k)=>Math.round(x+(B[j][k]-x)*f))})`));root.style.setProperty("--glow",Math.max(0,Math.min(1,t<6?6-t:(t-18.6)/1.2)));
+const u=(t-5.4)/13.2,night=t>18.9,s=$("#sun"),w=night?(t-18.9)/6+.12:u;s.setAttribute("cx",night?300:120+w*1360);s.setAttribute("cy",night?380-(t-18.9)*30:470-Math.sin(Math.max(0,Math.min(1,w))*Math.PI)*330);s.style.fill=night?"#eef2ff":t<7||t>17?"#ffcf7a":"#fff6cf";s.setAttribute("r",night?26:40);
+$("#line").textContent=L.findLast(l=>l[0]<=t)[1];const h=Math.floor(t),m=Math.floor((t-h)*60/15)*15;$("#clock").textContent=`${h>12?h-12:h}:${String(m).padStart(2,"0")} ${h<12?"am":"pm"}`};
+const T=$("#t");let go=!calm,cur=5.2;T.oninput=()=>{go=false;cur=+T.value;paint(cur)};
+const to=v=>{go=false;const f=cur,s=performance.now();const st=n=>{const p=Math.min(1,(n-s)/(calm?1:1600)),e=p*p*(3-2*p);cur=f+(v-f)*e;T.value=cur;paint(cur);p<1&&requestAnimationFrame(st)};requestAnimationFrame(st)};
+// Morning comes up once when the page opens, then waits for the visitor.
+if(go){paint(cur);const s=performance.now(),st=n=>{if(!go)return;const p=Math.min(1,(n-s)/5200);cur=5.2+3.9*(p*p*(3-2*p));T.value=cur;paint(cur);p<1&&requestAnimationFrame(st)};requestAnimationFrame(st)}else paint(cur=9);
+$("#hours").innerHTML=[["6:15",6.25,"Sunrise from the boat, with a blanket and tea"],["8:30",8.5,"Breakfast outside: eggs, local bread, lemon jam"],["2:00",14,"Walk up to the pagoda, or do nothing at all"],["5:45",17.75,"The hour everyone goes quiet"],["8:00",20,"Lake fish, rice, and a fire if it is cold"]].map(h=>`<li><button data-h="${h[1]}"><b>${h[0]}</b><span>${h[2]}</span></button></li>`).join("");
+$("#hours").onclick=e=>{const b=e.target.closest("[data-h]");if(b){$("#lake").scrollIntoView();setTimeout(to,500,+b.dataset.h)}};
+</script>
+</body></html>

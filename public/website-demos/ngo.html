@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Thopa Thopa: sample charity website</title>
+<meta name="description" content="A sample charity website where your gift runs down the hill as water and reaches real taps. Designed by Ojas Technologies. The charity and its figures are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="ngo" data-kind="charities and community groups"  defer></script>
+<style>
+:root{--b:#1746e0;--y:#ffcb2e;--c:#5fe0f5;--ink:#0c1d5c}
+body{font:400 19px/1.58 'rubik',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.98}
+.hill{position:relative;background:var(--b);color:#fff;height:100svh;min-height:620px;overflow:hidden}
+.hill>svg{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;z-index:3;display:flex;gap:26px;align-items:center;padding:22px clamp(18px,3.4vw,52px)}.logo{font-weight:700;font-size:25px;letter-spacing:-.03em;text-decoration:none}header nav{margin-left:auto;display:flex;gap:26px}header nav a{text-decoration:none;font-weight:500}
+.t{position:relative;z-index:3;padding:clamp(4px,2.4svh,26px) clamp(18px,3.4vw,52px);max-width:760px}.t h1{font-size:clamp(50px,min(7.4vw,12.4svh),120px)}
+.give{position:absolute;z-index:4;left:clamp(12px,3.4vw,52px);bottom:clamp(12px,3svh,34px);width:min(520px,calc(100% - 24px));background:#fff;color:var(--ink);border-radius:26px;padding:20px 22px}
+.give output{display:block;font-weight:700;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.04em;line-height:1}.give p{min-height:3.1em;margin:6px 0 4px;line-height:1.5}
+.give input{width:100%;height:46px;margin:0;appearance:none;background:none;cursor:grab}.give input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#17b5da var(--p),#dbe6ff var(--p))}.give input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#17b5da var(--p),#dbe6ff var(--p))}.give input::-webkit-slider-thumb{appearance:none;width:40px;height:40px;margin-top:-14px;background:var(--b);border-radius:50% 50% 50% 4px;transform:rotate(135deg);border:4px solid #fff;box-shadow:0 3px 10px rgba(12,29,92,.35)}.give input::-moz-range-thumb{width:32px;height:32px;background:var(--b);border-radius:50%;border:4px solid #fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:16px;background:var(--y);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none}.give .btn{width:100%;margin-top:6px}.btn:hover{background:#ffd95f}
+.hm .win{fill:#0c1d5c;transition:fill .5s}.hm.on .win{fill:#fff}.hm .dr{opacity:0}.hm.on .dr{opacity:1;animation:dr 1.5s ease-in infinite}@keyframes dr{from{transform:translateY(0)}70%,to{transform:translateY(22px);opacity:0}}.hm .fl{transform:scale(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}.hm.on .fl{transform:scale(1)}
+.w{max-width:1280px;margin:auto;padding:clamp(74px,9vw,140px) clamp(18px,3.4vw,52px)}.w h2{font-size:clamp(44px,6.4vw,100px)}
+/* one hundred drops */
+.hun{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,100px);align-items:center}.drops{display:grid;grid-template-columns:repeat(20,1fr);gap:7px 5px}.drops i{aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(135deg) scale(.96);background:var(--k);transition:opacity .3s,transform .4s}.drops.f i:not(.s){opacity:.16;transform:rotate(135deg) scale(.6)}
+.key button{display:grid;grid-template-columns:86px 1fr;align-items:baseline;width:100%;text-align:left;padding:15px 0;border-top:2px solid #d5dffc;font-size:21px}.key b{font-size:38px;letter-spacing:-.04em;line-height:1}.key button:hover,.key button[aria-pressed=true]{color:var(--b)}
+/* three people, stepping down like the hill */
+.ppl{background:var(--y)}.ppl .g{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;margin-top:46px}.ppl figure:nth-child(1){grid-column:1/7}.ppl figure:nth-child(2){grid-column:7/11;margin-top:120px}.ppl figure:nth-child(3){grid-column:3/8;margin-top:-30px}.ppl .q{grid-column:8/13;align-self:end;font-size:clamp(28px,3vw,44px);font-weight:500;line-height:1.14;letter-spacing:-.03em}.ppl img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px 26px 26px 120px}.ppl figcaption{padding-top:12px;max-width:38ch}
+.book table{width:100%;border-collapse:collapse;margin-top:34px}.book td,.book th{text-align:left;font-weight:400;padding:16px 12px 16px 0;border-top:2px solid #d5dffc}.book td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+footer{background:var(--ink);color:#fff}footer .w{padding-block:52px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between}
+@media(max-width:860px){header nav{display:none}.hill>svg{height:54%;top:23%}.hill::after{content:"";position:absolute;inset:76.8% 0 0;background:var(--y)}.t h1{font-size:clamp(40px,12.4vw,66px)}.give{padding:16px}.hun{grid-template-columns:1fr}.drops{grid-template-columns:repeat(10,1fr);max-width:320px}.ppl .g{display:block}.ppl figure:nth-child(n){margin:0 0 30px}.book td,.book th{font-size:17px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#money">Skip to where the money goes</a>
+<section class="hill" id="top"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="1390" cy="150" r="62" fill="#ffcb2e"/><path d="M620 900L860 520l120 70 170-300 130 110 150-160 170 200v460z" fill="#0f36b8"/><path d="M0 900V812q220-70 420-40t330-120 270-160 250-170 330-70v648z" fill="#ffcb2e"/><path d="M0 900v-40q260-50 480-20t420-90 300-60 400-90v300z" fill="#ffb800"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path id="pipe" d="M1430 318L1310 372 1290 436 1150 470 1120 548 960 584 930 652 770 672 740 742 560 764" stroke="#fff" stroke-width="17"/><path id="wat" d="M1430 318L1310 372 1290 436 1150 470 1120 548 960 584 930 652 770 672 740 742 560 764" stroke="#17b5da" stroke-width="9"/></g>
+<g><path d="M1386 330v-46h96v46z" fill="#fff"/><path d="M1374 286h120l-20-26h-80z" fill="#0c1d5c"/><path d="M1398 300h72v22h-72z" fill="#17b5da"/></g><g id="homes"></g></svg>
+<header><a class="logo" href="#top" data-brand>Thopa Thopa</a><nav aria-label="Main"><a href="#money">Where it goes</a><a href="#people">Who drinks it</a><a href="#book">Account book</a></nav></header>
+<div class="t"><h1>Send water down the hill.</h1></div>
+<form class="give" id="give"><output id="am" for="r"></output><p id="ds" aria-live="polite"></p><label class="sr" for="r">Your gift in rupees</label><input id="r" type="range" min="0" max="100" value="34"><button class="btn" id="gb">Give this</button></form></section>
+<main>
+<section class="w hun" id="money"><div class="drops" id="drops" aria-hidden="true"></div><div><h2>From every 100 rupees</h2><div class="key" id="key" style="margin-top:30px"></div></div></section>
+<section class="ppl" id="people"><div class="w"><h2>It used to be a two hour walk</h2><div class="g"><figure data-r><img src="/website-demos/kit/photos/ngo-water.webp" alt="A new water tap in a hill village" loading="lazy" width="1120" height="836"><figcaption>The first tap, on the morning it was opened.</figcaption></figure><figure data-r><img src="/website-demos/kit/photos/ngo-women.webp" alt="Women meeting in the village" loading="lazy" width="1120" height="836"><figcaption>The tap committee. They hold the key and the spare parts.</figcaption></figure><figure data-r><img src="/website-demos/kit/photos/ngo-school.webp" alt="Children in class" loading="lazy" width="1120" height="836"><figcaption>Now nobody is late for the first lesson.</figcaption></figure><p class="q">“I have two free hours now. I don’t know what to do with them yet. It’s lovely.”</p></div></div></section>
+<section class="w book" id="book"><h2>Our account book is open</h2><table><tbody><tr><th scope="row">Pipe, 400 metres</th><td>12 Mangsir</td><td>Rs 86,000</td></tr><tr><th scope="row">Mason, nine days</th><td>10 Mangsir</td><td>Rs 16,200</td></tr><tr><th scope="row">Jeep, two trips</th><td>4 Mangsir</td><td>Rs 11,000</td></tr><tr><th scope="row">Cement, 22 bags</th><td>2 Mangsir</td><td>Rs 18,700</td></tr><tr><th scope="row">Tea for the whole village</th><td>1 Mangsir</td><td>Rs 1,450</td></tr></tbody></table></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Thopa Thopa</p><p>Dhulikhel, Kavre</p><p><a href="mailto:x">hello@example.com</a></p></div></footer>
+<script type="module">
+const {$,$$,rs,say,calm,clamp}=kit;
+const S=[[1310,372,300],[1150,470,1000],[1120,548,2500],[960,584,5000],[930,652,10000],[770,672,20000],[740,742,35000],[560,764,50000]];
+const T=["Move the drop and watch where the water goes.","Rs 300 buys the washers that stop a tap dripping for a year.","Rs 1,000 buys four metres of pipe.","Rs 2,500 brings a tap to one home.","Rs 5,000 pays a mason for three days of work.","Rs 10,000 builds a washing stone for the whole row.","Rs 20,000 puts a clean tap in a school yard.","Rs 35,000 mends the tank at the spring.","Rs 50,000 takes water to the very last house."];
+$("#homes").innerHTML=S.map((s,i)=>{const u=i%2,x=s[0]-(u?128:-26),y=s[1]+(u?14:26);return `<g class="hm" transform="translate(${x} ${y})"><path d="M10 34h72v46H10z" fill="#fff"/><path d="M0 36L46 4l46 32z" fill="#e8452c"/><path class="win" d="M22 48h18v16H22zM52 48h18v32H52z"/><g transform="translate(${u?96:-14} 44)"><path d="M6 36V10h-14v8" fill="none" stroke="#0c1d5c" stroke-width="6"/><circle class="dr" cx="-8" cy="22" r="4.5" fill="#1746e0"/></g><g class="fl" transform="translate(${u?-14:104} 80)"><path d="M0 0v-26" stroke="#138a4e" stroke-width="5"/><circle cy="-32" r="9" fill="#ff5fa2"/><circle cy="-32" r="4" fill="#fff"/></g></g>`}).join("");
+const wat=$("#wat"),L=wat.getTotalLength();wat.style.strokeDasharray=L;const at=S.map(s=>{let b=0,m=1e9;for(let l=0;l<=L;l+=4){const p=wat.getPointAtLength(l),d=Math.hypot(p.x-s[0],p.y-s[1]);if(d<m){m=d;b=l}}return b});
+// The slider has equal steps between the taps, not between the rupees.
+const money=v=>{const x=v/100*8,i=Math.min(7,Math.floor(x)),a=i?S[i-1][2]:0,b=S[i][2];const m=a+(b-a)*(x-i),r=m<1000?50:m<10000?100:500;return [Math.round(m/r)*r,x]};
+const run=v=>{const [m,x]=money(v),i=Math.min(7,Math.floor(x)),a=i?at[i-1]:0,l=x>=8?L:a+(at[i]-a)*(x-i);wat.style.strokeDashoffset=L-l;const n=S.filter(s=>m>=s[2]).length;$$(".hm").forEach((h,j)=>h.classList.toggle("on",j<n));$("#am").textContent=rs(m);const t=T[n];if($("#ds").textContent!=t)$("#ds").textContent=t;$("#r").style.setProperty("--p",v+"%");$("#gb").textContent=m?"Give "+rs(m):"Move the drop"};
+$("#r").oninput=e=>{live=0;run(+e.target.value)};let live=!calm;if(live){const s=performance.now(),f=n=>{if(!live)return;const p=clamp((n-s)/2600,0,1),v=38*(1-Math.pow(1-p,3));$("#r").value=v;run(v);p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}else{$("#r").value=38;run(38)}
+$("#give").dataset.own=1;$("#give").onsubmit=e=>{e.preventDefault();say("This is a sample charity, so no money was taken.")};
+const K=[[84,"#1746e0","goes to pipes, cement and local wages"],[10,"#17b5da","gets us there: jeep, mule and walking"],[6,"#ffcb2e","keeps one small office and one accountant"]];let c=0;$("#drops").innerHTML=K.map((k,i)=>`<i class="k${i}" style="--k:${k[1]}"></i>`.repeat(k[0])).join("");$("#key").innerHTML=K.map((k,i)=>`<button data-i="${i}" aria-pressed="false"><b>${k[0]}</b><span>${k[2]}</span></button>`).join("");
+$("#key").onclick=e=>{const b=e.target.closest("button");if(!b)return;const was=b.getAttribute("aria-pressed")=="true";$$("#key button").forEach(x=>x.setAttribute("aria-pressed",x==b&&!was));$("#drops").classList.toggle("f",!was);$$("#drops i").forEach(d=>d.classList.toggle("s",d.classList.contains("k"+b.dataset.i)))};
+</script>
+</body></html>

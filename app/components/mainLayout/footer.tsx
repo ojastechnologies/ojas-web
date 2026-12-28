@@ -69,6 +69,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-[13.5px]">
               {[
                 { n: ".NET & Dedicated Teams", h: "/hire-developers" },
+                { n: "Website Designs", h: "/website-designs" },
                 { n: "Multi-Platform & Web Design", h: "/portfolio" },
                 { n: "AI Assistants, RAG & Agents", h: "/#rag" },
                 { n: "Web & Software Studio Nepal", h: "/software-development-nepal" },

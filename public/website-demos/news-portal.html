@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Bihani Patra: sample news website</title>
+<meta name="description" content="A sample news website that asks how many minutes you have and lays itself out to fit. Designed by Ojas Technologies. The paper and every story in it are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="news-portal" data-kind="news and magazine publishers"  defer></script>
+<style>
+:root{--o:#ff7a1a;--ink:#17130f;--ln:#d9d3cc;--red:#b52a00}
+body{font:400 19px/1.55 'source-serif',Georgia,serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.06}.s{font-family:'libre-franklin',system-ui,sans-serif}
+a.h{text-decoration:none}a.h:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mast{position:relative;overflow:hidden;background:#ffe9c9;transition:background 1s}.sun{position:absolute;left:50%;bottom:-150px;width:300px;height:300px;margin-left:-150px;border-radius:50%;background:var(--o);transition:transform 1.1s cubic-bezier(.3,1.3,.5,1)}
+.mast .in{position:relative;max-width:1320px;margin:auto;padding:16px clamp(16px,3vw,44px) 0;text-align:center}.mast .row{display:flex;justify-content:space-between;font:600 15px 'libre-franklin',sans-serif}
+.name{display:inline-block;font-weight:700;font-size:clamp(54px,10.4vw,164px);letter-spacing:-.055em;line-height:.86;text-decoration:none;padding:8px 0 26px}
+.ask{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-family:'libre-franklin',sans-serif}.ask>div{max-width:1320px;margin:auto;padding:10px clamp(16px,3vw,44px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}.ask p{font-weight:600;font-size:17px}.ask .b{display:flex;gap:6px;flex:0 0 auto}.ask button{min-height:46px;padding:0 18px;border-radius:99px;background:#3a332c;font-weight:700;transition:.25s}.ask button[aria-pressed=true]{background:var(--o);color:var(--ink)}.ask .left{margin-left:auto;display:flex;align-items:center;gap:12px;font-weight:600;font-size:16px}.ask svg{width:34px;height:34px;transform:rotate(-90deg)}
+.pg{max-width:1320px;margin:auto;padding:clamp(24px,3vw,44px) clamp(16px,3vw,44px) 90px;animation:in .6s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.k{font:700 15px 'libre-franklin',sans-serif;color:var(--red)}
+/* two minutes */
+.two{max-width:1080px}.two li{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:clamp(18px,2.4vw,30px) 0;border-bottom:1px solid var(--ln);align-items:baseline}.two li b{font-size:clamp(46px,6vw,86px);line-height:.8;letter-spacing:-.05em;color:var(--o)}.two li p{font-size:clamp(25px,3.1vw,45px);line-height:1.14;letter-spacing:-.022em;font-weight:600}
+/* five minutes */
+.five article{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(24px,3.4vw,48px) 0;border-bottom:1px solid var(--ln)}.five article:nth-child(even) img{order:2}.five img{width:100%;aspect-ratio:16/10;object-fit:cover}.five h2{font-size:clamp(32px,4.1vw,60px);margin:8px 0 14px}
+/* a full cup */
+.full{display:grid;grid-template-columns:repeat(12,1fr);gap:0 32px}.lead{grid-column:1/9;padding-bottom:28px}.lead img{width:100%;aspect-ratio:16/9.6;object-fit:cover}.lead h2{font-size:clamp(38px,5.2vw,78px);margin:16px 0 14px}.lead .cols{columns:2;column-gap:32px}.lead .cols p+p{text-indent:1.4em}.lead .cols p:first-child::first-letter{font-size:4.1em;float:left;line-height:.78;padding:.08em .1em 0 0;font-weight:700;color:var(--red)}
+.rail{grid-column:9/13;border-left:1px solid var(--ln);padding-left:32px}.rail article{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--ln)}.rail h3{font-size:27px;margin:5px 0 7px}.rail img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:12px}
+.row3{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;border-top:4px solid var(--ink);padding-top:22px;margin-top:6px}.row3 h3{font-size:25px;margin:6px 0}
+.wx{background:#ffe9c9;padding:20px;font-family:'libre-franklin',sans-serif;font-size:17px}.wx svg{width:100%;height:92px;margin-top:10px;overflow:visible}
+.done{text-align:center;padding:44px 0 0;font-size:clamp(27px,3vw,42px);font-weight:600;letter-spacing:-.02em}
+footer{background:var(--o)}footer>div{max-width:1320px;margin:auto;padding:44px clamp(16px,3vw,44px) 84px;display:flex;flex-wrap:wrap;gap:20px 70px;justify-content:space-between;font:600 17px 'libre-franklin',sans-serif}footer .logo{font:700 32px 'source-serif',serif;letter-spacing:-.04em}
+@media(max-width:860px){.lg{display:none}.mast .row span:nth-child(2){display:none}.ask .left{display:none}.ask p{width:100%;font-size:16px}.ask .b{width:100%}.ask button{flex:1;padding:0 8px}.ask>div{gap:8px}.two li{grid-template-columns:44px 1fr}.five article{grid-template-columns:1fr}.five article:nth-child(even) img{order:0}.full{display:block}.lead .cols{columns:1}.rail{border:0;padding:0;border-top:1px solid var(--ln);padding-top:22px}.row3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#pg">Skip to the news</a>
+<div class="mast" id="top"><i class="sun" id="sun"></i><div class="in"><p class="row"><span id="dt"></span><span>Kathmandu, 14° and clear</span><span>Rs 0 today</span></p><h1><a class="name" href="#top" data-brand>Bihani Patra</a></h1></div></div>
+<div class="ask"><div><p>How long is your tea?</p><div class="b" id="b" role="group" aria-label="Minutes you have to read"></div><p class="left"><span id="lf"></span><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#574d43" stroke-width="6"/><circle id="arc" cx="18" cy="18" r="14" fill="none" stroke="#ff7a1a" stroke-width="6" pathLength="100" stroke-dasharray="0 100"/></svg></p></div></div>
+<main id="pg" aria-live="polite"></main>
+<footer><div><p class="logo" data-brand>Bihani Patra</p><p>Printed nowhere, read everywhere</p><p>Every story here is made up</p></div></footer>
+<script type="module">
+const {$,$$,onScroll,clamp}=kit,P="/website-demos/kit/photos/news-";
+const N=[["City","Electric buses reach the last stop","The blue buses now run all the way to the hill. The first one left at five, with eleven people and a goat.","bus","Eleven people and a goat were on the first bus to the hill."],["Farming","A good year for greens","Rain came in the right weeks. Farmers in the terraces say the baskets are the heaviest in six years.","farm","Rain came on time, so vegetables will be cheaper until spring."],["Old town","The square will close to cars on Saturdays","Shopkeepers were worried. After the first Saturday, most of them asked for Sundays too.","square","No cars in the old square on Saturdays, starting this week."],["Sport","Village team wins on borrowed boots","They walked four hours to the ground, borrowed boots from the other side, and won by one goal.","ball","A village team borrowed the other side’s boots, then beat them."]];
+const extra=["School lunch will have an egg on Wednesdays."];
+const link=(t,c="h")=>`<a class="${c}" href="#top">${t}</a>`;
+const V={2:()=>`<div class="pg"><ol class="two">${[...N.map(n=>n[4]),...extra].map((t,i)=>`<li><b>${i+1}</b><p>${t}</p></li>`).join("")}</ol><p class="done">That’s everything. Finish your tea.</p></div>`,
+5:()=>`<div class="pg five">${N.map((n,i)=>`<article><img src="${P+n[3]}.webp" alt="" width="1120" height="836" ${i>1?'loading="lazy"':""}><div><p class="k">${n[0]}</p><h2>${link(n[1])}</h2><p>${n[2]}</p></div></article>`).join("")}<p class="done">Five minutes, done. Good morning.</p></div>`,
+15:()=>`<div class="pg full"><article class="lead"><img src="${P}square.webp" alt="The old square in morning light" width="1120" height="836"><h2>${link("The square will close to cars on Saturdays")}</h2><div class="cols"><p>Shopkeepers were worried at first. Fewer cars, they thought, would mean fewer buyers. On the first Saturday the brass seller at the corner sold out before noon and closed early to go for a walk.</p><p>“I could hear the pigeons,” he said. “I have worked here for thirty one years and I had forgotten they make a noise.”</p><p>By the afternoon there were chess boards on the temple steps and a queue for yoghurt. Nine of the twelve shops we asked now want Sundays as well.</p><p>The ward office will decide next month. Until then, bring your own chair.</p></div></article><aside class="rail"><article><img src="${P}bus.webp" alt="A blue electric bus" width="1120" height="836"><p class="k">City</p><h3>${link(N[0][1])}</h3><p>${N[0][2]}</p></article><article class="wx"><b>Today’s sky</b><svg viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74C50 70 80 20 140 16S240 40 300 66" fill="none" stroke="#ff7a1a" stroke-width="5" vector-effect="non-scaling-stroke"/></svg><p>6° at dawn, 19° at two, 9° by dinner. Take a jacket off, then put it on again.</p></article></aside><div class="row3">${[1,3].map(i=>`<article><img src="${P+N[i][3]}.webp" alt="" loading="lazy" width="1120" height="836" style="aspect-ratio:16/10;object-fit:cover;width:100%"><p class="k" style="margin-top:12px">${N[i][0]}</p><h3>${link(N[i][1])}</h3><p>${N[i][2]}</p></article>`).join("")}<article><p class="k">Letters</p><h3>${link("My neighbour’s rooster")}</h3><p>Sir, it is not five o’clock when he says it is five o’clock. He has been wrong since Dashain. I have spoken to him and to the neighbour.</p><p style="margin-top:14px">Yours, tired, Kalimati</p><p class="k" style="margin-top:26px">Kitchen</p><h3>${link("Three things to do with old roti")}</h3><p>Fry it, layer it, or give it to the crow who comes at four.</p></article></div></div>`};
+let m=5;const draw=()=>{$("#b").innerHTML=[2,5,15].map(x=>`<button data-m="${x}" aria-pressed="${x==m}">${x} min<span class="lg">utes</span></button>`).join("");$("#pg").innerHTML=V[m]();$("#sun").style.transform=`translateY(${{2:-10,5:-70,15:-150}[m]}px)`;move()};
+const move=()=>{const p=clamp(scrollY/Math.max(1,document.querySelector(".sample-end,footer").offsetTop-innerHeight),0,1);$("#arc").setAttribute("stroke-dasharray",p*100+" 100");const l=Math.ceil(m*(1-p));$("#lf").textContent=l?`${l} ${l==1?"minute":"minutes"} left`:"All read"};
+$("#b").onclick=e=>{const b=e.target.closest("button");if(b){m=+b.dataset.m;draw();$(`[data-m="${m}"]`).focus({preventScroll:true});const y=$("#pg").offsetTop-80;if(scrollY>y)scrollTo({top:y})}};
+$("#dt").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});draw();onScroll(move);
+</script>
+</body></html>

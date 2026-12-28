@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Pidhi Kitchen: sample restaurant website</title>
+<meta name="description" content="A sample restaurant website laid out as one long table seen from above. Designed by Ojas Technologies. The restaurant and its prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="restaurant" data-kind="restaurants and cafés" defer></script>
+<style>
+:root{--t:#0f5f5c;--dk:#08302f;--chili:#f4512c;--tur:#ffc83d;--milk:#fffdf6}
+body{font:400 18px/1.6 'hind',system-ui,sans-serif;color:var(--dk);background:var(--milk)}
+h1,h2,h3{font-family:'rozha',Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+/* the long table */
+.track{height:420vh;position:relative}
+.table{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:var(--t);color:#fff}
+.edge{position:absolute;left:0;right:0;height:17px;background:#d59a55;z-index:3}.edge.b{bottom:0;box-shadow:inset 0 6px 0 #b67c3b}.edge.a{top:0;box-shadow:inset 0 -6px 0 #b67c3b}
+.top{position:absolute;z-index:5;left:0;right:0;top:17px;display:flex;align-items:center;gap:26px;padding:18px clamp(18px,3.6vw,54px)}
+.logo{font:400 29px 'rozha',serif;text-decoration:none}.top nav{margin-left:auto;display:flex;gap:26px;align-items:center}.top nav a{text-decoration:none;font-weight:600}
+.book{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--tur);color:var(--dk);font-weight:600;text-decoration:none}
+.row{position:absolute;inset:0;display:flex;align-items:center;will-change:transform;width:max-content;padding-left:clamp(18px,3.6vw,54px)}
+.say{width:min(620px,86vw);padding-right:30px;flex:none}.say h1{font-size:clamp(56px,8.4vw,132px);line-height:.9}.say p{margin-top:22px;max-width:380px;font-size:20px}
+.pl{position:relative;flex:none;width:min(66svh,540px,84vw);margin-right:clamp(10px,3vw,60px);text-align:center;color:#fff}
+.pl:nth-child(odd){margin-top:9svh}.pl:nth-child(even){margin-top:-7svh}
+.pl .im{display:block;border-radius:50%;aspect-ratio:1;overflow:hidden;-webkit-mask:radial-gradient(circle closest-side,#000 96%,transparent 98.5%);mask:radial-gradient(circle closest-side,#000 96%,transparent 98.5%)}.pl .sh{display:block;filter:drop-shadow(0 18px 22px rgba(3,28,27,.5))}
+.pl img{width:100%;height:100%;object-fit:cover;transform:rotate(var(--rot,0deg)) scale(var(--k))}
+.pl .t{position:absolute;left:50%;bottom:-9%;transform:translateX(-50%);width:max-content;max-width:92%;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 22px;border-radius:16px;background:var(--milk);color:var(--dk);text-align:left;box-shadow:0 12px 30px rgba(4,30,29,.35)}
+.pl h2{font-size:25px}.pl .t p{font-size:16px;line-height:1.3}.pl .t button{min-width:92px;height:52px;border-radius:12px;background:var(--chili);color:#2a0900;font-weight:600}.pl .t button.on{background:var(--tur)}
+.end{width:min(560px,86vw);flex:none;padding:0 30px}.end h2{font-size:clamp(46px,6vw,92px)}
+.hint{position:absolute;z-index:4;left:clamp(18px,3.6vw,54px);bottom:38px;font-weight:600;transition:opacity .4s}
+/* order slip */
+.slip{position:fixed;z-index:25;left:50%;bottom:0;transform:translate(-50%,110%);width:min(560px,calc(100vw - 24px));background:var(--milk);color:var(--dk);border-radius:20px 20px 0 0;box-shadow:0 -10px 50px rgba(4,30,29,.35);padding:16px 22px 18px;visibility:hidden;transition:visibility .55s,transform .55s cubic-bezier(.2,.9,.2,1)}
+.slip.on{transform:translate(-50%,0);visibility:visible}.slip>div{display:flex;align-items:center;justify-content:space-between;gap:16px}.slip strong{font:400 25px 'rozha',serif}.slip p{font-size:16px;line-height:1.35}
+/* pick a table */
+.w{max-width:1280px;margin:auto;padding:clamp(70px,9vw,140px) clamp(18px,3.6vw,54px)}
+.w h2{font-size:clamp(42px,6vw,88px);max-width:12ch}
+.plan{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,5vw,80px);margin-top:46px;align-items:start}
+.plan svg{width:100%;height:auto;border-radius:26px;background:#f3e8cf}
+.tb{cursor:pointer}.tb rect,.tb circle.top_{fill:#fff;stroke:#d59a55;stroke-width:3;transition:fill .3s}.tb .c{fill:#d59a55;transition:fill .3s}.tb text{font:600 17px 'hind',sans-serif;fill:var(--dk);text-anchor:middle;pointer-events:none}
+.tb[aria-disabled=true]{cursor:default}.tb[aria-disabled=true] rect,.tb[aria-disabled=true] circle.top_{fill:#e2d3b1}.tb[aria-disabled=true] text{fill:#6e6045}
+.tb[aria-pressed=true] rect,.tb[aria-pressed=true] circle.top_{fill:var(--chili)}.tb[aria-pressed=true] .c{fill:var(--dk)}.tb:focus-visible{outline:none}.tb:focus-visible .top_,.tb:focus-visible rect{stroke:var(--dk);stroke-width:6}
+.f label,.f legend{display:block;font-weight:600;margin-bottom:8px}.f>*+*{margin-top:26px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-width:52px;min-height:50px;padding:0 16px;border-radius:12px;background:#f3e8cf;font-weight:600}.seg button[aria-pressed=true]{background:var(--t);color:#fff}
+.res{font:400 clamp(26px,2.5vw,34px)/1.22 'rozha',serif}
+.go{min-height:56px;padding:0 28px;border-radius:14px;background:var(--chili);color:#2a0900;font-weight:600;font-size:18px}.go:hover{background:#ff6a48}
+.who{display:grid;grid-template-columns:1fr 1.2fr;background:var(--tur)}.who img{width:100%;height:100%;object-fit:cover;min-height:460px}.who div{padding:clamp(48px,8vw,130px) clamp(24px,6vw,100px);align-self:center}.who h2{font-size:clamp(38px,5vw,74px)}.who p{font-size:20px;margin-top:20px;max-width:42ch}
+footer{background:var(--dk);color:#fff}footer .w{padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}footer h3{font-size:24px;margin-bottom:8px}
+@media(max-width:820px){.top nav a:not(.book){display:none}.pl{width:min(56svh,80vw)}.say h1{font-size:clamp(54px,17vw,84px)}.say{width:84vw}.plan,.who,footer .w{grid-template-columns:1fr}.who img{min-height:0;aspect-ratio:4/3}.pl .t{padding-left:16px;gap:10px}.pl h2{font-size:21px}.hint{bottom:30px}}
+@media(prefers-reduced-motion:reduce){.track{height:auto}.table{position:relative;overflow-x:auto}.row{position:relative;height:100%;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to booking a table</a>
+<main>
+<section class="track" id="track" aria-label="Our menu, on one long table"><div class="table"><div class="edge a"></div>
+<header class="top"><a class="logo" href="#track" data-brand>Pidhi Kitchen</a><nav aria-label="Main"><a href="#who">Our cook</a><a href="#find">Find us</a><a class="book" href="#plan">Book a table</a></nav></header>
+<div class="row" id="row"><div class="say"><h1>Come, sit. It’s ready.</h1><p>Home food from all over Nepal, on one long table in Patan.</p></div></div>
+<p class="hint" id="hint">Scroll to walk along the table</p><div class="edge b"></div></div></section>
+<section class="w" id="plan"><h2>Choose where you sit.</h2><div class="plan"><svg id="floor" viewBox="0 0 700 500" role="group" aria-label="The dining room"></svg>
+<div class="f"><fieldset><legend>How many of you?</legend><div class="seg" id="many"></div></fieldset><fieldset><legend>What time tonight?</legend><div class="seg" id="time"></div></fieldset><p class="res" id="res" aria-live="polite"></p><button class="go" id="go">Keep this table</button></div></div></section>
+<section class="who" id="who"><img src="/website-demos/kit/photos/eat-chef.webp" alt="Our cook putting food on a plate in a bright kitchen" loading="lazy" width="1120" height="836"><div data-r><h2>Maiya cooks the way her mother did.</h2><p>The lentils start at six in the morning. The pickle is three weeks old before you taste it. Nothing here is quick, except the tea.</p></div></section>
+</main>
+<footer id="find"><div class="w"><div><p class="logo" data-brand>Pidhi Kitchen</p><p>Behind the square, Patan</p></div><div><h3>Open</h3><p>Every day, 10 am to 9 pm</p></div><div><h3>Call us</h3><p><a href="tel:0">01-0000000</a></p></div></div></footer>
+<aside class="slip" id="slip" aria-live="polite"><div><div><strong id="sn"></strong><p id="sl"></p></div><button class="go" id="so">Send to kitchen</button></div></aside>
+<script type="module">
+const {$,$$,rs,say,clamp,onScroll,calm}=kit,P="/website-demos/kit/photos/dish-";
+const M=[["dalbhat","Dal bhat","Rice, lentils, greens, pickle",420,1.66],["momo","Momo","Ten, with tomato sauce",280,1.36],["baji","Samay baji","The Newar feast plate",520,1.74],["selroti","Sel roti","Two, warm",120,1.88],["dhau","Juju dhau","The king of yoghurt",150,1.76],["tea","Milk tea","With cardamom",60,2.1]];
+$("#row").insertAdjacentHTML("beforeend",M.map(m=>`<article class="pl"><span class="sh"><span class="im"><img style="--k:${m[4]}" src="${P+m[0]}.webp" alt="${m[1]}, seen from above" width="720" height="720"></span></span><div class="t"><div><h2>${m[1]}</h2><p>${m[2]}<br>${rs(m[3])}</p></div><button data-m="${m[0]}" aria-label="Add ${m[1]}">Add</button></div></article>`).join("")+`<div class="end"><h2>Eaten here, or at home?</h2><p style="margin:20px 0 28px;font-size:20px">Book a table for tonight, or add plates and we bring them to you.</p><a class="book" href="#plan">Book a table</a></div>`);
+const row=$("#row"),tr=$("#track");
+if(!calm)onScroll(()=>{const max=row.scrollWidth-innerWidth,p=clamp(-tr.getBoundingClientRect().top/(tr.offsetHeight-innerHeight),0,1);row.style.transform=`translateX(${-p*max}px)`;row.style.setProperty("--rot",p*120-20+"deg");$("#hint").style.opacity=p>.03?0:1});
+// Keyboard users: bring a focused plate into view.
+row.addEventListener("focusin",e=>{const a=e.target.closest(".pl,.end");if(!a||calm)return;row.parentElement.scrollLeft=0;const max=row.scrollWidth-innerWidth,x=clamp((a.offsetLeft-innerWidth/2+a.offsetWidth/2)/max,0,1);const r=a.getBoundingClientRect();if(r.left<0||r.right>innerWidth)scrollTo({top:tr.offsetTop+x*(tr.offsetHeight-innerHeight)})});
+const O={};row.onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;O[b.dataset.m]=(O[b.dataset.m]||0)+1;b.textContent="Add ("+O[b.dataset.m]+")";b.classList.add("on");const k=M.filter(m=>O[m[0]]);$("#sn").textContent=rs(k.reduce((a,m)=>a+m[3]*O[m[0]],0));$("#sl").textContent=k.map(m=>(O[m[0]]>1?O[m[0]]+" ":"")+m[1]).join(", ");$("#slip").classList.add("on")};
+$("#so").onclick=()=>{$("#slip").classList.remove("on");for(const k in O)delete O[k];$$("[data-m]").forEach(b=>{b.textContent="Add";b.classList.remove("on")});say("This is a sample restaurant, so nothing was ordered.")};
+addEventListener("scroll",()=>{if($("#plan").getBoundingClientRect().top<innerHeight*.4)$("#slip").classList.remove("on")},{passive:true});
+// The dining room
+const T=[["Window 1",2,92,92,"r"],["Window 2",2,252,92,"r"],["Window 3",4,430,92,"b"],["Corner",6,600,150,"c"],["Middle",4,170,262,"b"],["Long table",8,390,270,"l"],["Garden",4,600,372,"c"],["By the kitchen",2,110,410,"r"]];
+const full={"5 pm":[2],"6 pm":[0,4],"7 pm":[1,3,4],"8 pm":[0,2,5,7]};let many=2,time="6 pm",pick=1;
+const seat=(x,y)=>`<circle class="c" cx="${x}" cy="${y}" r="11"/>`;
+const floor=()=>{const off=i=>full[time].includes(i)||T[i][1]<many;if(off(pick))pick=T.findIndex((t,i)=>!off(i));
+$("#floor").innerHTML=`<path d="M20 20h660v460H20z" fill="none" stroke="#d59a55" stroke-width="8"/><path d="M60 20h70M215 20h75M390 20h90" stroke="#9fd8e6" stroke-width="12"/><path d="M20 340v110h-0M20 470h10" stroke="#d59a55"/><rect x="190" y="430" width="250" height="46" rx="8" fill="#0f5f5c"/><text x="315" y="459" text-anchor="middle" fill="#fff" font-size="18" font-family="hind">Kitchen</text>`+T.map((t,i)=>{const [n,s,x,y,k]=t,o=off(i);let g="";if(k=="r")g=seat(x-42,y)+seat(x+42,y)+`<circle class="top_" cx="${x}" cy="${y}" r="29"/>`;if(k=="b")g=[-28,28].map(d=>seat(x+d,y-44)+seat(x+d,y+44)).join("")+`<rect x="${x-54}" y="${y-31}" width="108" height="62" rx="12"/>`;if(k=="c")g=Array.from({length:s},(_,j)=>{const a=j/s*6.283;return seat(x+Math.cos(a)*58,y+Math.sin(a)*58)}).join("")+`<circle class="top_" cx="${x}" cy="${y}" r="44"/>`;if(k=="l")g=[-72,-24,24,72].map(d=>seat(x+d,y-44)+seat(x+d,y+44)).join("")+`<rect x="${x-100}" y="${y-31}" width="200" height="62" rx="12"/>`;
+return `<g class="tb" role="button" tabindex="${o?-1:0}" data-t="${i}" aria-disabled="${o}" aria-pressed="${i==pick}" aria-label="${n}, ${s} seats${o?", not free":""}">${g}<text x="${x}" y="${y+6}">${o?"–":s}</text></g>`}).join("");
+$("#res").textContent=pick<0?`Nothing is free for ${many} at ${time}. Try another time.`:`${T[pick][0]}, tonight at ${time}, for ${many==1?"one":many}.`;$("#go").hidden=pick<0};
+const seg=()=>{$("#many").innerHTML=[1,2,4,6,8].map(n=>`<button aria-pressed="${n==many}">${n}</button>`).join("");$("#time").innerHTML=Object.keys(full).map(n=>`<button aria-pressed="${n==time}">${n}</button>`).join("")};seg();floor();
+$("#many").onclick=e=>{if(e.target.matches("button")){many=+e.target.textContent;seg();floor()}};$("#time").onclick=e=>{if(e.target.matches("button")){time=e.target.textContent;seg();floor()}};
+const pk=e=>{const g=e.target.closest(".tb");if(g&&g.getAttribute("aria-disabled")!="true"){pick=+g.dataset.t;floor();$(`[data-t="${pick}"]`).focus({preventScroll:true})}};$("#floor").onclick=pk;$("#floor").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();pk(e)}};
+$("#go").onclick=()=>say("This is a sample restaurant, so no table was booked.");
+</script>
+</body></html>

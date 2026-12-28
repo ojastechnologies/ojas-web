@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Jhola Fresh: sample grocery delivery website</title>
+<meta name="description" content="A sample grocery website where a cloth bag fills up as you shop. Designed by Ojas Technologies. The shop and its prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="grocery-delivery" data-kind="grocery and food shops" data-side="left" defer></script>
+<style>
+:root{--g:#0a6b34;--deep:#073f22;--lem:#ffe04a;--leaf:#e4f6d8}
+body{font:500 17px/1.55 'gabarito',system-ui,sans-serif;color:var(--deep);background:#fff}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:.98}
+.top{background:var(--lem);padding:18px clamp(18px,3.4vw,48px) 0;position:relative}
+.bar{display:flex;align-items:center;gap:26px;max-width:1400px;margin:auto}
+.logo{font-weight:900;font-size:27px;letter-spacing:-.04em;text-decoration:none}.bar nav{margin-left:auto;display:flex;gap:24px}.bar nav a{text-decoration:none;font-weight:600;font-size:18px}
+.hero{max-width:1400px;margin:auto;padding:clamp(30px,5vw,64px) 0 clamp(70px,8vw,120px);display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:end}
+.hero h1{font-size:clamp(54px,9.2vw,148px);letter-spacing:-.055em;line-height:.86}
+.slot{background:#fff;border-radius:28px;padding:24px;max-width:420px;justify-self:end;width:100%}
+.slot h2{font-size:25px;margin-bottom:14px}.slot div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot button{min-height:64px;padding:8px 14px;border-radius:18px;background:var(--leaf);text-align:left;font-weight:700;line-height:1.2}.slot small{display:block;font-weight:500;font-size:15px}.slot button[aria-pressed=true]{background:var(--g);color:#fff}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46px}
+.lay{max-width:1400px;margin:auto;padding:clamp(28px,4vw,56px) clamp(18px,3.4vw,48px) 90px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,64px);align-items:start}
+.lay h2{font-size:clamp(36px,4.4vw,60px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:34px 22px;margin-top:30px}
+.p{text-align:left;position:relative;display:block;width:100%}
+.p .o{display:block;position:relative;aspect-ratio:1;border-radius:50%;background:var(--c);overflow:hidden;transition:border-radius .6s cubic-bezier(.3,1.3,.5,1)}
+.p:hover .o{border-radius:30%}
+.p img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transform:scale(1.02);transition:transform .7s cubic-bezier(.2,.7,.2,1)}.p:hover img{transform:scale(1.1) rotate(4deg)}
+.p b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:14px;line-height:1.1}.p em{font-style:normal}
+.p u{position:absolute;right:4px;top:4px;width:50px;height:50px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:27px;text-decoration:none;font-weight:600;transition:.3s}.p u.on{background:#ff5b2e;font-size:21px}
+/* the cloth bag */
+.side{position:sticky;top:20px}
+.jh{position:relative;height:min(430px,54vh);min-height:330px;transition:transform .5s cubic-bezier(.3,1.7,.5,1);transform-origin:50% 0}.jh.bump{transform:scale(1.03,.97)}
+.jh svg{position:absolute;inset:0;width:100%;height:100%}
+.in{position:absolute;left:13%;right:13%;top:31%;bottom:6%;overflow:hidden;border-radius:0 0 40px 40px}
+.in img{position:absolute;width:84px;height:84px;object-fit:cover;border-radius:50%;border:4px solid #fff;transition:top .8s cubic-bezier(.4,1.35,.5,1)}
+.empty{position:absolute;inset:44% 20% auto;text-align:center;font-size:19px;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:800;letter-spacing:-.03em;padding:18px 4px 4px}
+.list{padding:0 4px;max-height:132px;overflow:auto}.list li{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.list button{text-decoration:underline;text-underline-offset:3px;min-height:28px}
+.go{display:flex;width:100%;min-height:60px;margin-top:14px;border-radius:22px;background:var(--g);color:#fff;font-size:20px;font-weight:800;align-items:center;justify-content:center;transition:background .25s}.go:hover{background:var(--deep)}.go:disabled{background:#cfe3d4;color:#3c5a46;cursor:default}
+/* tonight */
+.cook{background:#ff6a3d;color:#2c0d02;padding:clamp(60px,7vw,110px) clamp(18px,3.4vw,48px)}
+.cook>div{max-width:1400px;margin:auto}.cook h2{font-size:clamp(40px,6vw,92px);max-width:11ch}
+.ck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.ck article{background:#fff;border-radius:34px;padding:26px;display:flex;flex-direction:column;gap:16px}.ck h3{font-size:30px}
+.ing{display:flex;margin-bottom:auto}.ing img{width:74px;height:74px;object-fit:cover;border-radius:50%;border:3px solid #fff;background:#fff;margin-right:-16px;box-shadow:0 0 0 1px #eedfd6}
+.ck button{min-height:54px;border-radius:18px;background:#2c0d02;color:#fff;font-weight:700;font-size:18px}
+.farm{display:grid;grid-template-columns:1fr 1fr;min-height:480px}.farm img{width:100%;height:100%;object-fit:cover}.farm div{background:var(--leaf);padding:clamp(36px,6vw,96px);align-self:stretch;display:flex;flex-direction:column;justify-content:center}.farm h2{font-size:clamp(36px,4.6vw,66px)}.farm p{font-size:20px;margin-top:20px;max-width:44ch}
+footer{background:var(--deep);color:#fff;padding:50px clamp(18px,3.4vw,48px)}footer div{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;font-size:18px}
+.mini{display:none}
+@media(max-width:960px){.bar nav{display:none}.hero{grid-template-columns:1fr;gap:34px}.slot{justify-self:start;max-width:none}.lay{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:26px 14px}.p b{font-size:20px}.ck,.farm{grid-template-columns:1fr}.farm img{aspect-ratio:4/3}
+.mini{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:12px;min-height:60px;border-radius:22px;background:var(--deep);color:#fff;align-items:center;justify-content:space-between;padding:0 20px;font-size:19px;font-weight:700;text-decoration:none;transform:translateY(90px);transition:transform .5s}.mini.on{transform:none}.sample-bar{bottom:84px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+<div class="top" id="top"><header class="bar"><a class="logo" href="#top" data-brand>Jhola Fresh</a><nav aria-label="Main"><a href="#shop">Shop</a><a href="#cook">Cook tonight</a><a href="#farm">Our farmers</a></nav></header>
+<div class="hero"><h1>Picked today. Here by seven.</h1><div class="slot"><h2>When shall we come?</h2><div id="slots" role="group" aria-label="Delivery time"></div></div></div>
+<svg class="edge" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46V26q50-26 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v20z" fill="#fff"/></svg></div>
+<main class="lay" id="shop">
+<section><h2>Fill your jhola</h2><ul class="grid" id="grid"></ul></section>
+<aside class="side" id="bag" aria-label="Your bag"><div class="jh" id="jh"><svg viewBox="0 0 380 430" preserveAspectRatio="none" aria-hidden="true"><path d="M92 128C96 34 146 12 190 12s94 22 98 116" fill="none" stroke="#c58a2c" stroke-width="15" stroke-linecap="round"/><path d="M36 122h308l-14 258q-3 42-46 42H96q-43 0-46-42z" fill="#ffefb0"/></svg><div class="in" id="in"></div><svg viewBox="0 0 380 430" preserveAspectRatio="none" aria-hidden="true" style="pointer-events:none"><path d="M36 122h308l-2 30q-19 20-38 0t-38 0-38 0-38 0-38 0-38 0-38 0-38 0z" fill="#0a6b34"/><path d="M36 122h308l-14 258q-3 42-46 42H96q-43 0-46-42z" fill="none" stroke="#0a6b34" stroke-width="6"/></svg><p class="empty" id="empty">Press anything to drop it in.</p></div>
+<p class="tot"><span>Total</span><span id="tot">Rs 0</span></p><ul class="list" id="list"></ul><button class="go" id="go" disabled>Your bag is empty</button></aside>
+</main>
+<section class="cook" id="cook"><div><h2>What are you cooking tonight?</h2><div class="ck" id="ck"></div></div></section>
+<section class="farm" id="farm"><img src="/website-demos/kit/photos/news-farm.webp" alt="A farmer with a basket of vegetables in a green field" width="1120" height="836" loading="lazy"><div><h2>From 40 farms near the valley.</h2><p>We tell farmers in the evening what you ordered. They pick it at sunrise, so nothing waits in a store for days.</p></div></section>
+<footer><div><p class="logo" data-brand>Jhola Fresh</p><p>Baneshwor, Kathmandu</p><p><a href="tel:0">01-0000000</a></p></div></footer>
+<a class="mini" id="mini" href="#bag"><span id="mn"></span><span id="mt"></span></a>
+<script type="module">
+const {$,rs,say}=kit,P="/website-demos/kit/photos/veg-";
+const I={tomato:["Tomatoes","1 kg",90,"#ffd3c9"],spinach:["Spinach","one bunch",40,"#d6f0c4"],cauli:["Cauliflower","one, big",80,"#e2efd2"],orange:["Mandarins","1 kg",160,"#ffe0b0"],eggs:["Eggs","six",110,"#f7e2cb"],milk:["Milk","1 litre",120,"#d6ebf7"],rice:["Jumla rice","1 kg",210,"#f3ead6"],honey:["Wild honey","500 g",650,"#ffe9a6"]};
+const bag={};let drop=[];
+$("#slots").innerHTML=["Tomorrow|6 to 7 am","Tomorrow|7 to 9 am","Tomorrow|5 to 7 pm","Saturday|7 to 9 am"].map((s,i)=>`<button aria-pressed="${i==0}"><small>${s.split("|")[0]}</small>${s.split("|")[1]}</button>`).join("");
+$("#slots").onclick=e=>{const b=e.target.closest("button");if(b)for(const x of $("#slots").children)x.setAttribute("aria-pressed",x==b)};
+$("#grid").innerHTML=Object.entries(I).map(([k,i])=>`<li><button class="p" data-a="${k}" aria-label="Add ${i[0]}, ${i[1]}, ${rs(i[2])}"><span class="o" style="--c:${i[3]}"><img src="${P+k}.webp" alt="" width="720" height="720"></span><u id="u-${k}">+</u><b>${i[0]}</b><em>${i[1]}, ${rs(i[2])}</em></button></li>`).join("");
+$("#ck").innerHTML=[["Saag and rice","For two people",["spinach","rice","tomato"]],["Egg curry","For three people",["eggs","tomato","rice"]],["Kheer","Something sweet",["milk","rice","honey"]]].map(r=>`<article><h3>${r[0]}</h3><p>${r[1]}</p><div class="ing">${r[2].map(k=>`<img src="${P+k}.webp" alt="${I[k][0]}" loading="lazy">`).join("")}</div><button data-all="${r[2]}">Add all three, ${rs(r[2].reduce((a,k)=>a+I[k][2],0))}</button></article>`).join("");
+const add=k=>{bag[k]=(bag[k]||0)+1;const n=drop.length,m=document.createElement("img"),box=$("#in");m.src=P+k+".webp";m.alt="";const col=n%3,row=Math.floor(n/3)%4,w=box.clientWidth;m.style.cssText=`left:${col*(w-84)/2+(row%2?6:-2)}px;top:-100px;transform:rotate(${(n*47)%60-30}deg);background:${I[k][3]};z-index:${n}`;box.append(m);m.dataset.k=k;drop.push(m);m.getBoundingClientRect();m.style.top=box.clientHeight-88-row*62+"px";$("#jh").classList.add("bump");setTimeout(()=>$("#jh").classList.remove("bump"),260);upd()};
+const upd=()=>{const ks=Object.keys(bag).filter(k=>bag[k]),t=ks.reduce((a,k)=>a+bag[k]*I[k][2],0),n=ks.reduce((a,k)=>a+bag[k],0);$("#tot").textContent=rs(t);$("#empty").hidden=n>0;$("#go").disabled=!n;$("#go").textContent=n?"Send my order":"Your bag is empty";$("#mini").classList.toggle("on",n>0);$("#mn").textContent=n+(n==1?" thing in your jhola":" things in your jhola");$("#mt").textContent=rs(t);
+$("#list").innerHTML=ks.map(k=>`<li><span>${bag[k]} × ${I[k][0]}</span><button data-out="${k}" aria-label="Take out one ${I[k][0]}">Take out</button></li>`).join("");for(const k in I){const u=$("#u-"+k);u.textContent=bag[k]||"+";u.classList.toggle("on",!!bag[k])}};
+document.addEventListener("click",e=>{const a=e.target.closest("[data-a]"),l=e.target.closest("[data-all]"),o=e.target.closest("[data-out]");if(a)add(a.dataset.a);if(l)l.dataset.all.split(",").forEach((k,i)=>setTimeout(add,i*220,k));if(o){const k=o.dataset.out;bag[k]--;const i=drop.findLastIndex(m=>m.dataset.k==k);drop[i].remove();drop.splice(i,1);upd()}});
+$("#go").onclick=()=>say("This is a sample shop, so nothing was ordered.");
+</script>
+</body></html>

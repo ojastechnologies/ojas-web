@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Gharko Saancho: sample property website</title>
+<meta name="description" content="A sample property website that starts with a map and hangs the homes you like on a key ring. Designed by Ojas Technologies. The company, homes and prices are invented.">
+<link rel="stylesheet" href="/website-demos/kit/kit.css">
+<script src="/website-demos/kit/kit.js" data-slug="real-estate" data-kind="property and housing companies"  defer></script>
+<style>
+:root{--ink:#17261f;--g:#0c7a55;--key:#e2a21b;--r:#f0452c;--land:#e2efd6}
+body{font:400 17px/1.55 'familjen',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.04}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,36%);height:100svh;min-height:600px}
+.map{position:relative;overflow:hidden;background:var(--land)}.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.logo{font-weight:700;font-size:23px;letter-spacing:-.03em;text-decoration:none}
+.bar{position:absolute;left:16px;top:16px;right:16px;display:flex;justify-content:space-between;gap:10px;z-index:4;align-items:flex-start}.bar .logo{background:#fff;border-radius:14px;padding:11px 18px}
+.pin{position:absolute;transform:translate(-50%,-100%);z-index:2;min-height:44px;padding:0 13px;border-radius:14px;background:#fff;font-weight:700;font-size:16px;box-shadow:0 5px 16px rgba(20,50,30,.22);transition:background .25s,color .25s,scale .35s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;margin-left:-7px;background:inherit;transform:rotate(45deg);border-radius:3px}.pin.on{background:var(--r);color:#2b0600;z-index:3;scale:1.12}.pin.off{opacity:.38;scale:.82}
+.ring{position:absolute;left:22px;bottom:0;z-index:4;display:flex;align-items:flex-end;gap:14px;height:170px}
+.ring svg{overflow:visible;height:190px;width:200px}.k{transform-origin:60px 34px;transition:transform .8s cubic-bezier(.3,1.7,.5,1)}
+.ring p{background:#fff;border-radius:14px;padding:10px 15px;margin-bottom:22px;max-width:210px;font-weight:600;line-height:1.3;font-size:16px}
+.side{display:flex;flex-direction:column;min-height:0}
+.ask{padding:22px 24px 16px;border-bottom:1px solid #d6e2da}.ask h1{font-size:clamp(30px,2.7vw,42px);margin-bottom:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{min-height:44px;padding:0 15px;border-radius:12px;background:#e9f3ec;font-weight:600}.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.ask label{display:flex;gap:14px;align-items:center;margin-top:12px;font-weight:600}.ask input{flex:1;accent-color:var(--g);height:34px;min-width:0}.ask output{min-width:84px;text-align:right;max-width:150px;line-height:1.25}
+.list{overflow:auto;padding:8px 24px 90px;flex:1}
+.h{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid #d6e2da;position:relative}.h img{width:150px;height:118px;object-fit:cover;border-radius:16px}.h h3{font-size:21px}.h h3 button{text-align:left}.h h3 button::after{content:"";position:absolute;inset:0}.h p{font-size:16px;line-height:1.4;color:#3d5047}.h .pr{font-weight:700;color:var(--ink)}
+.h.on h3{color:#b3260f}.sv{position:absolute;z-index:1;right:0;bottom:12px;min-width:46px;height:44px;display:grid;place-items:center;border-radius:12px}.sv svg{width:30px}.sv path,.sv circle{fill:none;stroke:var(--ink);stroke-width:2.2;transition:.25s}.sv[aria-pressed=true] path,.sv[aria-pressed=true] circle{fill:var(--key);stroke:#8a5d00}
+.w{max-width:1260px;margin:auto;padding:clamp(70px,9vw,130px) clamp(18px,3vw,44px)}.w h2{font-size:clamp(40px,5.2vw,78px)}
+.day{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}.day img{width:100%;aspect-ratio:5/4.2;object-fit:cover;border-radius:26px}
+.day dl{margin-top:26px}.day dl div{display:grid;grid-template-columns:1fr auto;gap:20px;padding:15px 0;border-top:1px solid #a9c2b3;font-size:20px}.day dd{font-weight:700}
+.pay{background:var(--key)}.pay .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}.pay label{display:block;font-weight:600;font-size:19px;margin-bottom:20px}.pay input{width:100%;accent-color:var(--ink);height:40px}.pay strong{font-size:clamp(40px,5vw,74px);letter-spacing:-.04em;line-height:1;display:block}
+footer{background:var(--ink);color:#fff}footer .w{padding-block:52px;display:flex;flex-wrap:wrap;gap:22px 70px;justify-content:space-between}
+@media(max-width:880px){.app{grid-template-columns:minmax(0,1fr);height:auto}.map{height:58svh;min-height:380px}.list{overflow:visible;padding-bottom:30px}.pin{font-size:15px;padding:0 9px;min-height:40px}.ring{left:8px;height:120px}.ring svg{height:140px;width:140px}.ring p{margin-bottom:12px;font-size:15px;max-width:170px;padding:8px 12px}.h{grid-template-columns:104px minmax(0,1fr)}.h img{width:104px;height:108px}.ask label{flex-wrap:wrap}.ask input{flex-basis:120px}.day,.pay .w{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the homes</a>
+<main>
+<section class="app" id="top"><div class="map"><svg viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#cfe5bd" d="M0 0h330q-20 120-150 150T0 250zM1000 560q-140 20-170 140t60 200h110zM420 420q70-50 130 0t20 110-140 10-10-120z"/><path fill="none" stroke="#9fd6ee" stroke-width="34" stroke-linecap="round" d="M-20 640q160-40 240 40t210 20 170-150 190-60 230-160"/><g fill="none" stroke="#fff" stroke-linecap="round"><path stroke-width="22" d="M500 120q250 0 300 190t-60 340-330 130-280-200 90-340 280-120z"/><path stroke-width="13" d="M500 120V-20M790 300l230-60M730 660l130 260M250 690L120 920M160 330L-20 260M500 120l20 330 40 330M160 420l360 30 280-80M300 190l120 240-60 330"/><path stroke-width="7" d="M560 220l200 60M540 330l230 110M330 560l200 30 190-40M230 260l200 70M620 480l-30 260M650 160l30 230M20 420l130 60M860 420l120 80M60 780l150-60"/></g><g font-family="familjen" font-size="21" font-weight="600" fill="#4a6b56"><text x="60" y="80">Raniban forest</text><text x="455" y="488">Open ground</text><text x="850" y="640">Fields</text><text x="60" y="622" fill="#27708f">Bishnumati</text></g></svg>
+<div class="bar"><a class="logo" href="#top" data-brand>Gharko Saancho</a></div><div id="pins"></div>
+<div class="ring"><svg id="ring" viewBox="0 0 200 190" aria-hidden="true"></svg><p id="rt" aria-live="polite"></p></div></div>
+<div class="side"><div class="ask"><h1>Find it on the map first.</h1><div class="tabs" id="kind" role="group" aria-label="Rent or buy"></div><label>Most I can pay<input type="range" id="max" min="1" max="10" value="10"><output id="mo" for="max"></output></label></div><div class="list" id="list" aria-label="Homes"></div></div></section>
+<section class="w day"><img id="dp" data-r src="/website-demos/kit/photos/house-2.webp" alt="" width="1120" height="836" loading="lazy"><div><h2 id="dt"></h2><dl id="dd"></dl></div></section>
+<section class="pay"><div class="w"><div><h2>What is that each month?</h2></div><div><label>I have saved <span id="sv"></span><input type="range" id="s" min="10" max="80" step="5" value="30"></label><label>Pay it back over <span id="yv"></span><input type="range" id="y" min="5" max="25" value="15"></label><strong id="mv" aria-live="polite"></strong><p style="margin-top:10px">For a home of Rs 1.8 crore, at 10 out of 100 a year.</p></div></div></section>
+</main>
+<footer><div class="w"><p class="logo" data-brand>Gharko Saancho</p><p>Baluwatar, Kathmandu</p><p><a href="tel:0">01-0000000</a></p></div></footer>
+<script type="module">
+const {$,$$,rs,say}=kit,P="/website-demos/kit/photos/house-";
+const H=[["White house with a garden","Budhanilkantha","buy",32000000,"3.2 crore",5,"74%","21%",1,["12 min","6 min","25 min","Sun until 4 pm"]],["Brick house, wooden windows","Patan","buy",24000000,"2.4 crore",4,"56%","80%",2,["4 min","9 min","15 min","Morning sun"]],["Grey house, two balconies","Baneshwor","buy",18000000,"1.8 crore",3,"74%","62%",3,["7 min","5 min","18 min","Sun all day"]],["Bright flat, third floor","Naxal","rent",45000,"45,000",2,"50%","45%",4,["3 min","8 min","10 min","Sun until noon"]],["Flat with a lift","Lazimpat","rent",65000,"65,000",3,"62%","33%",5,["9 min","4 min","12 min","Evening sun"]],["Land with a view, 5 aana","Tokha","buy",11000000,"1.1 crore",0,"30%","24%",6,["20 min","15 min","35 min","Nothing in the way"]]];
+let kind="all",sel=1;const keep=new Set([1]);const cap=()=>+$("#max").value;
+const ok=h=>(kind=="all"||h[2]==kind)&&(cap()==10||(h[2]=="buy"?h[3]<=cap()*4e6:h[3]<=cap()*1e4));
+const key='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="12" r="7.5"/><path d="M16 17l13 13M24 25l4-4M20 21l3-3"/></svg>';
+const draw=()=>{$("#kind").innerHTML=[["all","Everything"],["rent","To rent"],["buy","To buy"]].map(k=>`<button data-k="${k[0]}" aria-pressed="${kind==k[0]}">${k[1]}</button>`).join("");$("#mo").textContent=cap()==10?"Any price":kind=="rent"?"Rs "+(cap()*10)+",000":kind=="buy"?"Rs "+(cap()*.4).toFixed(1)+" crore":`Rs ${(cap()*.4).toFixed(1)} crore, or ${cap()*10},000 a month`;
+$("#pins").innerHTML=H.map((h,i)=>`<button class="pin ${i==sel?"on":""} ${ok(h)?"":"off"}" style="left:${h[6]};top:${h[7]}" data-i="${i}" aria-label="${h[0]}, Rs ${h[4]}">${h[4]}</button>`).join("");
+const v=H.map((h,i)=>[h,i]).filter(x=>ok(x[0]));$("#list").innerHTML=v.map(([h,i])=>`<article class="h ${i==sel?"on":""}" data-i="${i}"><img src="${P+h[8]}.webp" alt="" width="1120" height="836"><div><h3><button>${h[0]}</button></h3><p>${h[1]}${h[5]?`, ${h[5]} bedrooms`:""}</p><p class="pr">Rs ${h[4]}${h[2]=="rent"?" a month":""}</p></div><button class="sv" data-s="${i}" aria-pressed="${keep.has(i)}" aria-label="Keep the key to ${h[0]}">${key}</button></article>`).join("")||"<p style='padding:30px 0'>Nothing at that price yet. Move the slider a little.</p>";
+const h=H[sel];$("#dp").src=P+h[8]+".webp";$("#dp").alt=h[0]+" in "+h[1];$("#dt").textContent="Living in "+h[1];$("#dd").innerHTML=["Walk to a shop","Walk to a school","Drive to Ratna Park","Light"].map((n,j)=>`<div><dt>${n}</dt><dd>${h[9][j]}</dd></div>`).join("");
+const K=[...keep],n=K.length;$("#ring").innerHTML=`<path d="M60-40V6" stroke="#17261f" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="28" r="25" fill="none" stroke="#17261f" stroke-width="6"/>`+K.map((i,j)=>`<g class="k" style="transform:rotate(${(j-(n-1)/2)*-24}deg)"><circle cx="60" cy="72" r="19" fill="${["#e2a21b","#f0452c","#0c7a55","#2f86c9","#e2a21b","#8e5bd0"][i]}"/><circle cx="60" cy="60" r="5" fill="#fff"/><path d="M55 88h11v58l-6 8-5-6v-8h-6v-9h6v-10h-8v-9h8z" fill="${["#e2a21b","#f0452c","#0c7a55","#2f86c9","#e2a21b","#8e5bd0"][i]}"/></g>`).join("");
+$("#rt").textContent=n?`${n} ${n==1?"key":"keys"} on your ring. We can show you ${n==1?"it":"them all"} in one morning.`:"Press a key to keep a home."};
+const go=(i,sc)=>{sel=i;draw();if(sc)$(`.h[data-i="${i}"]`)?.scrollIntoView({block:"nearest",behavior:"smooth"})};
+$("#pins").onclick=e=>{const b=e.target.closest("[data-i]");if(b){if(!ok(H[b.dataset.i])){kind="all";$("#max").value=10}go(+b.dataset.i,innerWidth>880);$(`.pin[data-i="${sel}"]`).focus({preventScroll:true})}};
+$("#list").onclick=e=>{const s=e.target.closest("[data-s]"),t=$("#list").scrollTop;if(s){const i=+s.dataset.s;keep.has(i)?keep.delete(i):keep.add(i);draw();$(`[data-s="${i}"]`)?.focus({preventScroll:true})}else{const h=e.target.closest(".h");if(h)go(+h.dataset.i)}$("#list").scrollTop=t};
+$("#list").onmouseover=e=>{const h=e.target.closest(".h");$$(".pin").forEach(p=>p.classList.toggle("on",p.dataset.i==(h?h.dataset.i:sel)))};
+$("#kind").onclick=e=>{const b=e.target.closest("button");if(b){kind=b.dataset.k;draw()}};$("#max").oninput=draw;
+const pay=()=>{const s=+$("#s").value,y=+$("#y").value,l=18e6-s*1e5,r=.1/12,m=l*r/(1-Math.pow(1+r,-y*12));$("#sv").textContent=`Rs ${s} lakh`;$("#yv").textContent=`${y} years`;$("#mv").textContent=rs(Math.round(m/100)*100)+" a month"};$("#s").oninput=$("#y").oninput=pay;pay();draw();
+</script>
+</body></html>
