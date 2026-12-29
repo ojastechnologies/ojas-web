@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Bump when the content of these pages changes. Using the build time would
     // report every page as new on each deploy, which search engines learn to ignore.
     const PAGES_UPDATED = new Date("2026-12-28");
+    const SOFTWARE_COMPANY_UPDATED = new Date("2026-12-29");
 
     const staticPages: MetadataRoute.Sitemap = [
         { url: baseUrl, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 1 },
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${baseUrl}/portfolio`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
         { url: `${baseUrl}/about`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.7 },
         { url: `${baseUrl}/blog`, lastModified: PAGES_UPDATED, changeFrequency: "weekly", priority: 0.7 },
-        { url: `${baseUrl}/software-development-nepal`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+        { url: `${baseUrl}/software-development-nepal`, lastModified: SOFTWARE_COMPANY_UPDATED, changeFrequency: "monthly", priority: 0.9 },
         { url: `${baseUrl}/contact`, lastModified: PAGES_UPDATED, changeFrequency: "monthly", priority: 0.6 },
         { url: `${baseUrl}/privacy`, lastModified: PAGES_UPDATED, changeFrequency: "yearly", priority: 0.3 },
         { url: `${baseUrl}/terms`, lastModified: PAGES_UPDATED, changeFrequency: "yearly", priority: 0.3 },

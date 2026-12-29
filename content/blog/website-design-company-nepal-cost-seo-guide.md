@@ -59,7 +59,7 @@ At **Ojas Technologies Pvt. Ltd.** (Tokha-03, Kathmandu), we pair **global-stand
 
 → [Try 20 website designs with your own business name on them](/website-designs)  
 → [See our live websites, apps & SaaS products](/portfolio)  
-→ [Explore our Nepal engineering & design studio](/software-development-nepal)  
+→ [See our software company in Nepal](/software-development-nepal)  
 → [Request a website or web app proposal — reply within 24 hours](/contact)
 
 **Read next:** [website design ideas for 17 kinds of business, with live examples](/blog/website-design-ideas-examples-nepal), or the same steps in Nepali: [वेबसाइट कसरी बनाउने?](/blog/website-kasari-banaune-nepal)
