@@ -19,10 +19,10 @@ const pillars = [
   },
   {
     icon: HiCloud,
-    title: "Nepal web, .NET & AI studio",
-    description: "Kathmandu's full-stack web design, .NET engineering, and agentic AI & RAG team with 5+ hours US East Coast overlap.",
+    title: "Software company in Nepal",
+    description: "Business software, mobile apps and websites from our office in Kathmandu. See our work, prices in NPR and how a project runs.",
     href: "/software-development-nepal",
-    cta: "Explore Nepal Studio",
+    cta: "See our software company",
   },
 ];
 

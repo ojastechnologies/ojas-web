@@ -48,7 +48,7 @@ export function Footer() {
               {[
                 { n: "Hire Developers", h: "/hire-developers" },
                 { n: "Portfolio", h: "/portfolio" },
-                { n: "In Nepal", h: "/software-development-nepal" },
+                { n: "Software Company in Nepal", h: "/software-development-nepal" },
                 { n: "About Us", h: "/about" },
                 { n: "Contact", h: "/contact" },
               ].map(({ n, h }) => (
@@ -72,7 +72,6 @@ export function Footer() {
                 { n: "Website Designs", h: "/website-designs" },
                 { n: "Multi-Platform & Web Design", h: "/portfolio" },
                 { n: "AI Assistants, RAG & Agents", h: "/#rag" },
-                { n: "Web & Software Studio Nepal", h: "/software-development-nepal" },
                 { n: "Blog & Engineering Guides", h: "/blog" },
               ].map(({ n, h }) => (
                 <li key={h}>

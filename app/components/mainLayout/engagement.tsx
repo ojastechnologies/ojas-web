@@ -83,7 +83,7 @@ export function Engagement() {
                 Build Your Squad <HiArrowRight className="w-4 h-4" />
               </Link>
               <Link href="/software-development-nepal" className="btn-white-pill">
-                Why Nepal
+                Our software company in Nepal
               </Link>
             </div>
           </div>
