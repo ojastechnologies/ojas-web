@@ -158,7 +158,7 @@ const jsonLd = {
       },
       contactPoint: {
         "@type": "ContactPoint",
-        telephone: "+977-9841185541",
+        telephone: ["+977-9714681008", "+977-9714680443"],
         email: "contact@ojastech.io",
         contactType: "sales",
         availableLanguage: ["English", "Nepali"],
@@ -193,7 +193,7 @@ const jsonLd = {
       "@id": "https://ojastech.io/#localbusiness",
       name: "Ojas Technologies Pvt. Ltd.",
       image: "https://ojastech.io/img/og-ojas.png",
-      telephone: "+977-9841185541",
+      telephone: "+977-9714681008",
       email: "contact@ojastech.io",
       priceRange: "$$",
       knowsAbout: KNOWS_ABOUT,

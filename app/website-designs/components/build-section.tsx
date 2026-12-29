@@ -25,11 +25,14 @@ export function BuildSection({ plural, name }: { plural?: string; name?: string 
                         : "Pick a design you like, or describe your own. We build it in Kathmandu with your name, photos, prices and words."}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[17px]">
-                    <a href={`https://wa.me/9779841185541?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className="btn-white-pill !px-7 !py-4 !text-base">
+                    <a href={`https://wa.me/9779714681008?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className="btn-white-pill !px-7 !py-4 !text-base">
                         <FaWhatsapp aria-hidden className="h-5 w-5" /> Message us on WhatsApp
                     </a>
-                    <a href="tel:+9779841185541" className={QUIET}>
-                        <HiPhone aria-hidden className="h-5 w-5" /> +977-9841185541
+                    <a href="tel:+9779714681008" className={QUIET}>
+                        <HiPhone aria-hidden className="h-5 w-5" /> +977-9714681008
+                    </a>
+                    <a href="tel:+9779714680443" className={QUIET}>
+                        <HiPhone aria-hidden className="h-5 w-5" /> +977-9714680443
                     </a>
                     <a href={`mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent("A website for my business")}&body=${encodeURIComponent(message)}`} className={QUIET}>
                         <HiMail aria-hidden className="h-5 w-5" /> {COMPANY_EMAIL}
