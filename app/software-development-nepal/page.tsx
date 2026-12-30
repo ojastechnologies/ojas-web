@@ -332,7 +332,15 @@ export default function SoftwareDevelopmentNepalPage() {
                                     </div>
                                     <div>
                                         <dt className="font-semibold text-ink-950">Phone and WhatsApp</dt>
-                                        <dd><a href="tel:+9779841185541" className="font-semibold text-apricot-600 hover:text-navy-900">+977 9841185541</a></dd>
+                                        <dd>
+                                            <a href="tel:+9779714681008" className="font-semibold text-apricot-600 hover:text-navy-900">+977 9714681008</a>
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt className="font-semibold text-ink-950">Second phone</dt>
+                                        <dd>
+                                            <a href="tel:+9779714680443" className="font-semibold text-apricot-600 hover:text-navy-900">+977 9714680443</a>
+                                        </dd>
                                     </div>
                                     <div>
                                         <dt className="font-semibold text-ink-950">Languages</dt>

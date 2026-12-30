@@ -28,7 +28,7 @@ export const SOCIAL_LINKS = [
     {
         name: "WhatsApp",
         Icon: FaWhatsapp,
-        href: "https://wa.me/+9779841185541",
+        href: "https://wa.me/9779714681008",
         color: "#25D366",
     },
 ];
